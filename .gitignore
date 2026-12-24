@@ -1,0 +1,27 @@
+# segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+client_secret*.json
+*service*account*.json
+token*.json
+
+# dados reais nunca entram no repositório
+dados/
+*.csv
+*.xls
+*.xlsx
+*.ods
+*.db
+*.sqlite*
+*.sql
+*.bak
+
+__pycache__/
+node_modules/
+.DS_Store

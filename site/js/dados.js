@@ -1,7 +1,6 @@
 /* Dados de exemplo: pessoas, empreendimentos e valores inventados.
    "venc" é o vencimento em dias a partir de hoje (negativo = já venceu). */
 "use strict";
-window.KX = {};
 
 KX.clientes = [
   // nome, empreendimento, unidade, tipo, valor, venc, parcela, pago
@@ -51,32 +50,48 @@ KX.avisos = [
   ["cobranca", "Nova cobrança", 22, "whatsapp", "{nome}, seguimos sem o pagamento da parcela de {vencimento}, hoje em {atualizado}. Precisamos de uma resposta sua."],
   ["negativacao", "Aviso de negativação", 30, "email", "{nome}, a parcela de {vencimento} está em {atualizado}. Sem pagamento ou acordo, ela segue para negativação. Fale com a gente."],
 ].map(([id, nome, dias, canal, texto]) => ({ id, nome, dias, canal, texto, ligado: true }));
-/* "repete": depois do último aviso, cobra de novo a cada tantos dias até pagar (0 = não repete) */
-KX.regras = { multa: 2, juros: 1, repete: 3 };
+KX.regras = { multa: 2, juros: 1 };
+
+/* O fluxo do bot. Quem não tem um próprio (cliente.fluxo) segue o padrão.
+   "repete": depois do último aviso, cobra de novo a cada tantos dias até pagar (0 = não repete).
+   "repeteEm": por onde a repetição sai; cada uma vai por todos os meios da lista.
+   "resposta": quando o cliente responde, "para" os avisos ou "segue" avisando; nos dois casos abre chamado. */
+KX.padrao = { avisos: KX.avisos, repete: 3, repeteEm: ["whatsapp", "email"], resposta: "para" };
+KX.copiaFluxo = (f) => ({ ...f, repeteEm: [...f.repeteEm], avisos: f.avisos.map((a) => ({ ...a })) });
+/* dias da semana (0 = domingo) e horas em que o bot envia: por enquanto só aparecem nas Configurações */
+KX.bot = { pausado: false, dias: [1, 2, 3, 4, 5, 6, 0], das: 8, ate: 18 };
+
+/* dois clientes de exemplo com fluxo próprio */
+for (const [id, ficam, repete] of [[3, ["hoje", "aberto", "acordo", "juros"], 7], [15, ["lembrete", "hoje", "aberto", "regularize", "acordo", "negativacao"], 2]]) {
+  const f = KX.copiaFluxo(KX.padrao);
+  KX.clientes[id].fluxo = { ...f, avisos: f.avisos.filter((a) => ficam.includes(a.id)), repete };
+}
 
 KX.canais = {
-  whatsapp: { nome: "WhatsApp" },
-  email: { nome: "E-mail" },
-  sms: { nome: "SMS" },
-  telefone: { nome: "Telefone" },
+  whatsapp: { nome: "WhatsApp", icone: "whatsapp" },
+  email: { nome: "E-mail", icone: "envelope" },
+  sms: { nome: "SMS", icone: "chat-left-text" },
+  telefone: { nome: "Telefone", icone: "telephone" },
 };
 
-/* recebido nos cinco meses anteriores; o mês atual sai dos clientes marcados como pagos */
-KX.historico = [6120, 6840, 6390, 7710, 7280];
+/* onze meses anteriores, valores inventados; o mês atual sai da lista de clientes */
+KX.historico = [5210, 5480, 5130, 5890, 6350, 5940, 6120, 6840, 6390, 7710, 7280]; // recebido no mês
+KX.atrasos = [2140, 2480, 3360, 2890, 2310, 2760, 4120, 3540, 2980, 3890, 2650]; // vencido e não pago no fim do mês
 
+/* "prazo": dias para resolver um chamado novo */
 KX.assuntos = {
-  garantia: { nome: "Garantia",
+  garantia: { nome: "Garantia", icone: "shield-check", prazo: 3,
     palavras: ["infiltra", "vazamento", "rachadura", "trinca", "defeito", "piso", "azulejo", "garantia", "mofo"] },
-  manutencao: { nome: "Manutenção",
+  manutencao: { nome: "Manutenção", icone: "tools", prazo: 3,
     palavras: ["portão", "lâmpada", "bomba", "limpeza", "manuten", "interfone", "jardim", "quebrad"] },
-  empreendimento: { nome: "Empreendimento",
+  empreendimento: { nome: "Empreendimento", icone: "building", prazo: 3,
     palavras: ["entrega", "obra", "planta", "visita", "documento", "chave", "contrato", "escritura", "vaga"] },
 };
 
 KX.etapas = [
-  { id: "novo", nome: "Novos", acao: "Iniciar" },
-  { id: "andamento", nome: "Em andamento", acao: "Resolver" },
-  { id: "resolvido", nome: "Resolvidos", acao: "Reabrir" },
+  { id: "novo", nome: "Novos", icone: "headset", acao: "Iniciar" },
+  { id: "andamento", nome: "Em andamento", icone: "tools", acao: "Resolver" },
+  { id: "resolvido", nome: "Resolvidos", icone: "check-lg", acao: "Reabrir" },
 ];
 
 KX.chamados = [

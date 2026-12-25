@@ -1,0 +1,87 @@
+/* Barra do topo e menu. Celular: menu embaixo. Tablet: coluna de ícones.
+   Computador: coluna larga, com o total e um medidor em cada item. */
+:root { --cor-fio: var(--traco); --luz: 150vw 62vh; }
+@media (min-width: 768px) { :root { --luz: 78vw 82vh; } }
+/* nas telas menores o texto fica bem em cima da luz: ela entra mais fraca */
+@media (max-width: 1099.98px) { body::before { opacity: .68; } }
+body { background: var(--fundo); }
+/* luz laranja que nasce no canto de baixo e some por trás dos widgets.
+   É uma camada fixa, separada da página: rolar não a redesenha. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .94; --l: 254, 87, 42;
+  background: radial-gradient(ellipse var(--luz) at 0 100%, rgba(var(--l), .82) 0, rgba(var(--l), .66) 14%, rgba(var(--l), .46) 30%, rgba(var(--l), .28) 46%, rgba(var(--l), .14) 62%, rgba(var(--l), .05) 80%, rgba(var(--l), 0) 100%); }
+[data-bs-theme="light"] .topo { --veu: .8; }
+@media (min-width: 768px) { [data-bs-theme="light"] .topo { --veu: .5; } }
+.barra { display: flex; align-items: center; gap: 16px; background: var(--fundo); min-height: 60px;
+  padding: env(safe-area-inset-top) calc(16px + env(safe-area-inset-right)) 0 calc(16px + env(safe-area-inset-left)); }
+.marca { display: flex; align-items: center; min-height: 44px; color: var(--koex-laranja); }
+.marca:hover { color: var(--koex-laranja); }
+.marca svg { height: 29px; width: auto; margin-left: 3px; }
+.exemplo { font-size: .8125rem; color: var(--suave); white-space: nowrap; margin-left: auto; }
+
+.topo { position: fixed; z-index: 1030; padding: 5px; border-radius: 32px; color: var(--menu);
+  /* a página passa por trás desta barra: o véu é mais forte e o vidro desfoca */
+  --veu: .62; --vidro: var(--brilho), rgba(var(--veu-cor), var(--veu)); background: var(--vidro); box-shadow: 0 12px 32px rgba(0, 0, 0, var(--sombra)); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+  inset: auto calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left)); }
+.topo .total { display: none; }
+.abas { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.nome-longo { display: none; }
+.abas a { position: relative; z-index: 1; min-height: 54px; color: inherit; text-decoration: none; font-size: .75rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+.abas a .ic { width: 18px; height: 18px; }
+.abas a:hover, .abas a[aria-current] { color: var(--texto); }
+.abas a[aria-current] .ic { color: var(--koex-laranja); }
+.abas a small, .abas a .fio { display: none; }
+.abas :focus-visible { outline-offset: -3px; }
+.abas-marca { position: absolute; left: 0; top: 0; background: var(--alto); border-radius: 26px; }
+.conta-aba { position: absolute; top: 7px; left: calc(50% + 9px); font-style: normal; font-size: .6875rem; line-height: 16px; min-width: 16px; padding: 0 4px; border-radius: 8px; text-align: center; background: var(--traco); color: var(--no-traco); font-weight: 500; }
+.conta-aba:empty { display: none; }
+
+/* total em aberto: no menu do computador e no alto do Início nas outras telas */
+.total { display: grid; gap: 2px; }
+.total span { color: var(--suave); }
+.total strong { font-size: 1.75rem; font-weight: 300; letter-spacing: -.02em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* medidor: trilho arredondado com a parte preenchida, que desliza para dentro dele */
+.fio { display: block; height: 6px; border-radius: 6px; position: relative; overflow: hidden; background: rgba(var(--sobre), .11); }
+.fio b { position: absolute; inset: 0; border-radius: inherit; background: var(--cor-fio); }
+.fio-vencido, [data-aba="clientes"] .fio, [data-aba="sac"] .fio { --cor-fio: var(--vencido); }
+[data-aba="inicio"] .fio { --cor-fio: var(--azul-vivo); }
+
+.tela { position: relative; }
+main { display: block; padding: 16px calc(16px + env(safe-area-inset-right)) calc(92px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left)); }
+
+@media (min-width: 768px) {
+  :root { --barra: calc(66px + env(safe-area-inset-top)); --folga: 20px; /* margem em volta da barra lateral e do conteúdo */ --lado: calc(78px + 2 * var(--folga)); --vao: 14px; }
+  .janela { display: grid; grid-template: var(--barra) minmax(calc(100dvh - var(--barra)), auto) / calc(var(--lado) + env(safe-area-inset-left)) minmax(0, 1fr); }
+  .barra { grid-column: 1 / -1; position: sticky; top: 0; z-index: 1020; padding-left: calc(var(--folga) + env(safe-area-inset-left)); padding-right: calc(var(--folga) + env(safe-area-inset-right)); }
+  /* aqui só a luz passa atrás da cápsula, e ela já é suave: não precisa do desfoque */
+  .topo { position: sticky; inset: calc(var(--barra) + 4px) auto auto; z-index: 5; align-self: start; margin: 4px var(--folga) var(--folga) calc(var(--folga) + env(safe-area-inset-left)); height: calc(100dvh - var(--barra) - 4px - var(--folga)); padding: 7px; border-radius: 40px;
+    --veu: .16; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; overflow: hidden auto; scrollbar-width: none; }
+  .topo { display: flex; flex-direction: column; }
+  .abas { flex: 1 0 auto; display: flex; flex-direction: column; gap: 2px; }
+  /* no pé do menu, bem em cima da luz: letras e ícone brancos */
+  .abas [data-aba="configuracoes"] { margin-top: auto; color: var(--texto); } .abas [data-aba="configuracoes"][aria-current] .ic { color: var(--texto); }
+  .abas a { min-height: 64px; }
+  .abas-marca { border-radius: 32px; }
+  .marca svg { height: 36px; }
+  main { padding: 4px calc(var(--folga) + env(safe-area-inset-right)) var(--folga) 0; display: flex; flex-direction: column; }
+  /* a tela preenche a altura: os widgets de baixo terminam na mesma linha do menu */
+  .tela:not([hidden]) { flex: 1; display: flex; flex-direction: column; }
+  .tela > :not(.abertura, .eco) { flex: 1; }
+}
+@media (min-width: 768px) and (max-height: 480px) { .abas a { min-height: 52px; } }
+@media (min-width: 1100px) {
+  :root { --lado: calc(248px + 2 * var(--folga)); }
+  /* a logo fica no meio da barra lateral */
+  .marca { width: 248px; justify-content: center; } .marca svg { margin-left: 0; }
+  .topo { border-radius: 34px; padding: 8px; }
+  .abas-marca { border-radius: 26px; }
+  .topo .total { display: grid; padding: 14px 18px 18px; margin-bottom: 8px; border-bottom: 1px solid rgba(var(--sobre), .12); }
+  .topo :is(small, .total span) { color: inherit; } .topo .total strong { color: var(--texto); }
+  .abas a { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; align-content: center; gap: 12px 12px; min-height: 66px; padding: 0 12px; font-size: .875rem; }
+  .abas a small { display: block; font-size: .75rem; text-align: right; }
+  .abas a .fio { display: block; grid-column: 2 / -1; }
+  .conta-aba { display: none; }
+  .abas [data-aba="configuracoes"] { min-height: 52px; }
+  .nome-longo { display: inline; } .nome-curto { display: none; }
+}

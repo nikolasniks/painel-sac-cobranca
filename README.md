@@ -12,10 +12,12 @@ O site fica na pasta `site/`, a única publicada no GitHub Pages.
 
 ## Telas
 
-- **Início:** total em aberto, vencido, a vencer e pago; avisos para enviar hoje; vencimentos dos próximos 7 dias; chamados com prazo mais perto; recebido por mês.
-- **Clientes:** tabela com busca, filtros e ordenação. Cada linha abre a ficha com multa, juros e histórico de avisos.
-- **Avisos:** a sequência antes, no dia e depois do vencimento, com repetição até pagar; o texto de cada mensagem, multa e juros.
-- **SAC:** chamados abertos e resolvidos, em lista por prazo.
+- **Login:** a entrada do painel. Por enquanto é só visual e não protege nada: o acesso de exemplo fica em `site/js/entrada.js`, que é público. A conferência de verdade virá com o servidor local.
+- **Início:** total em aberto, avisos para enviar hoje, cobranças do mês, tempo de atraso, evolução e chamados com prazo mais perto.
+- **Clientes:** tabela com busca, filtros, ordenação e cadastro. Cada linha abre um card com a cobrança (multa, juros) e os avisos do cliente.
+- **Avisos:** o fluxo que o bot vai seguir antes, no dia e depois do vencimento, com repetição até pagar. Dá para arrastar, tirar e personalizar para cada cliente.
+- **SAC:** chamados em cartões, que mudam de coluna quando são iniciados ou resolvidos.
+- **Configurações:** bot, modo claro ou escuro, multa e juros, prazos do SAC e conexões.
 
 O valor mostrado é sempre o devido hoje, já com multa e juros.
 
@@ -27,8 +29,10 @@ Tudo é simulação: nenhum aviso é enviado e as mudanças somem ao recarregar 
 | --- | --- |
 | `site/js/dados.js` | Os dados de exemplo (pessoas e valores inventados) |
 | `site/js/` | Uma parte para cada tela, mais `nucleo.js` (contas e datas) e `app.js` (navegação) |
-| `site/css/tema.css` | As cores da marca aplicadas sobre o Bootstrap |
-| `site/css/telas.css` | A estrutura das telas em celular, tablet e computador |
+| `site/js/movimento.js` | O movimento padrão: o que sai some devagar e o que fica desliza até o lugar novo |
+| `site/js/tema.js` | A troca entre claro e escuro |
+| `site/css/tema.css` | As cores da marca sobre o Bootstrap, com os valores do modo escuro e do claro |
+| `site/css/telas.css` | O que as telas têm em comum, em celular, tablet e computador. Os outros arquivos são de uma tela só |
 | `site/css/animacoes.css` | Todas as animações |
 | `site/vendor/` | Bootstrap 5.3.9 (MIT) e fonte Inter (OFL), guardados aqui para funcionar sem internet |
 

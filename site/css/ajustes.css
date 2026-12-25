@@ -1,0 +1,24 @@
+/* Configurações */
+.ajustes { display: grid; gap: var(--vao); }
+.ajuste-corpo { padding: 14px 16px 16px; }
+.ajustes .encargos-corpo { display: block; padding-top: 14px; }
+.ajustes .encargo { margin: 0 0 10px; } .ajustes .encargo > span { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.ajustes .encargo .ic { color: var(--traco); } .ajustes .passador { flex: none; } .ajustes .passador output { min-width: 64px; }
+.g-bot, .g-prazos, .g-aparencia { container-type: inline-size; }
+.dias { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.dias button { min-height: var(--toque); padding: 0; border: 0; border-radius: 12px; background: var(--dentro); color: var(--suave); font-weight: 500; }
+.dias button:hover { background: var(--alto); }
+.dias [aria-pressed="true"] { background: var(--bloco-aviso); color: var(--texto); } .dias [aria-pressed="true"]:hover { background: rgba(254, 87, 42, .36); }
+@container (max-width: 345px) { .g-prazos .encargo .ic:first-child:not(button .ic) { display: none; } }
+@container (max-width: 310px) { .g-aparencia .segmento .ic { display: none; } }
+@container (max-width: 320px) { .dias { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; } .g-prazos .encargo { display: grid; gap: 4px; } .g-prazos .passador { display: flex; justify-content: space-between; } }
+.conexoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; margin-bottom: 12px; }
+.conexoes li { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 14px; border-radius: 16px; background: var(--bloco); }
+.conexoes .ic { width: 18px; height: 18px; color: var(--traco); } .conexoes span { flex: 1; min-width: 0; font-weight: 500; }
+.conexoes em { font-style: normal; font-size: .8125rem; color: var(--suave); white-space: nowrap; }
+@media (min-width: 768px) { .ajustes { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto 1fr; } }
+@media (forced-colors: active) { .dias [aria-pressed="true"] { text-decoration: underline; } }
+/* aparência e multa dividem a coluna ao lado do bot */
+.coluna { display: grid; gap: var(--vao); grid-template-rows: auto 1fr; min-width: 0; }
+.g-aparencia .cabeca { border-bottom: 0; } .g-aparencia .segmento .ic { width: 15px; height: 15px; }
+.g-aparencia .segmento button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }

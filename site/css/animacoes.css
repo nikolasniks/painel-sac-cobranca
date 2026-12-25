@@ -1,22 +1,38 @@
-/* Movimentos curtos, só para mostrar o que mudou. Usam transform e opacity, que não pesam no celular.
+/* Tudo some e aparece devagar, no mesmo ritmo de js/movimento.js. Usam transform e opacity, que não pesam no celular.
    Quem pediu menos movimento no aparelho vê a página parada. */
 @media (prefers-reduced-motion: no-preference) {
   :root { --suaviza: cubic-bezier(.2, .8, .2, 1); }
 
-  .pronto .abas-marca { transition: transform .28s var(--suaviza); }
-  .abas a, .btn, .segmento button, .guias button, .passador button, .passo, .escolhas label, .linha, .tabela tr { transition: background-color .12s, color .12s, border-color .12s; }
-  .guias button::after { transition: transform .22s var(--suaviza); }
+  .pronto .abas-marca { transition: transform .5s var(--suaviza); }
+  .abas a, .btn, .segmento button, .guias button, .passador button, .passo, .escolhas label, .linha, .tabela tr, .dias button, .tira, .no { transition: background-color .25s, color .25s, border-color .25s; }
+  .guias button::after { transition: transform .45s var(--suaviza); }
   .btn:active, .passador button:active { transform: scale(.98); }
-  .dia .ic { transition: transform .18s var(--suaviza); }
+  
+  /* troca de aba (js/app.js): a cápsula do título fica e o resto aparece */
+  .entrando:not(.mesma-capsula), .entrando.mesma-capsula > :not(.abertura), .entrando.mesma-capsula > .abertura > * { animation: entra-tela .48s ease-out; }
+  @keyframes entra-tela { from { opacity: 0; } }
+  .entrando .arco { animation: arco .8s var(--suaviza) backwards; }
+  @keyframes arco { from { stroke-dasharray: 0 100; } }
+  .fio b { transition: transform .7s var(--suaviza); }
+  :is(.entrando, .nova) .sobe-graf { transform-origin: 0 100%; animation: sobe-graf .5s var(--suaviza) backwards; }
+  @keyframes sobe-graf { from { transform: scaleY(0); } }
+  .alvo { transition: transform .2s var(--suaviza); }
 
-  .entrando { animation: entra-tela .24s var(--suaviza); }
-  @keyframes entra-tela { from { opacity: 0; transform: translateY(6px); } }
-  .entrando .grafico i { transform-origin: bottom; animation: cresce-y .5s var(--suaviza) backwards; }
-  .entrando .proporcao { transform-origin: left; animation: cresce-x .5s var(--suaviza) backwards; }
-  @keyframes cresce-y { from { transform: scaleY(0); } }
-  @keyframes cresce-x { from { transform: scaleX(0); } }
-  .do-dia { animation: abre-dia .18s var(--suaviza); }
-  @keyframes abre-dia { from { opacity: 0; transform: translateY(-4px); } }
-
-  .ficha.offcanvas { transition: transform .26s var(--suaviza); }
+  /* painéis que abrem por cima, janela e recado */
+  .editor.offcanvas-xxl { transition: transform .5s var(--suaviza); }
+  .offcanvas-backdrop.fade, .toast.fade { transition: opacity .5s ease-in-out; }
+  /* o fundo escurece e a janela aparece em seguida; quem some é o vidro dela, para o desfoque valer desde o começo */
+  .modal-backdrop.fade { transition: opacity .22s ease-in-out; }
+  .modal.fade, .modal.fade .modal-content { transition: opacity .42s ease-in-out; }
+  .modal.fade { opacity: 1; }
+  .modal.fade:not(.show) .modal-content { opacity: 0; }
+  .modal.fade .modal-dialog { transition: transform .42s var(--suaviza); }
 }
+
+/* cópia do que saiu da lista, apagando no lugar onde estava */
+.eco { position: absolute; z-index: 3; }
+.sumindo { pointer-events: none; }
+
+/* troca entre claro e escuro (js/tema.js): uma foto da página se dissolve na outra */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .62s; animation-timing-function: ease-in-out; }

@@ -1,6 +1,6 @@
 "use strict";
 (() => {
-  const { $, ic, reais, plural, esc, pinta, semAcento } = KX;
+  const { $, ic, reais, plural, esc, pinta, semAcento, canto } = KX;
   const filtro = { busca: "", tipo: "todos", situacao: "todas" };
   const ordem = { campo: "venc", sentido: 1 };
   let el;
@@ -17,7 +17,8 @@
   }
   const naSituacao = (l, s) => (s === "todas" ? l : l.filter((c) => KX.situacao(c).id === s));
 
-  function lista() {
+  const lista = () => KX.comMovimento($(".com-guias", el), "tr, .sem-resultado", desenha);
+  function desenha() {
     const base = filtrados(), l = naSituacao(base, filtro.situacao);
     /* pelo vencimento, quem já pagou vai para o fim: primeiro quem falta cobrar */
     l.sort((a, b) => (ordem.campo === "venc" && a.pago - b.pago) || ordem.sentido * (ordem.campo === "nome" ? a.nome.localeCompare(b.nome, "pt-BR") : ordem.campo === "valor" ? KX.devido(a) - KX.devido(b) : a.venc - b.venc) || a.id - b.id);
@@ -26,7 +27,7 @@
       `<button type="button" data-k="s-${v}" data-situacao="${v}" aria-pressed="${filtro.situacao === v}">${t}<span>${naSituacao(base, v).length}</span></button>`).join(""));
     pinta($(".f-tipo", el), TIPOS.map(([v, t]) =>
       `<button type="button" data-k="t-${v}" data-tipo="${v}" aria-pressed="${filtro.tipo === v}">${t}</button>`).join(""));
-    pinta($("thead", el), `<tr>${COLUNAS.map(([id, nome, campo]) => {
+    pinta($("thead", el), `<tr data-k="cab">${COLUNAS.map(([id, nome, campo]) => {
       const marca = campo && campo === ordem.campo ? ` aria-sort="${ordem.sentido > 0 ? "ascending" : "descending"}"` : "";
       return `<th scope="col" class="t-${id}"${marca}>${campo ? `<button type="button" data-k="o-${campo}" data-ordem="${campo}">${nome}${ic("chevron-right")}</button>` : nome}</th>`;
     }).join("")}</tr>`);
@@ -36,7 +37,7 @@
         <td class="t-cli"><button type="button" class="t-abre" data-k="cli${c.id}">${esc(c.nome)}<small>${KX.onde(c)}</small></button></td>
         <td class="t-tipo">${KX.tipos[c.tipo].nome}</td>
         <td class="t-sit"><span class="selo selo-${s.id}">${s.nome}</span></td>
-        <td class="t-aviso">${a ? a.nome : c.pago ? "Encerrado" : "Nenhum ainda"}</td>
+        <td class="t-aviso">${a ? esc(a.nome) : c.pago ? "Encerrado" : "Nenhum ainda"}</td>
         <td class="t-venc"><span class="so-celular">${KX.tipos[c.tipo].nome}, </span>${KX.diaMes(c.venc)}</td>
         <td class="t-val">${reais(KX.devido(c))}</td></tr>`;
     }).join(""));
@@ -49,13 +50,26 @@
     if (el) $("#busca", el).value = filtro.busca;
   };
 
+  /* mostra onde o cliente novo entrou na lista: rola até ele e acende a linha por um instante */
+  KX.destacaCliente = async (id) => {
+    const linha = el && $(`tbody tr[data-ficha="${id}"]`, el);
+    if (!linha?.getClientRects().length) return;
+    $(".t-abre", linha).focus({ preventScroll: true });
+    await Promise.allSettled($(".com-guias", el).getAnimations().map((a) => a.finished)); // antes de crescer, a página não tem para onde rolar
+    if (!linha.getClientRects().length) return; // saiu da tela nesse meio tempo
+    const r = linha.getBoundingClientRect(), calmo = KX.calmo();
+    if (r.top < $(".barra").offsetHeight + 60 || r.bottom > innerHeight - 100) linha.scrollIntoView({ block: "center", behavior: calmo ? "instant" : "smooth" });
+    if (!calmo) linha.animate([{ backgroundColor: "rgba(254, 87, 42, .34)" }, { backgroundColor: "rgba(254, 87, 42, .34)", offset: .5 }, {}], { duration: 3200, easing: "ease-in-out" });
+  };
+
   KX.telaClientes = {
     titulo: "Clientes",
     monta(tela) {
       el = tela;
       el.innerHTML = `
-        <div class="abertura"><div><h1 id="t-clientes">Clientes</h1><p class="resumo contagem" aria-live="polite"></p></div></div>
-        <div class="painel">
+        <div class="abertura painel"><div><h1 id="t-clientes">Clientes</h1><p class="resumo contagem" aria-live="polite"></p></div>
+          <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#novo-cliente" aria-label="Cadastrar cliente">${ic("plus-lg")}<span>Cadastrar<span class="so-largo"> cliente</span></span></button></div>
+        <div class="painel com-guias">${canto("people")}
           <div class="guias f-situacao" role="group" aria-label="Situação"></div>
           <div class="filtros">
             <label class="busca">${ic("search")}<span class="visually-hidden">Buscar cliente</span>
@@ -63,9 +77,13 @@
             <div class="segmento f-tipo" role="group" aria-label="Tipo de cobrança"></div>
           </div>
           <table class="tabela t-clientes"><thead></thead><tbody></tbody></table>
-          <div class="vazio-txt sem-resultado" hidden><p>Nenhum cliente com esses filtros.</p>
+          <div class="vazio-txt sem-resultado" data-k="vazio" hidden><p>Nenhum cliente com esses filtros.</p>
             <button type="button" class="btn btn-contorno mt-2" data-limpar>Limpar filtros</button></div>
         </div>`;
+      /* o cabeçalho da tabela só ganha fundo quando fica preso no alto */
+      new IntersectionObserver(([x]) => $(".t-clientes", el).classList.toggle("presa", !x.isIntersecting && x.boundingClientRect.top < innerHeight / 2),
+        { rootMargin: `-${$(".barra").offsetHeight + 1}px 0px 0px` }).observe($(".filtros", el));
+      $("#busca", el).value = filtro.busca;
       $("#busca", el).addEventListener("input", (e) => { filtro.busca = e.target.value; lista(); });
       el.addEventListener("click", (e) => {
         const b = e.target.closest("[data-tipo],[data-situacao],[data-limpar],[data-ordem]");
@@ -81,51 +99,107 @@
     atualiza: lista,
   };
 
-  /* --- ficha do cliente --- */
-  let aberto = null;
+  /* --- ficha do cliente: um card pequeno, com a cobrança de um lado e os avisos do outro --- */
+  let aberto = null, parte = "cobranca", todos = false, redesenha = null, cresce = null;
+  const PARTES = [["cobranca", "Cobrança"], ["avisos", "Avisos"]];
+  const linhas = (l) => `<dl class="contas">${l.filter((x) => x && x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
+
+  function cobranca(c, e, prox) {
+    const proximo = prox ? `${prox.nome}, ${prox.dias === -c.venc ? "hoje" : KX.diaMes(c.venc + prox.dias)}` : KX.parado(c) ? "Bot pausado" : "Nenhum";
+    return linhas([[KX.tipos[c.tipo].nome, c.parcela], ["Vencimento", KX.diaMes(c.venc)], ["Valor original", reais(c.valor)],
+        ["Multa", e.multa && reais(e.multa)], ["Juros", e.juros && reais(e.juros)], !c.pago && ["Próximo aviso", proximo]])
+      + (c.contato ? linhas([["WhatsApp", c.contato.fone], ["E-mail", c.contato.email], ["CPF ou CNPJ", c.doc]]) : "")
+      + (c.pago ? `<p class="resumo">Parcela paga. Os avisos foram encerrados.</p>` : "");
+  }
+
+  function avisos(c, prox) {
+    const l = KX.envios(c).filter((v, i, t) => (!v.repeticao || i >= t.length - 2) && (v.dias >= -c.venc || KX.saiu(c, v)));
+    /* para o card continuar pequeno: os 2 últimos enviados e os 2 próximos */
+    const meio = l.findIndex((v) => !KX.saiu(c, v)), corte = meio < 0 ? l.length : meio;
+    const perto = todos || l.length <= 5 ? l : l.slice(Math.max(0, corte - 2), corte + 2);
+    return `<div class="ficha-fluxo"><span>${c.fluxo ? "Fluxo próprio" : "Fluxo padrão"}${KX.parado(c) ? ", bot pausado" : ""}</span><button type="button" class="btn btn-contorno" data-acao="fluxo">Montar fluxo</button></div>
+      ${KX.avisosLigados(c).length ? "" : `<p class="resumo">Todos os avisos estão desligados.</p>`}
+      <ol class="historico">${perto.map((v) => {
+        const feito = KX.saiu(c, v), dia = KX.diaMes(c.venc + v.dias);
+        const texto = c.enviados[v.chave] ? "Enviado hoje" : feito && v.dias < -c.venc ? `<span class="visually-hidden">Enviado em </span>${dia}` : v.dias === -c.venc ? "Sai hoje" : `Previsto ${dia}`;
+        return `<li class="${feito ? "feito" : v.chave === prox?.chave ? "proximo" : ""}"><i>${feito ? ic("check-lg") : ""}</i><span>${esc(v.nome)}</span><small>${texto} ${KX.por(v)}</small></li>`;
+      }).join("")}</ol>
+      ${l.length > 5 ? `<button type="button" class="link" data-k="f-todos" data-todos aria-expanded="${todos}">${todos ? "Ver só os mais próximos" : `Ver os ${l.length} avisos`}</button>` : ""}
+      ${prox ? `<h3 class="mb-2">Próxima mensagem</h3><p class="balao">${esc(KX.mensagem(prox.a, c))}</p>` : ""}`;
+  }
+
   function ficha() {
     const c = aberto, s = KX.situacao(c), e = KX.encargos(c), prox = KX.proximoEnvio(c);
+    if (c.pago) parte = "cobranca";
     $("#ficha-nome").textContent = c.nome;
     $("#ficha-local").textContent = `${c.local}, ${c.unidade}`;
     pinta($("#ficha-corpo"), `
       <div class="ficha-rola">
         <div class="ficha-total"><strong>${reais(e.total)}</strong><span class="selo selo-${s.id}">${s.nome}</span></div>
-        <dl class="contas">
-          <div><dt>${KX.tipos[c.tipo].nome}</dt><dd>${esc(c.parcela)}</dd></div>
-          <div><dt>Vencimento</dt><dd>${KX.diaMes(c.venc)}</dd></div>
-          <div><dt>Valor original</dt><dd>${reais(c.valor)}</dd></div>
-          ${e.multa ? `<div><dt>Multa</dt><dd>${reais(e.multa)}</dd></div>` : ""}
-          ${e.juros ? `<div><dt>Juros</dt><dd>${reais(e.juros)}</dd></div>` : ""}
-        </dl>
-        ${c.pago ? `<p class="resumo">Parcela paga. Os avisos foram encerrados.</p>` : `
-        <h3>Avisos</h3>
-        ${KX.avisosLigados().length ? "" : `<p class="resumo">Todos os avisos estão desligados.</p>`}
-        <ol class="historico">${KX.envios(c).filter((v, i, l) => !v.repeticao || i >= l.length - 2).map((v) => {
-          const passou = v.dias < -c.venc, feito = passou || c.enviados[v.chave], hoje = v.dias === -c.venc;
-          const dia = KX.diaMes(c.venc + v.dias);
-          const texto = c.enviados[v.chave] ? "Enviado hoje" : passou ? `Enviado em ${dia}` : hoje ? "Sai hoje" : `Previsto para ${dia}`;
-          return `<li class="${feito ? "feito" : v.chave === prox?.chave ? "proximo" : ""}"><i>${feito ? ic("check-lg") : ""}</i>
-            <span>${v.nome}<small>${texto} ${KX.por(v.a)}</small></span></li>`;
-        }).join("")}</ol>
-        ${prox ? `<h3 class="mb-2">Próxima mensagem</h3><p class="balao">${esc(KX.mensagem(prox.a, c))}</p>` : ""}`}
+        ${c.pago ? "" : `<div class="segmento" role="group" aria-label="O que ver">${PARTES.map(([id, nome]) => `<button type="button" data-k="parte-${id}" data-parte="${id}" aria-pressed="${parte === id}">${nome}</button>`).join("")}</div>`}
+        <div class="ficha-parte">${parte === "avisos" ? avisos(c, prox) : cobranca(c, e, prox)}</div>
       </div>
       ${c.pago ? "" : `<div class="acoes">
-        ${prox ? `<button type="button" class="btn btn-primary" data-k="f-env" data-acao="enviar">Enviar próximo aviso</button>` : ""}
+        ${prox ? `<button type="button" class="btn btn-primary" data-k="f-env" data-acao="enviar">Enviar aviso</button>` : ""}
         <button type="button" class="btn btn-contorno" data-k="f-pago" data-acao="pago">Marcar como pago</button></div>`}`);
+  }
+
+  /* o que muda some, o card cresce ou encolhe devagar sem sair do centro, e o novo aparece */
+  async function trocaFicha(sel) {
+    if (redesenha) { redesenha.sel = sel === "#ficha-corpo" ? sel : redesenha.sel; return; } // o desenho que já vem usa o estado mais novo
+    const card = $("#ficha .modal-content"), calmo = KX.calmo();
+    redesenha = { sel };
+    if (!calmo) await $(sel).animate([{ opacity: getComputedStyle($(sel)).opacity }, { opacity: 0 }], { duration: 240, easing: "ease-in-out", fill: "forwards" }).finished.catch(() => {});
+    sel = redesenha.sel;
+    redesenha = null;
+    const antes = card.offsetHeight;
+    cresce?.cancel();
+    ficha();
+    $("#ficha-corpo").getAnimations().forEach((a) => a.cancel());
+    if (!$("#ficha").contains(document.activeElement)) $("#ficha").focus();
+    KX.aparece($(sel));
+    const depois = card.offsetHeight;
+    if (calmo || !antes || antes === depois) return;
+    const tempo = { duration: 560, easing: "cubic-bezier(.3, .1, .2, 1)" };
+    cresce = card.animate([{ height: `${antes}px` }, { height: `${depois}px` }], tempo);
+    $(".ficha-rola").animate([{ overflowY: "hidden" }, { overflowY: "hidden" }], tempo); // sem barra de rolagem enquanto cresce
   }
 
   KX.abreFicha = (id) => {
     aberto = KX.clientes[id];
+    parte = "cobranca";
+    todos = false;
     ficha();
-    bootstrap.Offcanvas.getOrCreateInstance($("#ficha")).show();
+    bootstrap.Modal.getOrCreateInstance($("#ficha")).show();
   };
-  KX.ligaFicha = () => $("#ficha-corpo").addEventListener("click", (ev) => {
-    const b = ev.target.closest("[data-acao]");
-    if (!b) return;
-    if (b.dataset.acao === "enviar") KX.enviar(aberto, KX.proximoEnvio(aberto));
-    else { aberto.pago = true; KX.recado(`${aberto.nome}: parcela marcada como paga neste exemplo.`); }
-    ficha();
-    if (!$("#ficha").contains(document.activeElement)) $("#ficha").focus();
-    KX.atualizaTela();
-  });
+  KX.fechaFicha = () => bootstrap.Modal.getInstance($("#ficha"))?.hide();
+  KX.ligaFicha = () => {
+    $("#ficha-corpo").addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-acao],[data-parte],[data-todos]");
+      if (!b || (b.dataset.acao && aberto.pago) || (redesenha && b.dataset.acao === "enviar")) return; // clique duplo não envia dois avisos
+      if ("todos" in b.dataset) { todos = !todos; trocaFicha(".ficha-parte"); return; }
+      if (b.dataset.parte) {
+        if (parte === b.dataset.parte) return;
+        parte = b.dataset.parte;
+        for (const x of b.parentElement.children) x.setAttribute("aria-pressed", x === b);
+        trocaFicha(".ficha-parte");
+        return;
+      }
+      if (b.dataset.acao === "fluxo") {
+        KX.montaFluxo(aberto);
+        KX.fechaFicha();
+        if (location.hash === "#avisos") KX.atualizaTela(); else location.hash = "avisos";
+        return;
+      }
+      const paga = b.dataset.acao === "pago";
+      if (paga) { aberto.pago = true; KX.recado(`${aberto.nome}: parcela marcada como paga neste exemplo.`); }
+      else KX.enviar(aberto, KX.proximoEnvio(aberto));
+      KX.atualizaTela();
+      trocaFicha(paga ? "#ficha-corpo" : ".ficha-parte");
+    });
+    /* ao fechar, o teclado volta para o cliente que estava aberto */
+    $("#ficha").addEventListener("hidden.bs.modal", () => {
+      if (document.activeElement === document.body) $(`.tela:not([hidden]) tr[data-ficha="${aberto.id}"] button`)?.focus({ preventScroll: true });
+    });
+  };
 })();

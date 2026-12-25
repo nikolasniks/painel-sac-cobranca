@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-bs-theme="light">
+<html lang="pt-BR" data-bs-theme="dark" data-fora>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,67 +10,171 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Koex Painel">
+<script src="js/tema.js?v=39"></script>
 <title>Início | Painel Koex</title>
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="vendor/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="css/tema.css?v=3">
-<link rel="stylesheet" href="css/telas.css?v=3">
-<link rel="stylesheet" href="css/animacoes.css?v=3">
+<link rel="stylesheet" href="css/tema.css?v=39">
+<link rel="stylesheet" href="css/moldura.css?v=39">
+<link rel="stylesheet" href="css/telas.css?v=39">
+<link rel="stylesheet" href="css/inicio.css?v=39">
+<link rel="stylesheet" href="css/fluxo.css?v=39">
+<link rel="stylesheet" href="css/sac.css?v=39">
+<link rel="stylesheet" href="css/ajustes.css?v=39">
+<link rel="stylesheet" href="css/entrada.css?v=39">
+<link rel="stylesheet" href="css/animacoes.css?v=39">
 </head>
 <body data-tela="inicio">
 
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="koex" viewBox="248 350 1426 382">
+      <path d="M 500.9 703.2 L 452.9 703.2 C 449.9 703.2 447 701.9 445.1 699.5 L 337.5 565.9 C 335.6 563.6 332.8 562.2 329.8 562.2 L 250 562.2 L 250 367.1 C 250 361.6 254.4 357.2 259.9 357.2 L 295.8 357.2 C 301.3 357.2 305.8 361.6 305.8 367.1 L 305.8 500.6 C 305.8 506.1 310.2 510.6 315.7 510.6 L 328.3 510.6 C 331.6 510.6 334.6 509 336.5 506.3 L 437.9 361.4 C 439.8 358.7 442.8 357.2 446.1 357.2 L 490.9 357.2 C 499 357.2 503.7 366.2 499.1 372.8 L 388.5 529.7 C 385.9 533.4 386.1 538.3 388.9 541.7 L 508.6 687 C 513.9 693.5 509.3 703.2 500.9 703.2 Z"/>
+      <path fill-rule="evenodd" d="M 312.6 599.7 L 312.6 718.6 C 312.6 726 304.8 730.8 298.2 727.5 L 250 703.2 L 250 562.2 L 307.1 590.9 C 310.5 592.6 312.6 596 312.6 599.7 Z M 295.6 656.5 C 301 661.2 304.6 645.7 298 644.3 C 293.8 643.4 292.1 653.4 295.6 656.5 Z"/>
+      <path fill-rule="evenodd" d="M 565.9 530.2 C 565.9 505.8 570.5 482.7 579.8 461 C 589.1 439.3 601.8 420.3 618 404.2 C 634.2 388 653.1 375.2 674.8 365.9 C 696.5 356.6 719.7 352 744.5 352 C 769.3 352 792.5 356.6 814.2 365.9 C 835.9 375.2 854.9 388 871 404.2 C 887.2 420.4 900 439.3 909.2 461 C 918.5 482.7 923.2 505.7 923.2 530.2 C 923.2 554.7 918.5 578.2 909.2 599.7 C 900 621.2 887.2 640.1 871 656.2 C 854.8 672.4 835.9 685.2 814.2 694.5 C 792.5 703.8 769.3 708.4 744.5 708.4 C 719.7 708.4 696.5 703.8 674.8 694.5 C 653.1 685.2 634.2 672.4 618 656.2 C 601.8 640.1 589.1 621.2 579.8 599.7 C 570.5 578.2 565.9 555 565.9 530.2 Z M 624.7 530.2 C 624.7 547.1 627.9 562.9 634.3 577.7 C 640.7 592.5 649.3 605.4 660.1 616.5 C 670.9 627.5 683.6 636.3 698.1 642.8 C 712.5 649.3 728 652.6 744.5 652.6 C 761 652.6 776.6 649.3 791.3 642.8 C 805.9 636.3 818.6 627.5 829.5 616.5 C 840.3 605.4 848.8 592.5 855 577.7 C 861.2 562.9 864.3 547.1 864.3 530.2 C 864.3 513.3 861.1 497.5 854.8 482.7 C 848.4 467.9 839.8 454.9 828.9 443.7 C 818.1 432.5 805.5 423.7 791 417.3 C 776.5 411 761 407.8 744.5 407.8 C 728 407.8 712.5 411 698.1 417.3 C 683.6 423.7 670.9 432.5 660.1 443.7 C 649.3 454.9 640.7 467.9 634.3 482.7 C 627.9 497.5 624.7 513.3 624.7 530.2 Z"/>
+      <path d="M 1025.2 357.2 L 1248.6 357.2 C 1254.1 357.2 1258.5 361.6 1258.5 367.1 L 1258.5 398.4 C 1258.5 403.9 1254.1 408.3 1248.6 408.3 L 1081 408.3 C 1075.5 408.3 1071.1 412.8 1071.1 418.2 L 1071.1 496.5 C 1071.1 502 1075.5 506.5 1081 506.5 L 1219.1 506.5 C 1224.6 506.5 1229.1 510.9 1229.1 516.4 L 1229.1 545.1 C 1229.1 550.6 1224.6 555 1219.1 555 L 1081 555 C 1075.5 555 1071.1 559.5 1071.1 565 L 1071.1 642.2 C 1071.1 647.7 1075.5 652.1 1081 652.1 L 1248.6 652.1 C 1254.1 652.1 1258.5 656.6 1258.5 662.1 L 1258.5 693.4 C 1258.5 698.9 1254.1 703.3 1248.6 703.3 L 1025.2 703.3 C 1019.7 703.3 1015.3 698.9 1015.3 693.4 L 1015.3 367.1 C 1015.3 361.6 1019.7 357.2 1025.2 357.2 Z"/>
+      <path d="M 1553.2 529.4 L 1669.1 687.4 C 1673.9 694 1669.2 703.2 1661.1 703.2 L 1617.5 703.2 C 1614.3 703.2 1611.4 701.7 1609.5 699.2 L 1520.6 578.9 C 1519.1 576.8 1515.9 576.7 1514.4 578.9 L 1424.9 699.2 C 1423.1 701.8 1420.1 703.2 1417 703.2 L 1373.4 703.2 C 1365.3 703.2 1360.6 694 1365.4 687.4 L 1481.2 529.4 C 1482.2 528 1482.2 526.2 1481.2 524.8 L 1369.6 373 C 1364.7 366.4 1369.4 357.2 1377.5 357.2 L 1421.6 357.2 C 1424.8 357.2 1427.7 358.6 1429.6 361.2 L 1514.4 475.4 C 1515.9 477.5 1519.1 477.5 1520.6 475.4 L 1604.9 361.2 C 1606.7 358.7 1609.7 357.2 1612.9 357.2 L 1656.9 357.2 C 1665 357.2 1669.7 366.4 1664.9 373 L 1553.2 524.8 C 1552.2 526.2 1552.2 528 1553.2 529.4 Z"/>
+  </symbol>
+  <symbol id="i-wallet2" viewBox="0 0 16 16"><path d="M12.136.326A1.5 1.5 0 0 1 14 1.78V3h.5A1.5 1.5 0 0 1 16 4.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 0 13.5v-9a1.5 1.5 0 0 1 1.432-1.499zM5.562 3H13V1.78a.5.5 0 0 0-.621-.484zM1.5 4a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h13a.5.5 0 0 0 .5-.5v-9a.5.5 0 0 0-.5-.5z"/></symbol>
+  <symbol id="i-clock-history" viewBox="0 0 16 16"><path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z"/><path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z"/><path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5"/></symbol>
+  <symbol id="i-graph-up" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M0 0h1v15h15v1H0zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 16 16"><path d="M13.442 2.558a.625.625 0 0 1 0 .884l-10 10a.625.625 0 1 1-.884-.884l10-10a.625.625 0 0 1 .884 0M4.5 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m0 1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5m7 6a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m0 1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5"/></symbol>
+  <symbol id="i-diagram-3" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M6 3.5A1.5 1.5 0 0 1 7.5 2h1A1.5 1.5 0 0 1 10 3.5v1A1.5 1.5 0 0 1 8.5 6v1H14a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0V8h-5v.5a.5.5 0 0 1-1 0v-1A.5.5 0 0 1 2 7h5.5V6A1.5 1.5 0 0 1 6 4.5zM8.5 5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5zM0 11.5A1.5 1.5 0 0 1 1.5 10h1A1.5 1.5 0 0 1 4 11.5v1A1.5 1.5 0 0 1 2.5 14h-1A1.5 1.5 0 0 1 0 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5A1.5 1.5 0 0 1 7.5 10h1a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 8.5 14h-1A1.5 1.5 0 0 1 6 12.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm4.5.5a1.5 1.5 0 0 1 1.5-1.5h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5zm1.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 16 16"><path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/><path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 16 16"><path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708M3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026z"/></symbol>
+  <symbol id="i-building" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM4 5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM7.5 5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM4.5 8a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/><path d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zm11 0H3v14h3v-2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V15h3z"/></symbol>
+  <symbol id="i-telephone" viewBox="0 0 16 16"><path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></symbol>
   <symbol id="i-bell" viewBox="0 0 16 16"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 16 16"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></symbol>
+  <symbol id="i-envelope" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></symbol>
+  <symbol id="i-chat-left-text" viewBox="0 0 16 16"><path d="M14 1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4.414A2 2 0 0 0 3 11.586l-2 2V2a1 1 0 0 1 1-1zM2 0a2 2 0 0 0-2 2v12.793a.5.5 0 0 0 .854.353l2.853-2.853A1 1 0 0 1 4.414 12H14a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2z"/><path d="M3 3.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9a.5.5 0 0 1-.5-.5M3 6a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 0 1h-9A.5.5 0 0 1 3 6m0 2.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5"/></symbol>
+  <symbol id="i-robot" viewBox="0 0 16 16"><path d="M6 12.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 0 1h-3a.5.5 0 0 1-.5-.5M3 8.062C3 6.76 4.235 5.765 5.53 5.886a26.6 26.6 0 0 0 4.94 0C11.765 5.765 13 6.76 13 8.062v1.157a.93.93 0 0 1-.765.935c-.845.147-2.34.346-4.235.346s-3.39-.2-4.235-.346A.93.93 0 0 1 3 9.219zm4.542-.827a.25.25 0 0 0-.217.068l-.92.9a25 25 0 0 1-1.871-.183.25.25 0 0 0-.068.495c.55.076 1.232.149 2.02.193a.25.25 0 0 0 .189-.071l.754-.736.847 1.71a.25.25 0 0 0 .404.062l.932-.97a25 25 0 0 0 1.922-.188.25.25 0 0 0-.068-.495c-.538.074-1.207.145-1.98.189a.25.25 0 0 0-.166.076l-.754.785-.842-1.7a.25.25 0 0 0-.182-.135"/><path d="M8.5 1.866a1 1 0 1 0-1 0V3h-2A4.5 4.5 0 0 0 1 7.5V8a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1v-.5A4.5 4.5 0 0 0 10.5 3h-2zM14 7.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5A3.5 3.5 0 0 1 5.5 4h5A3.5 3.5 0 0 1 14 7.5"/></symbol>
+  <symbol id="i-grip-vertical" viewBox="0 0 16 16"><path d="M7 2a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0M7 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0M7 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-3 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-3 3a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></symbol>
+  <symbol id="i-arrow-repeat" viewBox="0 0 16 16"><path d="M11.534 7h3.932a.25.25 0 0 1 .192.41l-1.966 2.36a.25.25 0 0 1-.384 0l-1.966-2.36a.25.25 0 0 1 .192-.41m-11 2h3.932a.25.25 0 0 0 .192-.41L2.692 6.23a.25.25 0 0 0-.384 0L.342 8.59A.25.25 0 0 0 .534 9"/><path fill-rule="evenodd" d="M8 3c-1.552 0-2.94.707-3.857 1.818a.5.5 0 1 1-.771-.636A6.002 6.002 0 0 1 13.917 7H12.9A5 5 0 0 0 8 3M3.1 9a5.002 5.002 0 0 0 8.757 2.182.5.5 0 1 1 .771.636A6.002 6.002 0 0 1 2.083 9z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 16 16"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492M5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115z"/></symbol>
+<symbol id="i-plug" viewBox="0 0 16 16"><path d="M6 0a.5.5 0 0 1 .5.5V3h3V.5a.5.5 0 0 1 1 0V3h1a.5.5 0 0 1 .5.5v3A3.5 3.5 0 0 1 8.5 10c-.002.434-.01.845-.04 1.22-.041.514-.126 1.003-.317 1.424a2.08 2.08 0 0 1-.97 1.028C6.725 13.9 6.169 14 5.5 14c-.998 0-1.61.33-1.974.718A1.92 1.92 0 0 0 3 16H2c0-.616.232-1.367.797-1.968C3.374 13.42 4.261 13 5.5 13c.581 0 .962-.088 1.218-.219.241-.123.4-.3.514-.55.121-.266.193-.621.23-1.09.027-.34.035-.718.037-1.141A3.5 3.5 0 0 1 4 6.5v-3a.5.5 0 0 1 .5-.5h1V.5A.5.5 0 0 1 6 0M5 4v2.5A2.5 2.5 0 0 0 7.5 9h1A2.5 2.5 0 0 0 11 6.5V4z"/></symbol>
+<symbol id="i-cloud" viewBox="0 0 16 16"><path d="M4.406 3.342A5.53 5.53 0 0 1 8 2c2.69 0 4.923 2 5.166 4.579C14.758 6.804 16 8.137 16 9.773 16 11.569 14.502 13 12.687 13H3.781C1.708 13 0 11.366 0 9.318c0-1.763 1.266-3.223 2.942-3.593.143-.863.698-1.723 1.464-2.383m.653.757c-.757.653-1.153 1.44-1.153 2.056v.448l-.445.049C2.064 6.805 1 7.952 1 9.318 1 10.785 2.23 12 3.781 12h8.906C13.98 12 15 10.988 15 9.773c0-1.216-1.02-2.228-2.313-2.228h-.5v-.5C12.188 4.825 10.328 3 8 3a4.53 4.53 0 0 0-2.941 1.1z"/></symbol>
+<symbol id="i-x-lg" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></symbol>
+<symbol id="i-trash3" viewBox="0 0 16 16"><path d="M6.5 1h3a.5.5 0 0 1 .5.5v1H6v-1a.5.5 0 0 1 .5-.5M11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3A1.5 1.5 0 0 0 5 1.5v1H1.5a.5.5 0 0 0 0 1h.538l.853 10.66A2 2 0 0 0 4.885 16h6.23a2 2 0 0 0 1.994-1.84l.853-10.66h.538a.5.5 0 0 0 0-1zm1.958 1-.846 10.58a1 1 0 0 1-.997.92h-6.23a1 1 0 0 1-.997-.92L3.042 3.5zm-7.487 1a.5.5 0 0 1 .528.47l.5 8.5a.5.5 0 0 1-.998.06L5 5.03a.5.5 0 0 1 .47-.53Zm5.058 0a.5.5 0 0 1 .47.53l-.5 8.5a.5.5 0 1 1-.998-.06l.5-8.5a.5.5 0 0 1 .528-.47M8 4.5a.5.5 0 0 1 .5.5v8.5a.5.5 0 0 1-1 0V5a.5.5 0 0 1 .5-.5"/></symbol>
   <symbol id="i-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></symbol>
   <symbol id="i-chevron-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></symbol>
   <symbol id="i-dash-lg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 8a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11A.5.5 0 0 1 2 8"/></symbol>
   <symbol id="i-headset" viewBox="0 0 16 16"><path d="M8 1a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a6 6 0 1 1 12 0v6a2.5 2.5 0 0 1-2.5 2.5H9.366a1 1 0 0 1-.866.5h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 .866.5H11.5A1.5 1.5 0 0 0 13 12h-1a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1V6a5 5 0 0 0-5-5"/></symbol>
   <symbol id="i-house" viewBox="0 0 16 16"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/></symbol>
   <symbol id="i-people" viewBox="0 0 16 16"><path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></symbol>
+  <symbol id="i-circle-half" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></symbol>
   <symbol id="i-plus-lg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></symbol>
   <symbol id="i-search" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></symbol>
 </svg>
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo">
-  <a class="marca" href="#inicio" aria-label="Koex, ir para o início">
-    <svg viewBox="248 350 1426 382" fill="currentColor" aria-hidden="true">
-      <path d="M 500.9 703.2 L 452.9 703.2 C 449.9 703.2 447 701.9 445.1 699.5 L 337.5 565.9 C 335.6 563.6 332.8 562.2 329.8 562.2 L 250 562.2 L 250 367.1 C 250 361.6 254.4 357.2 259.9 357.2 L 295.8 357.2 C 301.3 357.2 305.8 361.6 305.8 367.1 L 305.8 500.6 C 305.8 506.1 310.2 510.6 315.7 510.6 L 328.3 510.6 C 331.6 510.6 334.6 509 336.5 506.3 L 437.9 361.4 C 439.8 358.7 442.8 357.2 446.1 357.2 L 490.9 357.2 C 499 357.2 503.7 366.2 499.1 372.8 L 388.5 529.7 C 385.9 533.4 386.1 538.3 388.9 541.7 L 508.6 687 C 513.9 693.5 509.3 703.2 500.9 703.2 Z"/>
-      <path fill-rule="evenodd" d="M 312.6 599.7 L 312.6 718.6 C 312.6 726 304.8 730.8 298.2 727.5 L 250 703.2 L 250 562.2 L 307.1 590.9 C 310.5 592.6 312.6 596 312.6 599.7 Z M 295.6 656.5 C 301 661.2 304.6 645.7 298 644.3 C 293.8 643.4 292.1 653.4 295.6 656.5 Z"/>
-      <path fill-rule="evenodd" d="M 565.9 530.2 C 565.9 505.8 570.5 482.7 579.8 461 C 589.1 439.3 601.8 420.3 618 404.2 C 634.2 388 653.1 375.2 674.8 365.9 C 696.5 356.6 719.7 352 744.5 352 C 769.3 352 792.5 356.6 814.2 365.9 C 835.9 375.2 854.9 388 871 404.2 C 887.2 420.4 900 439.3 909.2 461 C 918.5 482.7 923.2 505.7 923.2 530.2 C 923.2 554.7 918.5 578.2 909.2 599.7 C 900 621.2 887.2 640.1 871 656.2 C 854.8 672.4 835.9 685.2 814.2 694.5 C 792.5 703.8 769.3 708.4 744.5 708.4 C 719.7 708.4 696.5 703.8 674.8 694.5 C 653.1 685.2 634.2 672.4 618 656.2 C 601.8 640.1 589.1 621.2 579.8 599.7 C 570.5 578.2 565.9 555 565.9 530.2 Z M 624.7 530.2 C 624.7 547.1 627.9 562.9 634.3 577.7 C 640.7 592.5 649.3 605.4 660.1 616.5 C 670.9 627.5 683.6 636.3 698.1 642.8 C 712.5 649.3 728 652.6 744.5 652.6 C 761 652.6 776.6 649.3 791.3 642.8 C 805.9 636.3 818.6 627.5 829.5 616.5 C 840.3 605.4 848.8 592.5 855 577.7 C 861.2 562.9 864.3 547.1 864.3 530.2 C 864.3 513.3 861.1 497.5 854.8 482.7 C 848.4 467.9 839.8 454.9 828.9 443.7 C 818.1 432.5 805.5 423.7 791 417.3 C 776.5 411 761 407.8 744.5 407.8 C 728 407.8 712.5 411 698.1 417.3 C 683.6 423.7 670.9 432.5 660.1 443.7 C 649.3 454.9 640.7 467.9 634.3 482.7 C 627.9 497.5 624.7 513.3 624.7 530.2 Z"/>
-      <path d="M 1025.2 357.2 L 1248.6 357.2 C 1254.1 357.2 1258.5 361.6 1258.5 367.1 L 1258.5 398.4 C 1258.5 403.9 1254.1 408.3 1248.6 408.3 L 1081 408.3 C 1075.5 408.3 1071.1 412.8 1071.1 418.2 L 1071.1 496.5 C 1071.1 502 1075.5 506.5 1081 506.5 L 1219.1 506.5 C 1224.6 506.5 1229.1 510.9 1229.1 516.4 L 1229.1 545.1 C 1229.1 550.6 1224.6 555 1219.1 555 L 1081 555 C 1075.5 555 1071.1 559.5 1071.1 565 L 1071.1 642.2 C 1071.1 647.7 1075.5 652.1 1081 652.1 L 1248.6 652.1 C 1254.1 652.1 1258.5 656.6 1258.5 662.1 L 1258.5 693.4 C 1258.5 698.9 1254.1 703.3 1248.6 703.3 L 1025.2 703.3 C 1019.7 703.3 1015.3 698.9 1015.3 693.4 L 1015.3 367.1 C 1015.3 361.6 1019.7 357.2 1025.2 357.2 Z"/>
-      <path d="M 1553.2 529.4 L 1669.1 687.4 C 1673.9 694 1669.2 703.2 1661.1 703.2 L 1617.5 703.2 C 1614.3 703.2 1611.4 701.7 1609.5 699.2 L 1520.6 578.9 C 1519.1 576.8 1515.9 576.7 1514.4 578.9 L 1424.9 699.2 C 1423.1 701.8 1420.1 703.2 1417 703.2 L 1373.4 703.2 C 1365.3 703.2 1360.6 694 1365.4 687.4 L 1481.2 529.4 C 1482.2 528 1482.2 526.2 1481.2 524.8 L 1369.6 373 C 1364.7 366.4 1369.4 357.2 1377.5 357.2 L 1421.6 357.2 C 1424.8 357.2 1427.7 358.6 1429.6 361.2 L 1514.4 475.4 C 1515.9 477.5 1519.1 477.5 1520.6 475.4 L 1604.9 361.2 C 1606.7 358.7 1609.7 357.2 1612.9 357.2 L 1656.9 357.2 C 1665 357.2 1669.7 366.4 1664.9 373 L 1553.2 524.8 C 1552.2 526.2 1552.2 528 1553.2 529.4 Z"/>
-    </svg>
-  </a>
-  <nav class="abas" aria-label="Telas do painel">
-    <span class="abas-marca" aria-hidden="true"></span>
-    <a href="#inicio" data-aba="inicio"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg><span>Início</span></a>
-    <a href="#clientes" data-aba="clientes"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><span>Clientes</span></a>
-    <a href="#avisos" data-aba="avisos"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>Avisos</span></a>
-    <a href="#sac" data-aba="sac"><svg class="ic" aria-hidden="true"><use href="#i-headset"/></svg><span>SAC</span><b class="conta-aba" id="conta-sac"></b></a>
-  </nav>
+<noscript><p>Este painel precisa do JavaScript ligado no navegador.</p></noscript>
+
+<!-- login -->
+<div class="entrada" id="entrada">
+  <form id="form-entrada" novalidate>
+    <h1 class="entrada-logo"><span class="visually-hidden">Entrar no painel Koex</span><svg viewBox="0 0 1426 382" fill="currentColor" aria-hidden="true"><use href="#koex"/></svg></h1>
+    <div class="entrada-campo"><label class="form-label" for="en-gmail">Gmail</label>
+      <input class="form-control" id="en-gmail" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="80" required aria-describedby="en-erro"></div>
+    <div class="entrada-campo"><label class="form-label" for="en-senha">Senha</label>
+      <input class="form-control" id="en-senha" type="password" autocomplete="current-password" maxlength="80" required aria-describedby="en-erro"></div>
+    <button type="submit" class="btn btn-primary">Entrar</button>
+    <p class="entrada-erro" id="en-erro" role="alert"></p>
+  </form>
+</div>
+
+<div class="janela">
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Koex, ir para o início"><svg viewBox="0 0 1426 382" fill="currentColor" aria-hidden="true"><use href="#koex"/></svg></a>
   <span class="exemplo">Dados de exemplo</span>
 </header>
+<div class="topo">
+  <div class="total g-total"></div>
+  <nav class="abas" aria-label="Telas do painel">
+    <span class="abas-marca" aria-hidden="true"></span>
+    <a href="#inicio" data-aba="inicio"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg><span>Início</span><small></small><i class="fio" aria-hidden="true"><b></b></i></a>
+    <a href="#clientes" data-aba="clientes"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><span>Clientes</span><small></small><i class="fio" aria-hidden="true"><b></b></i></a>
+    <a href="#avisos" data-aba="avisos"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>Avisos</span><small></small><i class="fio" aria-hidden="true"><b></b></i></a>
+    <a href="#sac" data-aba="sac"><svg class="ic" aria-hidden="true"><use href="#i-headset"/></svg><span>SAC</span><small></small><i class="fio" aria-hidden="true"><b></b></i><em class="conta-aba" id="conta-sac"></em></a>
+    <a href="#configuracoes" data-aba="configuracoes" aria-label="Configurações"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg><span class="nome-longo">Configurações</span><span class="nome-curto">Config.</span></a>
+  </nav>
+</div>
 
 <main id="conteudo" tabindex="-1">
   <section class="tela" id="tela-inicio" aria-labelledby="t-inicio"></section>
   <section class="tela" id="tela-clientes" aria-labelledby="t-clientes" hidden></section>
   <section class="tela" id="tela-avisos" aria-labelledby="t-avisos" hidden></section>
   <section class="tela" id="tela-sac" aria-labelledby="t-sac" hidden></section>
-  <noscript><p>Este painel precisa do JavaScript ligado no navegador.</p></noscript>
+  <section class="tela" id="tela-configuracoes" aria-labelledby="t-configuracoes" hidden></section>
 </main>
+</div>
 
-<!-- ficha do cliente: lateral no computador, tela inteira no celular -->
-<div class="offcanvas offcanvas-end ficha" tabindex="-1" id="ficha" aria-labelledby="ficha-nome">
-  <div class="offcanvas-header">
-    <div><h2 class="offcanvas-title" id="ficha-nome"></h2><p class="resumo" id="ficha-local"></p></div>
-    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+<!-- ficha do cliente: um card pequeno no meio da tela -->
+<div class="modal fade ficha" id="ficha" tabindex="-1" aria-labelledby="ficha-nome" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div><h2 class="modal-title" id="ficha-nome"></h2><p class="resumo" id="ficha-local"></p></div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div id="ficha-corpo"></div>
+    </div>
   </div>
-  <div class="offcanvas-body" id="ficha-corpo"></div>
+</div>
+
+<div class="modal fade" id="novo-cliente" tabindex="-1" aria-labelledby="cliente-titulo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable larga">
+    <form class="modal-content" id="form-cliente" novalidate autocomplete="off">
+      <div class="modal-header">
+        <h2 class="modal-title" id="cliente-titulo">Cadastrar cliente</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <div class="dados">
+          <div><label class="form-label" for="cl-nome">Nome</label>
+            <input class="form-control" id="cl-nome" type="text" maxlength="60" required aria-describedby="cl-nome-erro">
+            <div class="invalid-feedback" id="cl-nome-erro">Coloque o nome do cliente.</div></div>
+          <div><label class="form-label" for="cl-doc">CPF ou CNPJ <span class="dica">opcional</span></label>
+            <input class="form-control" id="cl-doc" type="text" inputmode="numeric" maxlength="20" aria-describedby="cl-doc-erro">
+            <div class="invalid-feedback" id="cl-doc-erro">CPF tem 11 números e CNPJ tem 14.</div></div>
+          <div><label class="form-label" for="cl-fone">WhatsApp</label>
+            <input class="form-control" id="cl-fone" type="tel" maxlength="20" placeholder="Ex.: (61) 90000-0000" aria-describedby="cl-fone-erro">
+            <div class="invalid-feedback" id="cl-fone-erro">Confira o número, com DDD.</div></div>
+          <div><label class="form-label" for="cl-email">E-mail</label>
+            <input class="form-control" id="cl-email" type="email" maxlength="80" aria-describedby="cl-email-erro">
+            <div class="invalid-feedback" id="cl-email-erro">Confira o e-mail.</div></div>
+          <div><label class="form-label" for="cl-local">Empreendimento</label>
+            <input class="form-control" id="cl-local" type="text" maxlength="40" list="cl-locais" required aria-describedby="cl-local-erro">
+            <div class="invalid-feedback" id="cl-local-erro">Escolha ou escreva o empreendimento.</div></div>
+          <div><label class="form-label" for="cl-unidade">Unidade</label>
+            <input class="form-control" id="cl-unidade" type="text" maxlength="30" placeholder="Ex.: Bloco A, 102" required aria-describedby="cl-unidade-erro">
+            <div class="invalid-feedback" id="cl-unidade-erro">Coloque a unidade.</div></div>
+          <fieldset><legend class="form-label">Tipo de cobrança</legend>
+            <div class="escolhas" id="cl-tipos"></div></fieldset>
+          <fieldset id="cl-parcelas"><legend class="form-label">Parcela</legend>
+            <div class="parcelas"><input class="form-control" id="cl-parcela" type="number" inputmode="numeric" min="1" max="600" value="1" aria-label="Parcela atual" aria-describedby="cl-parcela-erro">
+              <span>de</span><input class="form-control" id="cl-total" type="number" inputmode="numeric" min="1" max="600" aria-label="Total de parcelas" aria-describedby="cl-parcela-erro"></div>
+            <div class="invalid-feedback" id="cl-parcela-erro">Coloque a parcela atual e o total.</div></fieldset>
+          <div class="meia"><label class="form-label" for="cl-valor">Valor</label>
+            <input class="form-control" id="cl-valor" type="text" inputmode="decimal" maxlength="16" placeholder="Ex.: 612,40" required aria-describedby="cl-valor-erro">
+            <div class="invalid-feedback" id="cl-valor-erro">Coloque o valor, como 612,40.</div></div>
+          <div class="meia"><label class="form-label" for="cl-venc">Vencimento</label>
+            <input class="form-control" id="cl-venc" type="date" required aria-describedby="cl-venc-erro">
+            <div class="invalid-feedback" id="cl-venc-erro">Escolha uma data de até 2 anos atrás ou 5 anos à frente.</div></div>
+        </div>
+        <datalist id="cl-locais"></datalist>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-contorno" data-bs-dismiss="modal" data-cancelar>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Cadastrar cliente</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <div class="modal fade" id="novo-chamado" tabindex="-1" aria-labelledby="novo-titulo" aria-hidden="true">
@@ -104,16 +208,20 @@
 </div>
 
 <div class="toast-container" aria-live="polite" aria-atomic="true">
-  <div class="toast" id="recado" role="status" data-bs-delay="3800"><div class="toast-body"></div></div>
+  <div class="toast" id="recado" role="status" data-bs-delay="6000"><div class="toast-body"></div><button type="button" class="desfaz" data-desfaz hidden>Desfazer</button></div>
 </div>
 
 <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
-<script src="js/dados.js?v=3" defer></script>
-<script src="js/nucleo.js?v=3" defer></script>
-<script src="js/inicio.js?v=3" defer></script>
-<script src="js/clientes.js?v=3" defer></script>
-<script src="js/avisos.js?v=3" defer></script>
-<script src="js/sac.js?v=3" defer></script>
-<script src="js/app.js?v=3" defer></script>
+<script src="js/dados.js?v=39" defer></script>
+<script src="js/nucleo.js?v=39" defer></script>
+<script src="js/movimento.js?v=39" defer></script>
+<script src="js/inicio.js?v=39" defer></script>
+<script src="js/clientes.js?v=39" defer></script>
+<script src="js/avisos.js?v=39" defer></script>
+<script src="js/sac.js?v=39" defer></script>
+<script src="js/ajustes.js?v=39" defer></script>
+<script src="js/cadastro.js?v=39" defer></script>
+<script src="js/entrada.js?v=39" defer></script>
+<script src="js/app.js?v=39" defer></script>
 </body>
 </html>

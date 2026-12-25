@@ -1,0 +1,30 @@
+/* Tela de login: só a luz, a logo e os campos. */
+[data-fora] :is(.janela, .pular) { display: none; }
+/* até o script decidir se mostra o login ou o painel, a página fica só escura */
+[data-fora]:not([data-surge]) .entrada { visibility: hidden; }
+[data-fora]:not([data-surge]) body::before { opacity: 0; }
+/* a logo ainda está a caminho do lugar dela no painel */
+[data-chega] :is(.topo, .exemplo, main) { visibility: hidden; }
+
+.entrada { min-height: 100dvh; display: grid; place-items: center; padding: calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom)); }
+.entrada form { width: min(320px, 100%); margin-bottom: 6vh; }
+.entrada-logo { margin: 0 0 40px; text-align: center; color: var(--koex-laranja); line-height: 0; }
+.entrada-logo svg { width: 208px; aspect-ratio: 1426 / 382; }
+.entrada-campo { margin-bottom: 14px; }
+.entrada .form-control { min-height: 48px; padding-inline: 16px; border-radius: 14px; background-color: var(--campo-solto); }
+.entrada .form-control:focus { background-color: var(--campo-solto-foco); }
+.entrada .form-control:-webkit-autofill { -webkit-text-fill-color: var(--texto); box-shadow: inset 0 0 0 60px var(--preenchido); }
+.entrada .btn { width: 100%; min-height: 48px; border-radius: 14px; }
+.entrada .entrada-campo:nth-of-type(2) { margin-bottom: 22px; }
+/* o espaço do erro já existe: quando ele aparece, nada muda de lugar */
+.entrada-erro { margin: 14px 0 0; min-height: 20px; line-height: 20px; font-size: .8125rem; color: var(--vencido-texto); text-align: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* primeiro a luz nasce no canto, depois a logo e os campos aparecem, um atrás do outro */
+  [data-surge] body::before { right: -60vw; /* no celular a luz é mais larga que a tela: sem isto ela cresceria com um corte reto */ transform-origin: 0 100%; animation: luz 1.9s cubic-bezier(.25, .5, .25, 1) backwards; }
+  @keyframes luz { from { opacity: 0; transform: scale(.55); } }
+  [data-surge] .entrada form > * { animation: entra-tela .9s ease-out .7s backwards; }
+  [data-surge] .entrada form > :nth-child(2) { animation-delay: 1.15s; }
+  [data-surge] .entrada form > :nth-child(3) { animation-delay: 1.3s; }
+  [data-surge] .entrada form > :nth-child(n + 4) { animation-delay: 1.45s; }
+}

@@ -1,0 +1,99 @@
+/* Tela de início. */
+.inicio { display: grid; gap: var(--vao); grid-template-columns: minmax(0, 1fr); }
+.inicio-total { background: var(--vidro); border-radius: var(--raio-widget); padding: 14px 16px; }
+.inicio .cabeca { border-bottom: 0; min-height: 44px; padding-block: 4px; }
+.link { border: 0; background: none; padding: 0; color: var(--suave); text-decoration: none; min-height: var(--toque); display: inline-flex; align-items: center; }
+.link:hover { color: var(--texto); text-decoration: underline; text-underline-offset: 3px; }
+
+/* avisos de hoje */
+.t-hoje tr { grid-template: "cli val" auto "sit acao" auto / minmax(0, 1fr) auto; }
+.t-hoje tbody tr { cursor: pointer; border-top: 1px solid var(--linha); border-bottom: 0; }
+.t-hoje tbody tr:hover { background: var(--dentro); }
+.t-hoje .t-cli { grid-area: cli; } .t-hoje .t-val { grid-area: val; text-align: right; align-self: start; white-space: nowrap; }
+.t-hoje .t-sit { grid-area: sit; } .t-hoje .t-acao { grid-area: acao; }
+.t-hoje .t-etapa, .t-hoje .t-canal { display: none; }
+.t-hoje .btn { min-height: calc(var(--toque) - 6px); }
+@media (pointer: coarse), (max-width: 767.98px) { .t-hoje .btn { min-height: 40px; } }
+
+/* cobranças do mês: três aros */
+.g-carteira { display: flex; flex-direction: column; }
+.aros { display: grid; flex: 1; gap: 10px; padding: 4px 14px 14px; }
+.aro { display: grid; grid-template-columns: 62px minmax(0, 1fr); align-items: center; gap: 14px; padding: 10px 14px; color: var(--texto); text-decoration: none; background: var(--bloco); border-radius: 16px; }
+.aro-vencido { background: var(--bloco-aviso); }
+.aro:hover { color: var(--texto); box-shadow: inset 0 0 0 99px rgba(var(--sobre), .05); }
+.aro .roda { position: relative; display: grid; place-items: center; width: 62px; height: 62px; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.aro svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.aro circle { fill: none; stroke: rgba(var(--sobre), .1); stroke-width: 2; }
+.aro .arco { stroke-width: 5; }
+.aro-vencido .arco { stroke: var(--vencido); } .aro-avencer .arco { stroke: var(--avencer); } .aro-pago .arco { stroke: var(--azul-vivo); }
+.aro b { display: block; font-size: 1.375rem; font-weight: 300; letter-spacing: -.02em; line-height: 1.35; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* tempo de atraso */
+.tempos { padding: 2px 16px 14px; }
+.tempos li { display: grid; grid-template-columns: 94px minmax(0, 1fr) 112px; align-items: center; gap: 12px; min-height: 32px; }
+.tempos .fio { height: 16px; }
+.tempos li > span:last-child { color: var(--suave); }
+
+/* gráfico */
+.g-grafico { display: flex; flex-direction: column; }
+.graf-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 20px; padding: 0 16px; }
+.grande b { font-size: 2rem; font-weight: 300; letter-spacing: -.02em; line-height: 1.25; margin-right: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.grande, .detalhe { color: var(--suave); } .grande b { color: var(--texto); }
+.detalhe { min-height: 20px; }
+.graf { flex: 1; display: grid; grid-template: minmax(150px, 1fr) 26px / 44px minmax(0, 1fr); padding: 34px 16px 6px 12px; }
+.eixo-y { position: relative; font-size: .75rem; color: var(--suave); }
+.eixo-y li { position: absolute; right: 12px; transform: translateY(50%); line-height: 1; white-space: nowrap; }
+.desenho { position: relative; container-type: size; cursor: crosshair; touch-action: pan-y; }
+.desenho > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.grade { stroke: rgba(var(--sobre), .08); }
+.area { fill: url(#fundo-area); stroke: none; }
+.linha-graf { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.linha-graf.parcial { stroke-dasharray: 4 4; }
+.cor-g-vencido { color: var(--vencido); } .cor-g-pago { color: var(--azul-vivo); } .cor-g-avencer { color: var(--avencer); }
+.alvo { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.alvo i { position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 2px currentColor, 0 0 0 13px color-mix(in srgb, currentColor 26%, transparent); }
+.alvo b { position: absolute; left: 0; bottom: calc(100% + 20px); transform: translateX(-50%); padding: 2px 8px; border-radius: 7px; background: currentColor; font-size: .75rem; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.alvo b span { color: var(--koex-escuro); } .cor-g-pago .alvo b span { color: var(--no-azul); }
+.alvo.no-fim b { transform: translateX(-88%); } .alvo.no-inicio b { transform: translateX(-12%); }
+.eixo-x { grid-column: 2; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); align-items: end; font-size: .75rem; color: var(--suave); text-align: center; }
+.eixo-x [data-ativo] { color: var(--texto); }
+@media (max-width: 599.98px) { .eixo-x.muitos li:nth-last-child(even):not([data-ativo]) { visibility: hidden; } .eixo-x li { white-space: nowrap; margin-inline: -4px; } }
+
+/* atendimento */
+.g-sac { display: flex; flex-direction: column; }
+.fila-sac { flex: 1; }
+.fila-sac li:nth-child(n+5) { display: none; }
+.fila-sac li:first-child { border-top: 0; }
+.fila-sac li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 16px; min-height: 52px; border-top: 1px solid var(--linha); }
+.fila-sac p { overflow-wrap: anywhere; }
+/* ação do widget: ocupa o rodapé inteiro */
+.rodape { min-height: 46px; border: 0; background: var(--alto); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.rodape:hover { background: rgba(var(--sobre), .2); }
+.rodape:focus-visible { outline-offset: -4px; border-radius: 0 0 var(--raio-widget) var(--raio-widget); }
+
+@media (max-width: 767.98px) { .abertura .g-enviar .btn { width: 100%; } .inicio-topo { flex-wrap: wrap; align-content: flex-start; } .inicio-topo .g-enviar { flex: 1 1 100%; } .inicio-topo .g-enviar:empty { display: none; } }
+@media (min-width: 640px) { .aros { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) and (max-width: 999.98px) { .aro { gap: 10px; padding-inline: 10px; } .aro b { font-size: 1.125rem; } }
+@media (min-width: 1200px) and (max-width: 1429.98px) { .aro { grid-template-columns: 54px minmax(0, 1fr); gap: 10px; padding-inline: 10px; } .aro .roda { width: 54px; height: 54px; } .aro b { font-size: 1.1875rem; } }
+@media (max-width: 399.98px) { .g-grafico .cabeca { flex-wrap: wrap; gap: 4px; } .g-grafico .segmento { width: calc(100% + 42px); margin: 4px 0 8px -42px; flex: none; } }
+@media (min-width: 768px) {
+  .inicio { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .inicio > :is(.inicio-total, .g-hoje, .g-carteira, .g-grafico) { grid-column: 1 / -1; }
+  .g-atraso { order: 1; } .g-sac { order: 2; } .g-grafico { min-height: 340px; }
+  .t-hoje tbody tr { border: 0; } .t-hoje :is(td, th) { padding-block: 6px; border-bottom: 0; border-top: 1px solid var(--linha); }
+  .t-hoje thead th { position: static; height: 32px; border-top: 0; }
+  .t-hoje .t-etapa { display: table-cell; } .t-hoje .t-cli { white-space: nowrap; }
+  .t-hoje .t-acao { width: 1%; text-align: right; }
+}
+@media (min-width: 960px) { .t-hoje .t-canal { display: table-cell; color: var(--suave); } }
+@media (min-width: 1100px) { .inicio-total { display: none; } }
+@media (min-width: 1200px) {
+  .inicio { grid-template-columns: minmax(0, 1fr) 350px; grid-template-rows: auto auto 1fr; }
+  .inicio > :is(.g-carteira, .g-grafico) { grid-column: 1; } .inicio > .g-hoje { grid-column: 1 / -1; }
+  .g-atraso, .g-sac { order: 0; }
+  .g-grafico { min-height: 290px; }
+  /* mostra quantos chamados couberem: o que não cabe inteiro passa para uma coluna escondida */
+  .fila-sac { display: flex; flex-flow: column wrap; height: 0; min-height: 208px; overflow: hidden; }
+  .fila-sac li { width: 100%; } .fila-sac li:nth-child(n+5) { display: grid; }
+}
+@media (max-width: 359.98px) { .tempos li { gap: 6px; } .graf { grid-template-columns: 38px minmax(0, 1fr); padding-inline: 8px; } }

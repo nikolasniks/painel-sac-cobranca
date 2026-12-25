@@ -6,15 +6,18 @@
 
   const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
   const curta = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit" });
+  const comAno = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit" });
 
   Object.assign(KX, {
     hoje,
     data(dias) { const d = new Date(hoje); d.setDate(d.getDate() + dias); return d; },
-    diaMes: (dias) => curta.format(KX.data(dias)),
+    /* longe de hoje, a data mostra também o ano */
+    diaMes: (dias) => (Math.abs(dias) > 180 ? comAno : curta).format(KX.data(dias)),
     semAcento: (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(),
     reais: (v) => moeda.format(v),
     plural: (n, um, varios) => `${n} ${n === 1 ? um : varios}`,
     esc: (t) => String(t).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`),
+    canto: (nome) => `<span class="canto" aria-hidden="true">${KX.ic(nome)}</span>`,
     ic: (nome) => `<svg class="ic" aria-hidden="true"><use href="#i-${nome}"/></svg>`,
     $: (sel, base = document) => base.querySelector(sel),
     calmo: () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -30,13 +33,42 @@
       alvo?.focus({ preventScroll: true });
     },
 
-    recado(texto) {
-      const el = KX.$("#recado");
+    /* com uma função em "desfaz", o recado ganha o botão Desfazer */
+    recado(texto, desfaz) {
+      const el = KX.$("#recado"), b = KX.$("[data-desfaz]", el);
       KX.$(".toast-body", el).textContent = texto;
+      b.hidden = !desfaz;
+      b.onclick = desfaz || null;
       bootstrap.Toast.getOrCreateInstance(el).show();
     },
+    /* depois de outra mudança, desfazer a anterior não vale mais */
+    semDesfazer() {
+      const b = KX.$("#recado [data-desfaz]");
+      b.hidden = true;
+      b.onclick = null;
+    },
+
+    /* botões em que só um fica marcado, dentro de um formulário */
+    escolhas: (nome, itens, marcado) => itens.map(([k, v]) =>
+      `<input type="radio" class="btn-check" name="${nome}" id="${nome}-${k}" value="${k}" ${k === marcado ? "checked" : ""}><label for="${nome}-${k}">${v.nome}</label>`).join(""),
+
+    /* botões de menos e mais em volta de um valor */
+    passador: (id, rotulo, texto, menos, mais) => `
+      <div class="passador" role="group" aria-label="${rotulo}">
+        <button type="button" data-k="${id}-" data-ajuste="${id}" data-passo-valor="-1" aria-label="Diminuir ${rotulo}" ${menos ? "" : "disabled"}>${KX.ic("dash-lg")}</button>
+        <output aria-live="polite">${texto}</output>
+        <button type="button" data-k="${id}+" data-ajuste="${id}" data-passo-valor="1" aria-label="Aumentar ${rotulo}" ${mais ? "" : "disabled"}>${KX.ic("plus-lg")}</button>
+      </div>`,
 
     /* --- cobrança --- */
+    encargosHtml() {
+      const r = KX.regras, pct = (n) => `${n.toLocaleString("pt-BR")}%`;
+      const c = KX.clientes[0], e = KX.encargos({ ...c, venc: -30, pago: false });
+      return `
+        <div class="encargo"><span>Multa por atraso</span>${KX.passador("multa", "multa", pct(r.multa), r.multa > 0, r.multa < 10)}</div>
+        <div class="encargo"><span>Juros ao mês</span>${KX.passador("juros", "juros", pct(r.juros), r.juros > 0, r.juros < 10)}</div>
+        <p class="nota">Vale para todos. Uma parcela de ${KX.reais(c.valor)} com 30 dias de atraso vai para <strong>${KX.reais(e.total)}</strong>.</p>`;
+    },
     situacao(c) {
       if (c.pago) return { id: "pago", nome: "Pago" };
       if (c.venc < 0) return { id: "vencido", nome: `Vencido há ${KX.plural(-c.venc, "dia", "dias")}` };
@@ -50,45 +82,58 @@
       const juros = centavos(c.valor * (KX.regras.juros / 100) * (atraso / 30));
       return { multa, juros, total: c.valor + multa + juros };
     },
-    avisosLigados: () => KX.avisos.filter((a) => a.ligado),
+    /* por onde dá para falar com quem foi cadastrado: sem e-mail o aviso vai por WhatsApp, e sem WhatsApp vai por e-mail */
+    alcanca(c, canais) {
+      if (!c.contato) return canais;
+      const l = canais.filter((k) => c.contato[k === "email" ? "email" : "fone"]);
+      return l.length ? l : [c.contato.fone ? "whatsapp" : "email"];
+    },
+    fluxoDe: (c) => c?.fluxo || KX.padrao,
+    avisosLigados: (c) => KX.fluxoDe(c).avisos.filter((a) => a.ligado),
     /* todos os envios de um cliente: os avisos ligados e, depois do último, as repetições até pagar.
        A lista vai até o primeiro envio que ainda falta fazer. */
     envios(c) {
       if (c.pago) return [];
-      const l = KX.avisosLigados().map((a) => ({ a, dias: a.dias, nome: a.nome, chave: a.id }));
-      const fim = l.at(-1), passo = KX.regras.repete;
+      const l = KX.avisosLigados(c).map((a) => ({ a, dias: a.dias, nome: a.nome, chave: a.id, canais: KX.alcanca(c, [a.canal]) }));
+      const fim = l.at(-1), { repete: passo, repeteEm } = KX.fluxoDe(c);
       if (!fim || fim.dias <= 0 || !(passo > 0)) return l;
       const falta = (e) => e.dias >= -c.venc && !c.enviados[e.chave];
       for (let n = 1; !l.some(falta); n++) {
         const dias = fim.dias + n * passo;
-        l.push({ a: fim.a, dias, nome: `${fim.nome}, repetição ${n}`, chave: `dia${dias}`, repeticao: true });
+        l.push({ a: fim.a, dias, nome: `${fim.nome}, repetição ${n}`, chave: `dia${dias}`, canais: KX.alcanca(c, repeteEm), repeticao: true });
       }
       return l;
     },
+    /* já saiu? um aviso ou um cliente criado agora não conta como enviado nos dias que passaram */
+    saiu: (c, e) => !!c.enviados[e.chave] || (e.dias < -c.venc && !e.a.novo && !c.novo),
     /* etapa em que o cliente está: último envio cujo dia já chegou ou que foi feito antes da hora */
-    avisoAtual: (c) => KX.envios(c).filter((e) => e.dias <= -c.venc || c.enviados[e.chave]).pop()?.a || null,
-    /* primeiro envio de hoje em diante que ainda não foi feito */
-    proximoEnvio: (c) => KX.envios(c).find((e) => e.dias >= -c.venc && !c.enviados[e.chave]) || null,
+    avisoAtual: (c) => KX.envios(c).filter((e) => e.dias === -c.venc || KX.saiu(c, e)).pop()?.a || null,
+    parado: (c) => KX.bot.pausado || !!c.pausado,
+    /* primeiro envio de hoje em diante que ainda não foi feito; com o bot pausado, nenhum */
+    proximoEnvio: (c) => (KX.parado(c) ? null : KX.envios(c).find((e) => e.dias >= -c.venc && !c.enviados[e.chave]) || null),
     enviosDeHoje: () => KX.clientes.flatMap((c) => {
       const e = KX.proximoEnvio(c);
       return e && e.dias === -c.venc ? [{ c, e }] : [];
     }),
-    por: (a) => `por ${KX.canais[a.canal].nome.replace(/^(E-|T)/, (x) => x.toLowerCase())}`,
+    /* "WhatsApp, e-mail e SMS": serve para um envio, que tem "canais", e para um chamado, que tem um "canal" só */
+    meios: (x) => new Intl.ListFormat("pt-BR").format((x.canais || [x.canal]).map((k) => KX.canais[k].nome.replace(/^(E-|T)/, (t) => t.toLowerCase()))),
+    por: (x) => `por ${KX.meios(x)}`,
     quando(dias) {
       if (dias === 0) return "No dia do vencimento";
       return `${KX.plural(Math.abs(dias), "dia", "dias")} ${dias < 0 ? "antes" : "depois"}`;
     },
-    mensagem(a, c) {
+    /* "dias" simula a mensagem no dia do envio, com os juros até lá */
+    mensagem(a, c, dias = -c.venc) {
       const troca = {
         nome: c.nome.split(" ")[0], valor: KX.reais(c.valor),
-        vencimento: KX.diaMes(c.venc), atualizado: KX.reais(KX.encargos(c).total),
+        vencimento: KX.diaMes(c.venc), atualizado: KX.reais(KX.encargos({ ...c, venc: -dias }).total),
       };
       return a.texto.replace(/\{(\w+)\}/g, (tudo, k) => (Object.hasOwn(troca, k) ? troca[k] : tudo));
     },
     enviar(c, e) {
       if (!e) return;
       c.enviados[e.chave] = true;
-      KX.recado(`Simulação: "${e.nome}" para ${c.nome}. Nada foi enviado de verdade.`);
+      KX.recado(`Simulação: "${e.nome}" para ${c.nome}, ${KX.por(e)}. Nada foi enviado de verdade.`);
     },
     /* o que a pessoa deve hoje, já com multa e juros: é o valor usado em todas as telas */
     devido: (c) => KX.encargos(c).total,

@@ -2,37 +2,46 @@
 (() => {
   const { $, ic, reais, plural, esc, pinta, semAcento } = KX;
   const filtro = { busca: "", tipo: "todos", situacao: "todas" };
+  const ordem = { campo: "venc", sentido: 1 };
   let el;
 
   const TIPOS = [["todos", "Todos"], ["proSoluto", "Pró-soluto"], ["agua", "Água"]];
-  const SITUACOES = [["todas", "Todas"], ["vencido", "Vencido"], ["avencer", "A vencer"], ["pago", "Pago"]];
+  const SITUACOES = [["todas", "Todos"], ["vencido", "Vencido"], ["avencer", "A vencer"], ["pago", "Pago"]];
+  const COLUNAS = [["cli", "Cliente", "nome"], ["tipo", "Tipo"], ["sit", "Situação"], ["aviso", "Aviso atual"], ["venc", "Vencimento", "venc"], ["val", "Valor atual", "valor"]];
 
-  const botoes = (nome, lista) => lista.map(([v, t]) =>
-    `<button type="button" data-k="${nome}-${v}" data-${nome}="${v}" aria-pressed="${filtro[nome] === v}">${
-      nome === "situacao" && v !== "todas" ? `<i class="ponto cor-${v}"></i>` : ""}${t}</button>`).join("");
+  /* tudo menos a situação: serve para a lista e para a contagem de cada guia */
+  function filtrados() {
+    const q = semAcento(filtro.busca.trim());
+    return KX.clientes.filter((c) => (filtro.tipo === "todos" || c.tipo === filtro.tipo) &&
+      (!q || semAcento(`${c.nome} ${c.local} ${c.unidade}`).includes(q)));
+  }
+  const naSituacao = (l, s) => (s === "todas" ? l : l.filter((c) => KX.situacao(c).id === s));
 
   function lista() {
-    const q = semAcento(filtro.busca.trim());
-    const l = KX.clientes.filter((c) =>
-      (filtro.tipo === "todos" || c.tipo === filtro.tipo) &&
-      (filtro.situacao === "todas" || KX.situacao(c).id === filtro.situacao) &&
-      (!q || semAcento(`${c.nome} ${c.local} ${c.unidade}`).includes(q)));
+    const base = filtrados(), l = naSituacao(base, filtro.situacao);
+    /* pelo vencimento, quem já pagou vai para o fim: primeiro quem falta cobrar */
+    l.sort((a, b) => (ordem.campo === "venc" && a.pago - b.pago) || ordem.sentido * (ordem.campo === "nome" ? a.nome.localeCompare(b.nome, "pt-BR") : ordem.campo === "valor" ? KX.devido(a) - KX.devido(b) : a.venc - b.venc) || a.id - b.id);
     $(".contagem", el).textContent = `${plural(l.length, "cliente", "clientes")}, ${reais(KX.soma(l))}`;
-    pinta($(".lista-clientes", el), l.length ? l.map((c) => {
+    pinta($(".f-situacao", el), SITUACOES.map(([v, t]) =>
+      `<button type="button" data-k="s-${v}" data-situacao="${v}" aria-pressed="${filtro.situacao === v}">${t}<span>${naSituacao(base, v).length}</span></button>`).join(""));
+    pinta($(".f-tipo", el), TIPOS.map(([v, t]) =>
+      `<button type="button" data-k="t-${v}" data-tipo="${v}" aria-pressed="${filtro.tipo === v}">${t}</button>`).join(""));
+    pinta($("thead", el), `<tr>${COLUNAS.map(([id, nome, campo]) => {
+      const marca = campo && campo === ordem.campo ? ` aria-sort="${ordem.sentido > 0 ? "ascending" : "descending"}"` : "";
+      return `<th scope="col" class="t-${id}"${marca}>${campo ? `<button type="button" data-k="o-${campo}" data-ordem="${campo}">${nome}${ic("chevron-right")}</button>` : nome}</th>`;
+    }).join("")}</tr>`);
+    pinta($("tbody", el), l.map((c) => {
       const s = KX.situacao(c), a = KX.avisoAtual(c);
-      return `<li><button type="button" class="cliente" data-k="cli${c.id}" data-ficha="${c.id}">
-        <span class="c-nome">${esc(c.nome)}<small>${esc(c.local)}, ${esc(c.unidade)}</small></span>
-        <span class="c-tipo">${ic(KX.tipos[c.tipo].icone)}${KX.tipos[c.tipo].nome}</span>
-        <span class="c-sit"><i class="ponto cor-${s.id}"></i>${s.nome}</span>
-        <span class="c-aviso">${a ? a.nome : c.pago ? "Encerrado" : "Sem aviso ainda"}</span>
-        <strong class="c-valor">${reais(c.valor)}</strong>
-        <span class="c-seta">${ic("chevron-right")}</span></button></li>`;
-    }).join("") : `<li class="vazio-txt">Nenhum cliente com esses filtros. <button type="button" class="btn btn-outline-light btn-sm" data-limpar>Limpar filtros</button></li>`);
-  }
-
-  function filtros() {
-    pinta($(".f-tipo", el), botoes("tipo", TIPOS));
-    pinta($(".f-situacao", el), botoes("situacao", SITUACOES));
+      return `<tr data-ficha="${c.id}">
+        <td class="t-cli"><button type="button" class="t-abre" data-k="cli${c.id}">${esc(c.nome)}<small>${KX.onde(c)}</small></button></td>
+        <td class="t-tipo">${KX.tipos[c.tipo].nome}</td>
+        <td class="t-sit"><span class="selo selo-${s.id}">${s.nome}</span></td>
+        <td class="t-aviso">${a ? a.nome : c.pago ? "Encerrado" : "Nenhum ainda"}</td>
+        <td class="t-venc"><span class="so-celular">${KX.tipos[c.tipo].nome}, </span>${KX.diaMes(c.venc)}</td>
+        <td class="t-val">${reais(KX.devido(c))}</td></tr>`;
+    }).join(""));
+    $(".sem-resultado", el).hidden = l.length > 0;
+    $(".t-clientes", el).hidden = l.length === 0;
   }
 
   KX.filtraClientes = (novo) => {
@@ -45,28 +54,31 @@
     monta(tela) {
       el = tela;
       el.innerHTML = `
-        <div class="abertura"><h1 id="t-clientes">Clientes</h1><p class="resumo contagem" aria-live="polite"></p></div>
-        <div class="filtros">
-          <label class="busca">${ic("search")}<span class="visually-hidden">Buscar cliente</span>
-            <input class="form-control" id="busca" type="search" placeholder="Nome, residencial ou unidade" autocomplete="off" enterkeyhint="search"></label>
-          <div class="segmento f-tipo" role="group" aria-label="Tipo de cobrança"></div>
-          <div class="segmento f-situacao" role="group" aria-label="Situação"></div>
-        </div>
-        <div class="cartao cartao-lista">
-          <div class="titulos" aria-hidden="true"><span>Cliente</span><span>Tipo</span><span>Situação</span><span>Aviso atual</span><span>Valor</span></div>
-          <ul class="lista-clientes"></ul>
+        <div class="abertura"><div><h1 id="t-clientes">Clientes</h1><p class="resumo contagem" aria-live="polite"></p></div></div>
+        <div class="painel">
+          <div class="guias f-situacao" role="group" aria-label="Situação"></div>
+          <div class="filtros">
+            <label class="busca">${ic("search")}<span class="visually-hidden">Buscar cliente</span>
+              <input class="form-control" id="busca" type="search" placeholder="Nome, residencial ou unidade" autocomplete="off" enterkeyhint="search"></label>
+            <div class="segmento f-tipo" role="group" aria-label="Tipo de cobrança"></div>
+          </div>
+          <table class="tabela t-clientes"><thead></thead><tbody></tbody></table>
+          <div class="vazio-txt sem-resultado" hidden><p>Nenhum cliente com esses filtros.</p>
+            <button type="button" class="btn btn-contorno mt-2" data-limpar>Limpar filtros</button></div>
         </div>`;
       $("#busca", el).addEventListener("input", (e) => { filtro.busca = e.target.value; lista(); });
       el.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-tipo],[data-situacao],[data-limpar]");
+        const b = e.target.closest("[data-tipo],[data-situacao],[data-limpar],[data-ordem]");
         if (!b) return;
-        if (b.dataset.tipo) filtro.tipo = b.dataset.tipo;
-        else if (b.dataset.situacao) filtro.situacao = b.dataset.situacao;
+        const d = b.dataset;
+        if (d.tipo) filtro.tipo = d.tipo;
+        else if (d.situacao) filtro.situacao = d.situacao;
+        else if (d.ordem) { ordem.sentido = ordem.campo === d.ordem ? -ordem.sentido : 1; ordem.campo = d.ordem; }
         else { KX.filtraClientes({}); $("#busca", el).focus(); }
-        filtros(); lista();
+        lista();
       });
     },
-    atualiza() { filtros(); lista(); },
+    atualiza: lista,
   };
 
   /* --- ficha do cliente --- */
@@ -74,32 +86,32 @@
   function ficha() {
     const c = aberto, s = KX.situacao(c), e = KX.encargos(c), prox = KX.proximoAviso(c);
     $("#ficha-nome").textContent = c.nome;
+    $("#ficha-local").textContent = `${c.local}, ${c.unidade}`;
     pinta($("#ficha-corpo"), `
-      <p class="ficha-local">${esc(c.local)}, ${esc(c.unidade)}</p>
-      <p class="ficha-sit"><i class="ponto cor-${s.id}"></i>${s.nome}</p>
-      <p class="numerao">${reais(e.total)}</p>
-      <dl class="contas">
-        <div><dt>${KX.tipos[c.tipo].nome}</dt><dd>${esc(c.parcela)}</dd></div>
-        <div><dt>Vencimento</dt><dd>${KX.diaMes(c.venc)}</dd></div>
-        <div><dt>Valor original</dt><dd>${reais(c.valor)}</dd></div>
-        ${e.multa ? `<div><dt>Multa</dt><dd>${reais(e.multa)}</dd></div>` : ""}
-        ${e.juros ? `<div><dt>Juros</dt><dd>${reais(e.juros)}</dd></div>` : ""}
-      </dl>
-      ${c.pago ? `<p class="vazio-txt">Parcela paga. Os avisos foram encerrados.</p>` : `
-      <h3>Avisos</h3>
-      ${KX.avisosLigados().length ? "" : `<p class="vazio-txt">Todos os avisos estão desligados.</p>`}
-      <ol class="historico">${KX.avisosLigados().map((a) => {
-        const passou = a.dias < -c.venc, feito = passou || c.enviados[a.id], hoje = a.dias === -c.venc;
-        const dia = KX.diaMes(c.venc + a.dias);
-        const texto = c.enviados[a.id] ? "Enviado hoje" : passou ? `Enviado em ${dia}` : hoje ? "Sai hoje" : `Previsto para ${dia}`;
-        return `<li class="${feito ? "feito" : a === prox ? "proximo" : ""}"><i>${feito ? ic("check-lg") : ""}</i>
-          <span>${a.nome}<small>${texto}, por ${KX.canais[a.canal].nome}</small></span></li>`;
-      }).join("")}</ol>
-      ${prox ? `<blockquote class="balao">${esc(KX.mensagem(prox, c))}</blockquote>` : ""}
-      <div class="acoes">
-        ${prox ? `<button type="button" class="btn btn-primary" data-k="f-env" data-acao="enviar">${ic("send")}Enviar "${prox.nome}"</button>` : ""}
-        <button type="button" class="btn btn-outline-light" data-k="f-pago" data-acao="pago">${ic("check-lg")}Marcar como pago</button>
-      </div>`}`);
+      <div class="ficha-rola">
+        <div class="ficha-total"><strong>${reais(e.total)}</strong><span class="selo selo-${s.id}">${s.nome}</span></div>
+        <dl class="contas">
+          <div><dt>${KX.tipos[c.tipo].nome}</dt><dd>${esc(c.parcela)}</dd></div>
+          <div><dt>Vencimento</dt><dd>${KX.diaMes(c.venc)}</dd></div>
+          <div><dt>Valor original</dt><dd>${reais(c.valor)}</dd></div>
+          ${e.multa ? `<div><dt>Multa</dt><dd>${reais(e.multa)}</dd></div>` : ""}
+          ${e.juros ? `<div><dt>Juros</dt><dd>${reais(e.juros)}</dd></div>` : ""}
+        </dl>
+        ${c.pago ? `<p class="resumo">Parcela paga. Os avisos foram encerrados.</p>` : `
+        <h3>Avisos</h3>
+        ${KX.avisosLigados().length ? "" : `<p class="resumo">Todos os avisos estão desligados.</p>`}
+        <ol class="historico">${KX.avisosLigados().map((a) => {
+          const passou = a.dias < -c.venc, feito = passou || c.enviados[a.id], hoje = a.dias === -c.venc;
+          const dia = KX.diaMes(c.venc + a.dias);
+          const texto = c.enviados[a.id] ? "Enviado hoje" : passou ? `Enviado em ${dia}` : hoje ? "Sai hoje" : `Previsto para ${dia}`;
+          return `<li class="${feito ? "feito" : a === prox ? "proximo" : ""}"><i>${feito ? ic("check-lg") : ""}</i>
+            <span>${a.nome}<small>${texto} ${KX.por(a)}</small></span></li>`;
+        }).join("")}</ol>
+        ${prox ? `<h3 class="mb-2">Próxima mensagem</h3><p class="balao">${esc(KX.mensagem(prox, c))}</p>` : ""}`}
+      </div>
+      ${c.pago ? "" : `<div class="acoes">
+        ${prox ? `<button type="button" class="btn btn-primary" data-k="f-env" data-acao="enviar">Enviar ${prox.nome.toLowerCase()}</button>` : ""}
+        <button type="button" class="btn btn-contorno" data-k="f-pago" data-acao="pago">Marcar como pago</button></div>`}`);
   }
 
   KX.abreFicha = (id) => {

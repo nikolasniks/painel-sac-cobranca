@@ -12,10 +12,12 @@ O site fica na pasta `site/`, a única publicada no GitHub Pages.
 
 ## Telas
 
-- **Início:** cobrança em aberto, vencimentos da semana, avisos do dia, chamados e recebimentos.
-- **Clientes:** parcelas de pró-soluto e água, com busca, filtros e a ficha de cada cliente.
-- **Avisos:** a régua com as cinco etapas, o texto de cada mensagem, multa e juros.
-- **SAC:** chamados novos, em andamento e resolvidos.
+- **Início:** total em aberto, vencido, a vencer e pago; avisos para enviar hoje; vencimentos dos próximos 7 dias; chamados com prazo mais perto; recebido por mês.
+- **Clientes:** tabela com busca, filtros e ordenação. Cada linha abre a ficha com multa, juros e histórico de avisos.
+- **Avisos:** as cinco etapas, o texto de cada mensagem, multa e juros.
+- **SAC:** chamados abertos e resolvidos, em lista por prazo.
+
+O valor mostrado é sempre o devido hoje, já com multa e juros.
 
 Tudo é simulação: nenhum aviso é enviado e as mudanças somem ao recarregar a página.
 
@@ -26,6 +28,7 @@ Tudo é simulação: nenhum aviso é enviado e as mudanças somem ao recarregar 
 | `site/js/dados.js` | Os dados de exemplo (pessoas e valores inventados) |
 | `site/js/` | Uma parte para cada tela, mais `nucleo.js` (contas e datas) e `app.js` (navegação) |
 | `site/css/tema.css` | As cores da marca aplicadas sobre o Bootstrap |
+| `site/css/telas.css` | A estrutura das telas em celular, tablet e computador |
 | `site/css/animacoes.css` | Todas as animações |
 | `site/vendor/` | Bootstrap 5.3.9 (MIT) e fonte Inter (OFL), guardados aqui para funcionar sem internet |
 
@@ -45,3 +48,5 @@ Todo envio para a branch `main` que muda `site/` publica o site de novo.
 
 - Este repositório é público. Não coloque aqui dados reais de clientes, chaves nem senhas. Nas telas, use só dados de exemplo.
 - Uma página do GitHub Pages pode ser aberta por qualquer pessoa que tenha o link.
+
+Ao mudar um arquivo de `css/` ou `js/`, aumente o número em `?v=` no `index.html`, para o navegador de quem já abriu o site buscar a versão nova.

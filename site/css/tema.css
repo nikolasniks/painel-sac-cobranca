@@ -6,25 +6,26 @@
   font-display: swap;
 }
 
-:root, [data-bs-theme="dark"] {
+:root, [data-bs-theme="light"] {
   --koex-laranja: #FE572A;
   --koex-amarelo: #FFDA33;
   --koex-azul: #0F6AE6;
   --koex-escuro: #201E1F;
   --koex-base: #F3F4F6;
 
-  /* situação da parcela: a mesma cor em todas as telas */
-  --cor-vencido: var(--koex-laranja);
-  --cor-avencer: var(--koex-amarelo);
-  --cor-pago: var(--koex-azul);
+  /* Cor só onde informa: laranja = atrasado, amarelo = perto do prazo, azul = recebido e links.
+     O texto usa um tom mais escuro da mesma cor, para dar leitura sobre o fundo claro. */
+  --vencido: var(--koex-laranja);   --vencido-fundo: #FFEFEA;  --vencido-texto: #A1300D;
+  --avencer: var(--koex-amarelo);   --avencer-fundo: #FFF7D1;  --avencer-texto: #665000;
+  --pago: var(--koex-azul);         --pago-fundo: #E8F0FD;     --pago-texto: #0B4DA8;
 
-  --suave: #CFCBCC;
-  --linha: rgba(243, 244, 246, .15);
-  --cartao: rgba(23, 21, 22, .78);
-  --dentro: rgba(243, 244, 246, .07);
+  --suave: #5C595B;
+  --linha: #E3E4E8;
+  --linha-forte: #C9CBD1;
+  --toque: 36px;
 
-  --bs-primary: var(--koex-laranja);
-  --bs-primary-rgb: 254, 87, 42;
+  --bs-primary: var(--koex-escuro);
+  --bs-primary-rgb: 32, 30, 31;
   --bs-warning: var(--koex-amarelo);
   --bs-warning-rgb: 255, 218, 51;
   --bs-info: var(--koex-azul);
@@ -33,64 +34,77 @@
   --bs-dark-rgb: 32, 30, 31;
   --bs-light: var(--koex-base);
   --bs-light-rgb: 243, 244, 246;
-  --bs-body-bg: var(--koex-escuro);
-  --bs-body-bg-rgb: 32, 30, 31;
-  --bs-body-color: #fff;
-  --bs-body-color-rgb: 255, 255, 255;
+  --bs-body-bg: #fff;
+  --bs-body-bg-rgb: 255, 255, 255;
+  --bs-body-color: var(--koex-escuro);
+  --bs-body-color-rgb: 32, 30, 31;
   --bs-secondary-color: var(--suave);
   --bs-border-color: var(--linha);
-  --bs-link-color: #fff;
-  --bs-link-color-rgb: 255, 255, 255;
-  --bs-link-hover-color: var(--koex-amarelo);
-  --bs-link-hover-color-rgb: 255, 218, 51;
+  --bs-link-color: #0B5BC7;
+  --bs-link-color-rgb: 11, 91, 199;
+  --bs-link-hover-color: #0B4DA8;
+  --bs-link-hover-color-rgb: 11, 77, 168;
   --bs-font-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --bs-body-line-height: 1.45;
-  --bs-focus-ring-color: rgba(255, 218, 51, .55);
-  --bs-form-invalid-color: #FF9A7D;
+  --bs-body-font-size: .875rem;
+  --bs-body-line-height: 1.43;
+  --bs-border-radius: 6px;
+  --bs-border-radius-lg: 8px;
+  --bs-focus-ring-color: rgba(15, 106, 230, .25);
+  --bs-form-invalid-color: var(--vencido-texto);
   --bs-form-invalid-border-color: var(--koex-laranja);
 }
 
-/* texto escuro sobre o laranja: 5,4:1 de contraste (o branco daria 3,1:1) */
-.btn-primary {
-  --bs-btn-bg: var(--koex-laranja);
-  --bs-btn-border-color: var(--koex-laranja);
-  --bs-btn-color: var(--koex-escuro);
-  --bs-btn-hover-bg: #FF7650;
-  --bs-btn-hover-border-color: #FF7650;
-  --bs-btn-hover-color: var(--koex-escuro);
-  --bs-btn-active-bg: #FF7650;
-  --bs-btn-active-border-color: #FF7650;
-  --bs-btn-active-color: var(--koex-escuro);
-  --bs-btn-disabled-bg: #6E4A40;
-  --bs-btn-disabled-border-color: #6E4A40;
-  --bs-btn-disabled-color: #fff;
+/* dedo pede alvo maior que mouse */
+@media (pointer: coarse), (max-width: 767.98px) {
+  :root, [data-bs-theme="light"] { --toque: 44px; --bs-body-font-size: .9375rem; }
 }
-.btn-outline-light {
-  --bs-btn-border-color: rgba(243, 244, 246, .34);
-  --bs-btn-hover-bg: rgba(243, 244, 246, .14);
+
+.btn {
+  --bs-btn-border-radius: 6px;
+  --bs-btn-font-weight: 500;
+  --bs-btn-font-size: .875rem;
+  --bs-btn-padding-x: .875rem;
+  --bs-btn-padding-y: 0;
+  min-height: var(--toque);
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  white-space: nowrap;
+}
+.btn-primary {
+  --bs-btn-bg: var(--koex-escuro);
+  --bs-btn-border-color: var(--koex-escuro);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #3A3738;
+  --bs-btn-hover-border-color: #3A3738;
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-border-color: rgba(243, 244, 246, .6);
-  --bs-btn-active-bg: rgba(243, 244, 246, .22);
+  --bs-btn-disabled-bg: #6B696C;
+  --bs-btn-disabled-border-color: #6B696C;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-active-bg: #000;
+  --bs-btn-active-border-color: #000;
   --bs-btn-active-color: #fff;
 }
-.btn {
-  --bs-btn-border-radius: 12px;
-  --bs-btn-font-weight: 600;
-  --bs-btn-padding-x: 1.1rem;
-  min-height: 44px;
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+.btn-contorno {
+  --bs-btn-bg: #fff;
+  --bs-btn-color: var(--koex-escuro);
+  --bs-btn-border-color: var(--linha-forte);
+  --bs-btn-hover-bg: var(--koex-base);
+  --bs-btn-hover-color: var(--koex-escuro);
+  --bs-btn-hover-border-color: #A9ACB4;
+  --bs-btn-active-bg: #E6E8EC;
+  --bs-btn-active-color: var(--koex-escuro);
+  --bs-btn-active-border-color: #A9ACB4;
 }
 .form-control, .form-select {
-  min-height: 46px; border-radius: 12px; font-size: 1rem; /* 16px: o iPhone não dá zoom ao tocar */
-  background-color: rgba(243, 244, 246, .08); border-color: rgba(243, 244, 246, .3);
+  min-height: var(--toque); font-size: inherit; padding-block: .375rem;
+  border-color: var(--linha-forte); background-color: #fff;
 }
-.form-select option { background: var(--koex-escuro); color: #fff; }
 .form-control::placeholder { color: var(--suave); opacity: 1; }
-.form-control:focus, .form-select:focus {
-  background-color: rgba(243, 244, 246, .1); border-color: var(--koex-amarelo);
-  box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+.form-control:focus, .form-select:focus { border-color: var(--koex-azul); box-shadow: 0 0 0 3px var(--bs-focus-ring-color); }
+@media (pointer: coarse), (max-width: 767.98px) {
+  .form-control, .form-select { font-size: 1rem; } /* 16px: o iPhone não dá zoom ao tocar */
 }
-.form-check-input:checked { background-color: var(--koex-laranja); border-color: var(--koex-laranja); }
-.form-check-input:focus { border-color: var(--koex-amarelo); box-shadow: 0 0 0 3px var(--bs-focus-ring-color); }
-:focus-visible { outline: 3px solid var(--koex-amarelo); outline-offset: 2px; }
-::selection { background: var(--koex-laranja); color: var(--koex-escuro); }
+.form-check-input { border-color: #8A8D95; }
+.form-check-input:checked { background-color: var(--koex-azul); border-color: var(--koex-azul); }
+.form-check-input:focus { border-color: var(--koex-azul); box-shadow: 0 0 0 3px var(--bs-focus-ring-color); }
+:focus-visible { outline: 2px solid var(--koex-azul); outline-offset: 2px; }
+::selection { background: #CFE0FB; }

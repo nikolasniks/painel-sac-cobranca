@@ -33,8 +33,8 @@ KX.clientes = [
   ({ id, nome, local, unidade, tipo, valor, venc, parcela, pago, enviados: {} }));
 
 KX.tipos = {
-  proSoluto: { nome: "Pró-soluto", icone: "building" },
-  agua: { nome: "Água", icone: "droplet" },
+  proSoluto: { nome: "Pró-soluto" },
+  agua: { nome: "Água" },
 };
 
 /* "dias" conta a partir do vencimento: negativo = antes, positivo = depois.
@@ -54,28 +54,28 @@ KX.avisos = [
 KX.regras = { multa: 2, juros: 1 };
 
 KX.canais = {
-  whatsapp: { nome: "WhatsApp", icone: "chat-dots" },
-  email: { nome: "E-mail", icone: "envelope" },
-  sms: { nome: "SMS", icone: "send" },
-  telefone: { nome: "Telefone", icone: "telephone" },
+  whatsapp: { nome: "WhatsApp" },
+  email: { nome: "E-mail" },
+  sms: { nome: "SMS" },
+  telefone: { nome: "Telefone" },
 };
 
 /* recebido nos cinco meses anteriores; o mês atual sai dos clientes marcados como pagos */
 KX.historico = [6120, 6840, 6390, 7710, 7280];
 
 KX.assuntos = {
-  garantia: { nome: "Garantia", icone: "shield-check",
+  garantia: { nome: "Garantia",
     palavras: ["infiltra", "vazamento", "rachadura", "trinca", "defeito", "piso", "azulejo", "garantia", "mofo"] },
-  manutencao: { nome: "Manutenção", icone: "tools",
+  manutencao: { nome: "Manutenção",
     palavras: ["portão", "lâmpada", "bomba", "limpeza", "manuten", "interfone", "jardim", "quebrad"] },
-  empreendimento: { nome: "Empreendimento", icone: "building",
+  empreendimento: { nome: "Empreendimento",
     palavras: ["entrega", "obra", "planta", "visita", "documento", "chave", "contrato", "escritura", "vaga"] },
 };
 
 KX.etapas = [
-  { id: "novo", nome: "Novos", acao: "Iniciar", icone: "arrow-right" },
-  { id: "andamento", nome: "Em andamento", acao: "Resolver", icone: "check-lg" },
-  { id: "resolvido", nome: "Resolvidos", acao: "Reabrir", icone: "arrow-right" },
+  { id: "novo", nome: "Novos", acao: "Iniciar" },
+  { id: "andamento", nome: "Em andamento", acao: "Resolver" },
+  { id: "resolvido", nome: "Resolvidos", acao: "Reabrir" },
 ];
 
 KX.chamados = [

@@ -1,48 +1,59 @@
 "use strict";
 (() => {
   const { $, ic, plural, esc, pinta } = KX;
-  let el, assunto = "todos", seq = KX.chamados.length;
+  let el, assunto = "todos", etapa = "abertos", seq = KX.chamados.length;
 
   KX.prazo = (x) => {
-    if (x.etapa === "resolvido") return `<span class="prazo">${ic("check-circle")}Resolvido</span>`;
-    if (x.prazo < 0) return `<span class="prazo atrasado">${ic("exclamation-circle")}Atrasado ${plural(-x.prazo, "dia", "dias")}</span>`;
-    return `<span class="prazo${x.prazo === 0 ? " perto" : ""}">${ic("clock")}${x.prazo === 0 ? "Até hoje" : `Até ${KX.diaMes(x.prazo)}`}</span>`;
+    if (x.etapa === "resolvido") return `<span class="resumo">Resolvido</span>`;
+    if (x.prazo < 0) return `<span class="selo selo-vencido">Atrasado ${plural(-x.prazo, "dia", "dias")}</span>`;
+    return x.prazo === 0 ? `<span class="selo selo-avencer">Até hoje</span>` : `<span class="resumo text-nowrap">Até ${KX.diaMes(x.prazo)}</span>`;
   };
 
-  function quadro() {
-    const abertos = KX.chamados.filter((x) => x.etapa !== "resolvido");
-    $(".resumo", el).textContent = `${plural(abertos.length, "chamado aberto", "chamados abertos")}, ${plural(abertos.filter((x) => x.prazo < 0).length, "atrasado", "atrasados")}.`;
+  const naGuia = (g) => KX.etapas.filter((e) => (g === "abertos" ? e.id !== "resolvido" : e.id === g));
+
+  function lista() {
+    const base = KX.chamados.filter((x) => assunto === "todos" || x.assunto === assunto);
+    const da = (e) => base.filter((x) => x.etapa === e.id).sort((a, b) => a.prazo - b.prazo);
+    const abertos = KX.chamados.filter((x) => x.etapa !== "resolvido"), atrasados = abertos.filter((x) => x.prazo < 0).length;
+    $(".contagem", el).textContent = `${plural(abertos.length, "aberto", "abertos")}, ${plural(atrasados, "atrasado", "atrasados")}`;
+    pinta($(".f-etapa", el), [["abertos", "Abertos"], ["resolvido", "Resolvidos"]].map(([id, nome]) =>
+      `<button type="button" data-k="e-${id}" data-etapa="${id}" aria-pressed="${etapa === id}">${nome}<span>${naGuia(id).reduce((n, e) => n + da(e).length, 0)}</span></button>`).join(""));
     pinta($(".f-assunto", el), [["todos", { nome: "Todos" }], ...Object.entries(KX.assuntos)].map(([k, a]) =>
       `<button type="button" data-k="as-${k}" data-assunto="${k}" aria-pressed="${assunto === k}">${a.nome}</button>`).join(""));
 
-    pinta($(".quadro", el), KX.etapas.map((e) => {
-      const l = KX.chamados.filter((x) => x.etapa === e.id && (assunto === "todos" || x.assunto === assunto)).sort((a, b) => a.prazo - b.prazo);
-      return `<section class="cartao etapa" aria-label="${e.nome}"><div class="cabeca"><h2>${e.nome}</h2><span class="conta">${l.length}</span></div>
-        <ul>${l.map((x) => `<li class="chamado" data-id="${x.id}">
-          <p class="ch-texto">${esc(x.texto)}</p>
-          <p class="ch-quem">${esc(KX.clientes[x.cliente].nome)}<small>${esc(KX.clientes[x.cliente].local)}, ${esc(KX.clientes[x.cliente].unidade)}</small></p>
-          <p class="ch-sinais"><span>${ic(KX.assuntos[x.assunto].icone)}${KX.assuntos[x.assunto].nome}</span><span>${ic(KX.canais[x.canal].icone)}${KX.canais[x.canal].nome}</span></p>
-          <div class="ch-pe">${KX.prazo(x)}
-            <button type="button" class="btn btn-outline-light btn-sm" data-k="mv-${x.id}" data-mover="${x.id}" aria-label="${e.acao}: ${esc(x.texto)}">${e.acao}${ic(e.icone)}</button></div>
-        </li>`).join("")}</ul>${l.length ? "" : `<p class="vazio-txt">Nada aqui.</p>`}</section>`;
-    }).join(""));
+    const grupos = naGuia(etapa).filter((e) => da(e).length);
+    pinta($(".chamados", el), grupos.length ? `<table class="tabela t-sac">
+      <thead><tr><th scope="col" class="t-txt">Chamado</th><th scope="col" class="t-assunto">Assunto</th><th scope="col" class="t-canal">Chegou por</th>
+        <th scope="col" class="t-prazo">Prazo</th><th scope="col" class="t-acao"><span class="visually-hidden">Ação</span></th></tr></thead>
+      ${grupos.map((e) => `<tbody data-grupo="${e.id}">
+        ${etapa === "abertos" ? `<tr class="t-grupo"><th colspan="5" scope="rowgroup">${e.nome}<span>${da(e).length}</span></th></tr>` : ""}
+        ${da(e).map((x) => {
+          const c = KX.clientes[x.cliente];
+          return `<tr data-id="${x.id}"><td class="t-txt">${esc(x.texto)}<small>${esc(c.nome)}, ${KX.onde(c)}</small>
+              <small class="so-celular">${KX.assuntos[x.assunto].nome}, chegou ${KX.por(x)}</small></td>
+            <td class="t-assunto">${KX.assuntos[x.assunto].nome}</td><td class="t-canal">${KX.canais[x.canal].nome}</td>
+            <td class="t-prazo">${KX.prazo(x)}</td>
+            <td class="t-acao"><button type="button" class="btn btn-contorno" data-k="mv-${x.id}" data-mover="${x.id}" aria-label="${e.acao}: ${esc(x.texto)}">${e.acao}</button></td></tr>`;
+        }).join("")}</tbody>`).join("")}</table>` : `<p class="vazio-txt">Nenhum chamado aqui.</p>`);
   }
 
-  /* o cartão desliza da coluna antiga para a nova */
+  /* a linha desliza do lugar antigo para o novo */
   function comMovimento(muda) {
-    const antes = new Map([...el.querySelectorAll(".chamado")].map((n) => [n.dataset.id, n.getBoundingClientRect()]));
-    muda(); quadro();
+    const linhas = () => el.querySelectorAll("[data-id]");
+    const antes = new Map([...linhas()].map((n) => [n.dataset.id, n.getBoundingClientRect().y]));
+    muda(); lista(); KX.contaAbas();
     if (KX.calmo()) return;
-    for (const n of el.querySelectorAll(".chamado")) {
-      const a = antes.get(n.dataset.id), b = n.getBoundingClientRect();
-      if (!a) n.animate([{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(.2,.8,.2,1)" });
-      else if (a.x !== b.x || a.y !== b.y) n.animate([{ transform: `translate(${a.x - b.x}px, ${a.y - b.y}px)` }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(.2,.8,.2,1)" });
+    const jeito = { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" };
+    for (const n of linhas()) {
+      const y = antes.get(n.dataset.id), dif = y - n.getBoundingClientRect().y;
+      if (y === undefined) n.animate([{ opacity: 0 }, { opacity: 1 }], jeito);
+      else if (dif) n.animate([{ transform: `translateY(${dif}px)` }, { transform: "none" }], jeito);
     }
   }
 
   /* --- novo chamado --- */
   const escolhas = (nome, itens, marcado) => itens.map(([k, v]) =>
-    `<input type="radio" class="btn-check" name="${nome}" id="${nome}-${k}" value="${k}" ${k === marcado ? "checked" : ""}><label for="${nome}-${k}">${ic(v.icone)}${v.nome}</label>`).join("");
+    `<input type="radio" class="btn-check" name="${nome}" id="${nome}-${k}" value="${k}" ${k === marcado ? "checked" : ""}><label for="${nome}-${k}">${v.nome}</label>`).join("");
 
   /* primeira automação do SAC: sugere o assunto pelas palavras do texto */
   const sugere = (t) => Object.keys(KX.assuntos).find((k) => KX.assuntos[k].palavras.some((p) => KX.semAcento(t).includes(KX.semAcento(p))));
@@ -74,7 +85,7 @@
       const novo = { id: "c" + seq++, texto: texto.value.trim(), cliente: +$("#ch-cliente").value,
         assunto: f.get("assunto"), canal: f.get("canal"), etapa: "novo", aberto: 0, prazo: 3 };
       bootstrap.Modal.getOrCreateInstance(modal).hide();
-      assunto = "todos";
+      assunto = "todos"; etapa = "abertos";
       comMovimento(() => KX.chamados.push(novo));
       KX.recado("Chamado aberto neste exemplo. Ele some ao recarregar a página.");
     });
@@ -85,19 +96,24 @@
     monta(tela) {
       el = tela;
       el.innerHTML = `
-        <div class="abertura com-botao"><div><h1 id="t-sac">Atendimento</h1><p class="resumo" aria-live="polite"></p></div>
+        <div class="abertura"><div><h1 id="t-sac">SAC</h1><p class="resumo contagem" aria-live="polite"></p></div>
           <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#novo-chamado">${ic("plus-lg")}Novo chamado</button></div>
-        <div class="filtros"><div class="segmento f-assunto" role="group" aria-label="Assunto"></div></div>
-        <div class="quadro"></div>`;
+        <div class="painel">
+          <div class="guias f-etapa" role="group" aria-label="Etapa"></div>
+          <div class="filtros"><div class="segmento f-assunto" role="group" aria-label="Assunto"></div></div>
+          <div class="chamados"></div>
+        </div>`;
       el.addEventListener("click", (ev) => {
-        const b = ev.target.closest("[data-assunto],[data-mover]");
+        const b = ev.target.closest("[data-assunto],[data-etapa],[data-mover]");
         if (!b) return;
-        if (b.dataset.assunto) { comMovimento(() => { assunto = b.dataset.assunto; }); return; }
+        if (b.dataset.assunto) { assunto = b.dataset.assunto; lista(); return; }
+        if (b.dataset.etapa) { etapa = b.dataset.etapa; lista(); return; }
         const x = KX.chamados.find((c) => c.id === b.dataset.mover);
         const prox = { novo: "andamento", andamento: "resolvido", resolvido: "andamento" }[x.etapa];
         comMovimento(() => { x.etapa = prox; });
+        KX.recado(`"${x.texto}" foi para ${KX.etapas.find((e) => e.id === prox).nome.toLowerCase()}.`);
       });
     },
-    atualiza: quadro,
+    atualiza: lista,
   };
 })();

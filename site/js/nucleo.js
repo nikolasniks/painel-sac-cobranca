@@ -63,6 +63,7 @@
       const a = KX.proximoAviso(c);
       return a && a.dias === -c.venc ? [{ c, a }] : [];
     }),
+    por: (a) => `por ${KX.canais[a.canal].nome.replace(/^(E-|T)/, (x) => x.toLowerCase())}`,
     quando(dias) {
       if (dias === 0) return "No dia do vencimento";
       return `${KX.plural(Math.abs(dias), "dia", "dias")} ${dias < 0 ? "antes" : "depois"}`;
@@ -79,7 +80,11 @@
       c.enviados[a.id] = true;
       KX.recado(`Simulação: "${a.nome}" para ${c.nome}. Nada foi enviado de verdade.`);
     },
-    soma: (lista) => lista.reduce((t, c) => t + c.valor, 0),
+    /* o que a pessoa deve hoje, já com multa e juros: é o valor usado em todas as telas */
+    devido: (c) => KX.encargos(c).total,
+    soma: (lista) => lista.reduce((t, c) => t + KX.devido(c), 0),
+    /* o número da unidade nunca se separa do bloco na quebra de linha */
+    onde: (c) => KX.esc(`${c.local}, ${c.unidade.replace(/ /g, "\u00a0")}`),
     emAberto: () => KX.clientes.filter((c) => !c.pago),
   });
 })();

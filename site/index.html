@@ -1,52 +1,170 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
-<title>Painel SAC e cobrança</title>
-<link rel="stylesheet" href="estilo.css">
+<meta name="theme-color" content="#201E1F">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Koex Painel">
+<title>Início | Painel Koex</title>
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="vendor/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/telas.css">
+<link rel="stylesheet" href="css/animacoes.css">
 </head>
-<body>
-<header>
-  <div class="conteudo">
-    <h1>Painel SAC e cobrança</h1>
-    <p>Um site para atender os clientes e acompanhar as cobranças no mesmo lugar. As telas ainda estão sendo feitas.</p>
+<body data-tela="inicio">
+
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8"/></symbol>
+  <symbol id="i-bar-chart" viewBox="0 0 16 16"><path d="M4 11H2v3h2zm5-4H7v7h2zm5-5v12h-2V2zm-2-1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zM6 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm-5 4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 16 16"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2M8 1.918l-.797.161A4 4 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4 4 0 0 0-3.203-3.92zM14.22 12c.223.447.481.801.78 1H1c.299-.199.557-.553.78-1C2.68 10.2 3 6.88 3 6c0-2.42 1.72-4.44 4.005-4.901a1 1 0 1 1 1.99 0A5 5 0 0 1 13 6c0 .88.32 4.2 1.22 6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 16 16"><path d="M4 2.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3 0a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zM4 5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM7.5 5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zM4.5 8a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5zm2.5.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5zm3.5-.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5z"/><path d="M2 1a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1zm11 0H3v14h3v-2.5a.5.5 0 0 1 .5-.5h3a.5.5 0 0 1 .5.5V15h3z"/></symbol>
+  <symbol id="i-calendar3" viewBox="0 0 16 16"><path d="M14 0H2a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V2a2 2 0 0 0-2-2M1 3.857C1 3.384 1.448 3 2 3h12c.552 0 1 .384 1 .857v10.286c0 .473-.448.857-1 .857H2c-.552 0-1-.384-1-.857z"/><path d="M6.5 7a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m-9 3a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2m3 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/></symbol>
+  <symbol id="i-chat-dots" viewBox="0 0 16 16"><path d="M5 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0m4 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0m3 1a1 1 0 1 0 0-2 1 1 0 0 0 0 2"/><path d="m2.165 15.803.02-.004c1.83-.363 2.948-.842 3.468-1.105A9 9 0 0 0 8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6a10.4 10.4 0 0 1-.524 2.318l-.003.011a11 11 0 0 1-.244.637c-.079.186.074.394.273.362a22 22 0 0 0 .693-.125m.8-3.108a1 1 0 0 0-.287-.801C1.618 10.83 1 9.468 1 8c0-3.192 3.004-6 7-6s7 2.808 7 6-3.004 6-7 6a8 8 0 0 1-2.088-.272 1 1 0 0 0-.711.074c-.387.196-1.24.57-2.634.893a11 11 0 0 0 .398-2"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="m10.97 4.97-.02.022-3.473 4.425-2.093-2.094a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05"/></symbol>
+  <symbol id="i-check-lg" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425z"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 16 16"><path d="M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z"/><path d="M8 16A8 8 0 1 0 8 0a8 8 0 0 0 0 16m7-8A7 7 0 1 1 1 8a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-dash-lg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M2 8a.5.5 0 0 1 .5-.5h11a.5.5 0 0 1 0 1h-11A.5.5 0 0 1 2 8"/></symbol>
+  <symbol id="i-droplet" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M7.21.8C7.69.295 8 0 8 0q.164.544.371 1.038c.812 1.946 2.073 3.35 3.197 4.6C12.878 7.096 14 8.345 14 10a6 6 0 0 1-12 0C2 6.668 5.58 2.517 7.21.8m.413 1.021A31 31 0 0 0 5.794 3.99c-.726.95-1.436 2.008-1.96 3.07C3.304 8.133 3 9.138 3 10a5 5 0 0 0 10 0c0-1.201-.796-2.157-2.181-3.7l-.03-.032C9.75 5.11 8.5 3.72 7.623 1.82z"/><path fill-rule="evenodd" d="M4.553 7.776c.82-1.641 1.717-2.753 2.093-3.13l.708.708c-.29.29-1.128 1.311-1.907 2.87z"/></symbol>
+  <symbol id="i-envelope" viewBox="0 0 16 16"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></symbol>
+  <symbol id="i-exclamation-circle" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/><path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 16 16"><path d="M8 1a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a6 6 0 1 1 12 0v6a2.5 2.5 0 0 1-2.5 2.5H9.366a1 1 0 0 1-.866.5h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 .866.5H11.5A1.5 1.5 0 0 0 13 12h-1a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1V6a5 5 0 0 0-5-5"/></symbol>
+  <symbol id="i-house" viewBox="0 0 16 16"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293zM13 7.207V13.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V7.207l5-5z"/></symbol>
+  <symbol id="i-people" viewBox="0 0 16 16"><path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1zm-7.978-1L7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002-.014.002zM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4m3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0M6.936 9.28a6 6 0 0 0-1.23-.247A7 7 0 0 0 5 9c-4 0-5 3-5 4q0 1 1 1h4.216A2.24 2.24 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816M4.92 10A5.5 5.5 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0m3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></symbol>
+  <symbol id="i-plus-lg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/></symbol>
+  <symbol id="i-send" viewBox="0 0 16 16"><path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11ZM6.636 10.07l2.761 4.338L14.13 2.576zm6.787-8.201L1.591 6.602l4.339 2.76z"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 16 16"><path d="M5.338 1.59a61 61 0 0 0-2.837.856.48.48 0 0 0-.328.39c-.554 4.157.726 7.19 2.253 9.188a10.7 10.7 0 0 0 2.287 2.233c.346.244.652.42.893.533q.18.085.293.118a1 1 0 0 0 .101.025 1 1 0 0 0 .1-.025q.114-.034.294-.118c.24-.113.547-.29.893-.533a10.7 10.7 0 0 0 2.287-2.233c1.527-1.997 2.807-5.031 2.253-9.188a.48.48 0 0 0-.328-.39c-.651-.213-1.75-.56-2.837-.855C9.552 1.29 8.531 1.067 8 1.067c-.53 0-1.552.223-2.662.524zM5.072.56C6.157.265 7.31 0 8 0s1.843.265 2.928.56c1.11.3 2.229.655 2.887.87a1.54 1.54 0 0 1 1.044 1.262c.596 4.477-.787 7.795-2.465 9.99a11.8 11.8 0 0 1-2.517 2.453 7 7 0 0 1-1.048.625c-.28.132-.581.24-.829.24s-.548-.108-.829-.24a7 7 0 0 1-1.048-.625 11.8 11.8 0 0 1-2.517-2.453C1.928 10.487.545 7.169 1.141 2.692A1.54 1.54 0 0 1 2.185 1.43 63 63 0 0 1 5.072.56"/><path d="M10.854 5.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 1 1 .708-.708L7.5 7.793l2.646-2.647a.5.5 0 0 1 .708 0"/></symbol>
+  <symbol id="i-table" viewBox="0 0 16 16"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm15 2h-4v3h4zm0 4h-4v3h4zm0 4h-4v3h3a1 1 0 0 0 1-1zm-5 3v-3H6v3zm-5 0v-3H1v2a1 1 0 0 0 1 1zm-4-4h4V8H1zm0-4h4V4H1zm5-3v3h4V4zm4 4H6v3h4z"/></symbol>
+  <symbol id="i-telephone" viewBox="0 0 16 16"><path d="M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.6 17.6 0 0 0 4.168 6.608 17.6 17.6 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.68.68 0 0 0-.58-.122l-2.19.547a1.75 1.75 0 0 1-1.657-.459L5.482 8.062a1.75 1.75 0 0 1-.46-1.657l.548-2.19a.68.68 0 0 0-.122-.58zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 16 16"><path d="M1 0 0 1l2.2 3.081a1 1 0 0 0 .815.419h.07a1 1 0 0 1 .708.293l2.675 2.675-2.617 2.654A3.003 3.003 0 0 0 0 13a3 3 0 1 0 5.878-.851l2.654-2.617.968.968-.305.914a1 1 0 0 0 .242 1.023l3.27 3.27a.997.997 0 0 0 1.414 0l1.586-1.586a.997.997 0 0 0 0-1.414l-3.27-3.27a1 1 0 0 0-1.023-.242L10.5 9.5l-.96-.96 2.68-2.643A3.005 3.005 0 0 0 16 3q0-.405-.102-.777l-2.14 2.141L12 4l-.364-1.757L13.777.102a3 3 0 0 0-3.675 3.68L7.462 6.46 4.793 3.793a1 1 0 0 1-.293-.707v-.071a1 1 0 0 0-.419-.814zm9.646 10.646a.5.5 0 0 1 .708 0l2.914 2.915a.5.5 0 0 1-.707.707l-2.915-2.914a.5.5 0 0 1 0-.708M3 11l.471.242.529.026.287.445.445.287.026.529L5 13l-.242.471-.026.529-.445.287-.287.445-.529.026L3 15l-.471-.242L2 14.732l-.287-.445L1.268 14l-.026-.529L1 13l.242-.471.026-.529.445-.287.287-.445.529-.026z"/></symbol>
+  <symbol id="i-x-lg" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></symbol>
+</svg>
+
+<!-- fundo: o K da marca em linha e o feixe de luz -->
+<div class="fundo" aria-hidden="true">
+  <svg class="fundo-k" viewBox="740 270 440 620" fill="none" stroke="#FE572A" stroke-width="1.6">
+    <path pathLength="1" d="M 1155.1 838.5 L 1077.3 838.5 C 1072.4 838.5 1067.8 836.3 1064.8 832.5 L 890.4 616.1 C 887.4 612.3 882.8 610.1 877.9 610.1 L 748.7 610.1 L 748.7 294.1 C 748.7 285.2 755.9 278 764.8 278 L 823 278 C 831.9 278 839.1 285.2 839.1 294.1 L 839.1 510.4 C 839.1 519.3 846.3 526.5 855.2 526.5 L 875.6 526.5 C 880.9 526.5 885.8 523.9 888.8 519.6 L 1053.1 284.9 C 1056.1 280.6 1061 278 1066.3 278 L 1139 278 C 1152 278 1159.6 292.7 1152.1 303.4 L 973 557.4 C 968.8 563.4 969.1 571.4 973.7 576.9 L 1167.6 812.2 C 1176.2 822.7 1168.8 838.5 1155.2 838.5 Z"/>
+    <path pathLength="1" d="M 850.1 670.9 L 850.1 863.4 C 850.1 875.4 837.5 883.2 826.8 877.8 L 748.7 838.5 L 748.7 610.1 L 841.2 656.5 C 846.7 659.2 850.1 664.8 850.1 670.9 Z M 822.6 762.8 C 831.4 770.4 837.1 745.3 826.5 743 C 819.7 741.6 816.9 757.8 822.6 762.8 Z"/>
+  </svg>
+  <div class="luz">
+    <svg class="luz-feixe" viewBox="0 0 1600 700" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="g-feixe" x1="0" x2="1">
+          <stop offset="0" stop-color="#FE572A" stop-opacity="0"/>
+          <stop offset=".3" stop-color="#FE572A"/>
+          <stop offset=".72" stop-color="#FF962E"/>
+          <stop offset=".9" stop-color="#FFDA33"/>
+          <stop offset="1" stop-color="#FFDA33" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="g-azul" x1="0" x2="1">
+          <stop offset="0" stop-color="#0F6AE6" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#0F6AE6"/>
+          <stop offset="1" stop-color="#0F6AE6" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="f-largo" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="34"/></filter>
+        <filter id="f-curto" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <g stroke-linecap="round">
+        <path d="M120 660C520 640 900 600 1500 380" stroke="url(#g-azul)" stroke-width="46" opacity=".55" filter="url(#f-largo)"/>
+        <path d="M40 600C480 610 960 520 1560 90" stroke="url(#g-feixe)" stroke-width="64" opacity=".6" filter="url(#f-largo)"/>
+        <path d="M40 600C480 610 960 520 1560 90" stroke="url(#g-feixe)" stroke-width="12" opacity=".75" filter="url(#f-curto)"/>
+        <path d="M40 600C480 610 960 520 1560 90" stroke="url(#g-feixe)" stroke-width="2.5"/>
+        <path d="M80 640C560 610 1040 560 1580 180" stroke="url(#g-feixe)" stroke-width="1.5" opacity=".7"/>
+      </g>
+    </svg>
   </div>
+</div>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="Koex, ir para o início">
+    <svg viewBox="248 350 1426 382" fill="currentColor" aria-hidden="true">
+      <path d="M 500.9 703.2 L 452.9 703.2 C 449.9 703.2 447 701.9 445.1 699.5 L 337.5 565.9 C 335.6 563.6 332.8 562.2 329.8 562.2 L 250 562.2 L 250 367.1 C 250 361.6 254.4 357.2 259.9 357.2 L 295.8 357.2 C 301.3 357.2 305.8 361.6 305.8 367.1 L 305.8 500.6 C 305.8 506.1 310.2 510.6 315.7 510.6 L 328.3 510.6 C 331.6 510.6 334.6 509 336.5 506.3 L 437.9 361.4 C 439.8 358.7 442.8 357.2 446.1 357.2 L 490.9 357.2 C 499 357.2 503.7 366.2 499.1 372.8 L 388.5 529.7 C 385.9 533.4 386.1 538.3 388.9 541.7 L 508.6 687 C 513.9 693.5 509.3 703.2 500.9 703.2 Z"/>
+      <path class="porta" fill-rule="evenodd" d="M 312.6 599.7 L 312.6 718.6 C 312.6 726 304.8 730.8 298.2 727.5 L 250 703.2 L 250 562.2 L 307.1 590.9 C 310.5 592.6 312.6 596 312.6 599.7 Z M 295.6 656.5 C 301 661.2 304.6 645.7 298 644.3 C 293.8 643.4 292.1 653.4 295.6 656.5 Z"/>
+      <path fill-rule="evenodd" d="M 565.9 530.2 C 565.9 505.8 570.5 482.7 579.8 461 C 589.1 439.3 601.8 420.3 618 404.2 C 634.2 388 653.1 375.2 674.8 365.9 C 696.5 356.6 719.7 352 744.5 352 C 769.3 352 792.5 356.6 814.2 365.9 C 835.9 375.2 854.9 388 871 404.2 C 887.2 420.4 900 439.3 909.2 461 C 918.5 482.7 923.2 505.7 923.2 530.2 C 923.2 554.7 918.5 578.2 909.2 599.7 C 900 621.2 887.2 640.1 871 656.2 C 854.8 672.4 835.9 685.2 814.2 694.5 C 792.5 703.8 769.3 708.4 744.5 708.4 C 719.7 708.4 696.5 703.8 674.8 694.5 C 653.1 685.2 634.2 672.4 618 656.2 C 601.8 640.1 589.1 621.2 579.8 599.7 C 570.5 578.2 565.9 555 565.9 530.2 Z M 624.7 530.2 C 624.7 547.1 627.9 562.9 634.3 577.7 C 640.7 592.5 649.3 605.4 660.1 616.5 C 670.9 627.5 683.6 636.3 698.1 642.8 C 712.5 649.3 728 652.6 744.5 652.6 C 761 652.6 776.6 649.3 791.3 642.8 C 805.9 636.3 818.6 627.5 829.5 616.5 C 840.3 605.4 848.8 592.5 855 577.7 C 861.2 562.9 864.3 547.1 864.3 530.2 C 864.3 513.3 861.1 497.5 854.8 482.7 C 848.4 467.9 839.8 454.9 828.9 443.7 C 818.1 432.5 805.5 423.7 791 417.3 C 776.5 411 761 407.8 744.5 407.8 C 728 407.8 712.5 411 698.1 417.3 C 683.6 423.7 670.9 432.5 660.1 443.7 C 649.3 454.9 640.7 467.9 634.3 482.7 C 627.9 497.5 624.7 513.3 624.7 530.2 Z"/>
+      <path d="M 1025.2 357.2 L 1248.6 357.2 C 1254.1 357.2 1258.5 361.6 1258.5 367.1 L 1258.5 398.4 C 1258.5 403.9 1254.1 408.3 1248.6 408.3 L 1081 408.3 C 1075.5 408.3 1071.1 412.8 1071.1 418.2 L 1071.1 496.5 C 1071.1 502 1075.5 506.5 1081 506.5 L 1219.1 506.5 C 1224.6 506.5 1229.1 510.9 1229.1 516.4 L 1229.1 545.1 C 1229.1 550.6 1224.6 555 1219.1 555 L 1081 555 C 1075.5 555 1071.1 559.5 1071.1 565 L 1071.1 642.2 C 1071.1 647.7 1075.5 652.1 1081 652.1 L 1248.6 652.1 C 1254.1 652.1 1258.5 656.6 1258.5 662.1 L 1258.5 693.4 C 1258.5 698.9 1254.1 703.3 1248.6 703.3 L 1025.2 703.3 C 1019.7 703.3 1015.3 698.9 1015.3 693.4 L 1015.3 367.1 C 1015.3 361.6 1019.7 357.2 1025.2 357.2 Z"/>
+      <path d="M 1553.2 529.4 L 1669.1 687.4 C 1673.9 694 1669.2 703.2 1661.1 703.2 L 1617.5 703.2 C 1614.3 703.2 1611.4 701.7 1609.5 699.2 L 1520.6 578.9 C 1519.1 576.8 1515.9 576.7 1514.4 578.9 L 1424.9 699.2 C 1423.1 701.8 1420.1 703.2 1417 703.2 L 1373.4 703.2 C 1365.3 703.2 1360.6 694 1365.4 687.4 L 1481.2 529.4 C 1482.2 528 1482.2 526.2 1481.2 524.8 L 1369.6 373 C 1364.7 366.4 1369.4 357.2 1377.5 357.2 L 1421.6 357.2 C 1424.8 357.2 1427.7 358.6 1429.6 361.2 L 1514.4 475.4 C 1515.9 477.5 1519.1 477.5 1520.6 475.4 L 1604.9 361.2 C 1606.7 358.7 1609.7 357.2 1612.9 357.2 L 1656.9 357.2 C 1665 357.2 1669.7 366.4 1664.9 373 L 1553.2 524.8 C 1552.2 526.2 1552.2 528 1553.2 529.4 Z"/>
+    </svg>
+  </a>
+  <nav class="abas" aria-label="Telas do painel">
+    <span class="abas-marca" aria-hidden="true"></span>
+    <a href="#inicio" data-aba="inicio"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg><span>Início</span></a>
+    <a href="#clientes" data-aba="clientes"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><span>Clientes</span></a>
+    <a href="#avisos" data-aba="avisos"><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span>Avisos</span></a>
+    <a href="#sac" data-aba="sac"><svg class="ic" aria-hidden="true"><use href="#i-headset"/></svg><span>SAC</span></a>
+  </nav>
+  <span class="exemplo">Dados de exemplo</span>
 </header>
 
-<main class="conteudo">
-  <section aria-labelledby="frentes">
-    <h2 id="frentes">O que o painel vai ter</h2>
-    <div class="frentes">
-      <article>
-        <h3>SAC</h3>
-        <p>Atendimento automatizado para empreendimentos, garantias e manutenção.</p>
-      </article>
-      <article>
-        <h3>Cobrança</h3>
-        <p>Clientes de pró-soluto e água, com avisos de vencimento pelo ASAAS.</p>
-      </article>
-    </div>
-  </section>
-
-  <section aria-labelledby="etapas">
-    <h2 id="etapas">Em que ponto estamos</h2>
-    <ol class="etapas" role="list">
-      <li class="atual" aria-current="step">
-        <strong>Agora</strong>
-        <span>Desenho das telas, sem dados reais.</span>
-      </li>
-      <li>
-        <strong>Depois</strong>
-        <span>Ligação com os dados do Obra Prima e do Google Drive.</span>
-      </li>
-      <li>
-        <strong>No futuro</strong>
-        <span>Site e banco de dados num servidor local.</span>
-      </li>
-    </ol>
-  </section>
+<main id="conteudo" tabindex="-1">
+  <section class="tela" id="tela-inicio" aria-labelledby="t-inicio"></section>
+  <section class="tela" id="tela-clientes" aria-labelledby="t-clientes" hidden></section>
+  <section class="tela" id="tela-avisos" aria-labelledby="t-avisos" hidden></section>
+  <section class="tela" id="tela-sac" aria-labelledby="t-sac" hidden></section>
+  <noscript><p class="cartao">Este painel precisa do JavaScript ligado no navegador.</p></noscript>
 </main>
+
+<!-- ficha do cliente: lateral no computador, sobe de baixo no celular -->
+<div class="offcanvas offcanvas-end ficha" tabindex="-1" id="ficha" aria-labelledby="ficha-nome">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title" id="ficha-nome"></h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+  </div>
+  <div class="offcanvas-body" id="ficha-corpo"></div>
+</div>
+
+<div class="modal fade" id="novo-chamado" tabindex="-1" aria-labelledby="novo-titulo" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <form class="modal-content" id="form-chamado" novalidate>
+      <div class="modal-header">
+        <h2 class="modal-title" id="novo-titulo">Novo chamado</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+      </div>
+      <div class="modal-body">
+        <label class="form-label" for="ch-cliente">Cliente</label>
+        <select class="form-select" id="ch-cliente"></select>
+        <label class="form-label" for="ch-texto">O que aconteceu</label>
+        <textarea class="form-control" id="ch-texto" rows="3" maxlength="160" required aria-describedby="ch-erro"></textarea>
+        <div class="invalid-feedback" id="ch-erro">Descreva o problema para abrir o chamado.</div>
+        <fieldset>
+          <legend class="form-label">Assunto <span id="ch-dica" class="dica" aria-live="polite"></span></legend>
+          <div class="escolhas" id="ch-assuntos"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="form-label">Chegou por</legend>
+          <div class="escolhas" id="ch-canais"></div>
+        </fieldset>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Abrir chamado</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" aria-live="polite" aria-atomic="true">
+  <div class="toast" id="recado" role="status" data-bs-delay="3800"><div class="toast-body"></div></div>
+</div>
+
+<script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="js/dados.js" defer></script>
+<script src="js/nucleo.js" defer></script>
+<script src="js/inicio.js" defer></script>
+<script src="js/clientes.js" defer></script>
+<script src="js/avisos.js" defer></script>
+<script src="js/sac.js" defer></script>
+<script src="js/app.js" defer></script>
 </body>
 </html>

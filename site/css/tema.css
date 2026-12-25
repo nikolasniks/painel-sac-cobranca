@@ -1,0 +1,96 @@
+/* Cores e fonte do brandbook da Koex, aplicadas sobre as variáveis do Bootstrap. */
+@font-face {
+  font-family: "Inter";
+  src: url("../vendor/inter/inter-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root, [data-bs-theme="dark"] {
+  --koex-laranja: #FE572A;
+  --koex-amarelo: #FFDA33;
+  --koex-azul: #0F6AE6;
+  --koex-escuro: #201E1F;
+  --koex-base: #F3F4F6;
+
+  /* situação da parcela: a mesma cor em todas as telas */
+  --cor-vencido: var(--koex-laranja);
+  --cor-avencer: var(--koex-amarelo);
+  --cor-pago: var(--koex-azul);
+
+  --suave: #CFCBCC;
+  --linha: rgba(243, 244, 246, .15);
+  --cartao: rgba(23, 21, 22, .78);
+  --dentro: rgba(243, 244, 246, .07);
+
+  --bs-primary: var(--koex-laranja);
+  --bs-primary-rgb: 254, 87, 42;
+  --bs-warning: var(--koex-amarelo);
+  --bs-warning-rgb: 255, 218, 51;
+  --bs-info: var(--koex-azul);
+  --bs-info-rgb: 15, 106, 230;
+  --bs-dark: var(--koex-escuro);
+  --bs-dark-rgb: 32, 30, 31;
+  --bs-light: var(--koex-base);
+  --bs-light-rgb: 243, 244, 246;
+  --bs-body-bg: var(--koex-escuro);
+  --bs-body-bg-rgb: 32, 30, 31;
+  --bs-body-color: #fff;
+  --bs-body-color-rgb: 255, 255, 255;
+  --bs-secondary-color: var(--suave);
+  --bs-border-color: var(--linha);
+  --bs-link-color: #fff;
+  --bs-link-color-rgb: 255, 255, 255;
+  --bs-link-hover-color: var(--koex-amarelo);
+  --bs-link-hover-color-rgb: 255, 218, 51;
+  --bs-font-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-body-line-height: 1.45;
+  --bs-focus-ring-color: rgba(255, 218, 51, .55);
+  --bs-form-invalid-color: #FF9A7D;
+  --bs-form-invalid-border-color: var(--koex-laranja);
+}
+
+/* texto escuro sobre o laranja: 5,4:1 de contraste (o branco daria 3,1:1) */
+.btn-primary {
+  --bs-btn-bg: var(--koex-laranja);
+  --bs-btn-border-color: var(--koex-laranja);
+  --bs-btn-color: var(--koex-escuro);
+  --bs-btn-hover-bg: #FF7650;
+  --bs-btn-hover-border-color: #FF7650;
+  --bs-btn-hover-color: var(--koex-escuro);
+  --bs-btn-active-bg: #FF7650;
+  --bs-btn-active-border-color: #FF7650;
+  --bs-btn-active-color: var(--koex-escuro);
+  --bs-btn-disabled-bg: #6E4A40;
+  --bs-btn-disabled-border-color: #6E4A40;
+  --bs-btn-disabled-color: #fff;
+}
+.btn-outline-light {
+  --bs-btn-border-color: rgba(243, 244, 246, .34);
+  --bs-btn-hover-bg: rgba(243, 244, 246, .14);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-border-color: rgba(243, 244, 246, .6);
+  --bs-btn-active-bg: rgba(243, 244, 246, .22);
+  --bs-btn-active-color: #fff;
+}
+.btn {
+  --bs-btn-border-radius: 12px;
+  --bs-btn-font-weight: 600;
+  --bs-btn-padding-x: 1.1rem;
+  min-height: 44px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+}
+.form-control, .form-select {
+  min-height: 46px; border-radius: 12px; font-size: 1rem; /* 16px: o iPhone não dá zoom ao tocar */
+  background-color: rgba(243, 244, 246, .08); border-color: rgba(243, 244, 246, .3);
+}
+.form-select option { background: var(--koex-escuro); color: #fff; }
+.form-control::placeholder { color: var(--suave); opacity: 1; }
+.form-control:focus, .form-select:focus {
+  background-color: rgba(243, 244, 246, .1); border-color: var(--koex-amarelo);
+  box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+}
+.form-check-input:checked { background-color: var(--koex-laranja); border-color: var(--koex-laranja); }
+.form-check-input:focus { border-color: var(--koex-amarelo); box-shadow: 0 0 0 3px var(--bs-focus-ring-color); }
+:focus-visible { outline: 3px solid var(--koex-amarelo); outline-offset: 2px; }
+::selection { background: var(--koex-laranja); color: var(--koex-escuro); }

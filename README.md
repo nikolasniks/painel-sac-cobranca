@@ -1,4 +1,4 @@
-# Painel SAC e cobrança
+# Painel SAC e cobrança da Koex
 
 Site para automatizar o SAC e acompanhar a cobrança dos clientes pelo ASAAS.
 
@@ -9,6 +9,25 @@ Site para automatizar o SAC e acompanhar a cobrança dos clientes pelo ASAAS.
 3. **No futuro:** o site e um banco de dados próprio ficam num servidor local.
 
 O site fica na pasta `site/`, a única publicada no GitHub Pages.
+
+## Telas
+
+- **Início:** cobrança em aberto, vencimentos da semana, avisos do dia, chamados e recebimentos.
+- **Clientes:** parcelas de pró-soluto e água, com busca, filtros e a ficha de cada cliente.
+- **Avisos:** a régua com as cinco etapas, o texto de cada mensagem, multa e juros.
+- **SAC:** chamados novos, em andamento e resolvidos.
+
+Tudo é simulação: nenhum aviso é enviado e as mudanças somem ao recarregar a página.
+
+## Como está organizado
+
+| Pasta | O que tem |
+| --- | --- |
+| `site/js/dados.js` | Os dados de exemplo (pessoas e valores inventados) |
+| `site/js/` | Uma parte para cada tela, mais `nucleo.js` (contas e datas) e `app.js` (navegação) |
+| `site/css/tema.css` | As cores da marca aplicadas sobre o Bootstrap |
+| `site/css/animacoes.css` | Todas as animações |
+| `site/vendor/` | Bootstrap 5.3.9 (MIT) e fonte Inter (OFL), guardados aqui para funcionar sem internet |
 
 ## Como usar
 

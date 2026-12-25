@@ -40,18 +40,19 @@ KX.tipos = {
 /* "dias" conta a partir do vencimento: negativo = antes, positivo = depois.
    Prazos, canais, multa e juros são sugestões de exemplo, ainda não decididas. */
 KX.avisos = [
-  { id: "pre", nome: "Pré-aviso", dias: -5, canal: "whatsapp", ligado: true,
-    texto: "Olá, {nome}! Sua parcela de {valor} vence em {vencimento}. Se já pagou, pode desconsiderar esta mensagem." },
-  { id: "aberto", nome: "Valor em aberto", dias: 1, canal: "whatsapp", ligado: true,
-    texto: "Olá, {nome}. A parcela de {valor}, com vencimento em {vencimento}, consta em aberto. Precisa da segunda via do boleto?" },
-  { id: "acordo", nome: "Renegociação", dias: 7, canal: "whatsapp", ligado: true,
-    texto: "Olá, {nome}. Podemos ajudar a renegociar a parcela vencida em {vencimento}. Responda por aqui e montamos uma proposta com você." },
-  { id: "juros", nome: "Multa e juros", dias: 15, canal: "email", ligado: true,
-    texto: "Olá, {nome}. Com multa e juros, a parcela de {vencimento} está hoje em {atualizado}. Pagando logo, o valor para de aumentar." },
-  { id: "ultimo", nome: "Último aviso", dias: 30, canal: "email", ligado: true,
-    texto: "Olá, {nome}. A parcela de {vencimento} continua em aberto, no valor de {atualizado}. Fale com a gente antes que ela siga para negativação." },
-];
-KX.regras = { multa: 2, juros: 1 };
+  ["pre", "Pré-aviso", -7, "whatsapp", "Olá, {nome}! Sua parcela de {valor} vence em {vencimento}. Já deixe separado para não esquecer."],
+  ["lembrete", "Lembrete", -3, "whatsapp", "{nome}, a parcela de {valor} vence em {vencimento}. Quer que a gente mande o boleto de novo?"],
+  ["evite", "Evite multa e juros", -1, "whatsapp", "{nome}, sua parcela de {valor} vence em {vencimento}. Pague até lá e evite multa e juros."],
+  ["hoje", "Vence hoje", 0, "whatsapp", "{nome}, sua parcela de {valor} vence hoje. Pague até o fim do dia para não entrar multa."],
+  ["aberto", "Valor em aberto", 1, "whatsapp", "{nome}, você tem {atualizado} em aberto, com vencimento em {vencimento}. Regularize hoje para o valor não aumentar."],
+  ["regularize", "Regularize", 3, "whatsapp", "{nome}, ainda não recebemos a parcela de {vencimento}. O valor hoje é {atualizado}. Regularize ou responda por aqui."],
+  ["acordo", "Renegociação", 7, "whatsapp", "{nome}, a parcela de {vencimento} continua em aberto. Renegocie com a gente: responda por aqui e montamos uma proposta."],
+  ["juros", "Multa e juros", 15, "email", "{nome}, com multa e juros a sua parcela já está em {atualizado}, e aumenta a cada dia. Regularize o quanto antes."],
+  ["cobranca", "Nova cobrança", 22, "whatsapp", "{nome}, seguimos sem o pagamento da parcela de {vencimento}, hoje em {atualizado}. Precisamos de uma resposta sua."],
+  ["negativacao", "Aviso de negativação", 30, "email", "{nome}, a parcela de {vencimento} está em {atualizado}. Sem pagamento ou acordo, ela segue para negativação. Fale com a gente."],
+].map(([id, nome, dias, canal, texto]) => ({ id, nome, dias, canal, texto, ligado: true }));
+/* "repete": depois do último aviso, cobra de novo a cada tantos dias até pagar (0 = não repete) */
+KX.regras = { multa: 2, juros: 1, repete: 3 };
 
 KX.canais = {
   whatsapp: { nome: "WhatsApp" },

@@ -17,12 +17,12 @@
   }
 
   function avisosHoje() {
-    const l = KX.avisosDeHoje();
+    const l = KX.enviosDeHoje();
     return `
       <div class="cabeca"><h2>Avisos para enviar hoje</h2>
         ${l.length > 1 ? `<button type="button" class="btn btn-primary" data-k="todos" data-enviar-todos>Enviar os ${l.length}</button>` : ""}</div>
-      ${l.length ? `<ul class="linhas">${l.map(({ c, a }) => `<li class="linha">
-          <button type="button" class="linha-abre com-valor" data-ficha="${c.id}"><span>${esc(c.nome)}</span><span class="num">${reais(KX.devido(c))}</span><small>${a.nome} ${KX.por(a)}</small></button>
+      ${l.length ? `<ul class="linhas">${l.map(({ c, e }) => `<li class="linha">
+          <button type="button" class="linha-abre com-valor" data-ficha="${c.id}"><span>${esc(c.nome)}</span><span class="num">${reais(KX.devido(c))}</span><small>${e.nome}, ${KX.por(e.a)}</small></button>
           <button type="button" class="btn btn-contorno" data-k="env${c.id}" data-enviar="${c.id}" aria-label="Enviar aviso para ${esc(c.nome)}">Enviar</button>
         </li>`).join("")}</ul>`
         : `<p class="vazio-txt">Todos os avisos de hoje foram enviados.</p>`}`;
@@ -83,12 +83,12 @@
         if (b.dataset.dia) { diaAberto = diaAberto === +b.dataset.dia ? -1 : +b.dataset.dia; pinta($(".g-semana", el), semana()); }
         else if (b.dataset.enviar) {
           const c = KX.clientes[b.dataset.enviar];
-          KX.enviar(c, KX.proximoAviso(c));
+          KX.enviar(c, KX.proximoEnvio(c));
           KX.atualizaTela();
         } else if (b.dataset.situacao) KX.filtraClientes({ situacao: b.dataset.situacao });
         else {
-          const l = KX.avisosDeHoje();
-          l.forEach(({ c, a }) => { c.enviados[a.id] = true; });
+          const l = KX.enviosDeHoje();
+          l.forEach(({ c, e }) => { c.enviados[e.chave] = true; });
           KX.recado(`Simulação: ${l.length} avisos marcados como enviados. Nada foi enviado de verdade.`);
           KX.atualizaTela();
         }

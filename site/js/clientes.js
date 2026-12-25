@@ -84,7 +84,7 @@
   /* --- ficha do cliente --- */
   let aberto = null;
   function ficha() {
-    const c = aberto, s = KX.situacao(c), e = KX.encargos(c), prox = KX.proximoAviso(c);
+    const c = aberto, s = KX.situacao(c), e = KX.encargos(c), prox = KX.proximoEnvio(c);
     $("#ficha-nome").textContent = c.nome;
     $("#ficha-local").textContent = `${c.local}, ${c.unidade}`;
     pinta($("#ficha-corpo"), `
@@ -100,17 +100,17 @@
         ${c.pago ? `<p class="resumo">Parcela paga. Os avisos foram encerrados.</p>` : `
         <h3>Avisos</h3>
         ${KX.avisosLigados().length ? "" : `<p class="resumo">Todos os avisos estão desligados.</p>`}
-        <ol class="historico">${KX.avisosLigados().map((a) => {
-          const passou = a.dias < -c.venc, feito = passou || c.enviados[a.id], hoje = a.dias === -c.venc;
-          const dia = KX.diaMes(c.venc + a.dias);
-          const texto = c.enviados[a.id] ? "Enviado hoje" : passou ? `Enviado em ${dia}` : hoje ? "Sai hoje" : `Previsto para ${dia}`;
-          return `<li class="${feito ? "feito" : a === prox ? "proximo" : ""}"><i>${feito ? ic("check-lg") : ""}</i>
-            <span>${a.nome}<small>${texto} ${KX.por(a)}</small></span></li>`;
+        <ol class="historico">${KX.envios(c).filter((v, i, l) => !v.repeticao || i >= l.length - 2).map((v) => {
+          const passou = v.dias < -c.venc, feito = passou || c.enviados[v.chave], hoje = v.dias === -c.venc;
+          const dia = KX.diaMes(c.venc + v.dias);
+          const texto = c.enviados[v.chave] ? "Enviado hoje" : passou ? `Enviado em ${dia}` : hoje ? "Sai hoje" : `Previsto para ${dia}`;
+          return `<li class="${feito ? "feito" : v.chave === prox?.chave ? "proximo" : ""}"><i>${feito ? ic("check-lg") : ""}</i>
+            <span>${v.nome}<small>${texto} ${KX.por(v.a)}</small></span></li>`;
         }).join("")}</ol>
-        ${prox ? `<h3 class="mb-2">Próxima mensagem</h3><p class="balao">${esc(KX.mensagem(prox, c))}</p>` : ""}`}
+        ${prox ? `<h3 class="mb-2">Próxima mensagem</h3><p class="balao">${esc(KX.mensagem(prox.a, c))}</p>` : ""}`}
       </div>
       ${c.pago ? "" : `<div class="acoes">
-        ${prox ? `<button type="button" class="btn btn-primary" data-k="f-env" data-acao="enviar">Enviar ${prox.nome.toLowerCase()}</button>` : ""}
+        ${prox ? `<button type="button" class="btn btn-primary" data-k="f-env" data-acao="enviar">Enviar próximo aviso</button>` : ""}
         <button type="button" class="btn btn-contorno" data-k="f-pago" data-acao="pago">Marcar como pago</button></div>`}`);
   }
 
@@ -122,7 +122,7 @@
   KX.ligaFicha = () => $("#ficha-corpo").addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-acao]");
     if (!b) return;
-    if (b.dataset.acao === "enviar") KX.enviar(aberto, KX.proximoAviso(aberto));
+    if (b.dataset.acao === "enviar") KX.enviar(aberto, KX.proximoEnvio(aberto));
     else { aberto.pago = true; KX.recado(`${aberto.nome}: parcela marcada como paga neste exemplo.`); }
     ficha();
     if (!$("#ficha").contains(document.activeElement)) $("#ficha").focus();

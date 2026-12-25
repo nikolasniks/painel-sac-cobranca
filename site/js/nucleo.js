@@ -51,17 +51,27 @@
       return { multa, juros, total: c.valor + multa + juros };
     },
     avisosLigados: () => KX.avisos.filter((a) => a.ligado),
-    /* último aviso cujo dia já chegou ou que foi enviado antes da hora */
-    avisoAtual(c) {
-      return c.pago ? null : KX.avisosLigados().filter((a) => a.dias <= -c.venc || c.enviados[a.id]).pop() || null;
+    /* todos os envios de um cliente: os avisos ligados e, depois do último, as repetições até pagar.
+       A lista vai até o primeiro envio que ainda falta fazer. */
+    envios(c) {
+      if (c.pago) return [];
+      const l = KX.avisosLigados().map((a) => ({ a, dias: a.dias, nome: a.nome, chave: a.id }));
+      const fim = l.at(-1), passo = KX.regras.repete;
+      if (!fim || fim.dias <= 0 || !(passo > 0)) return l;
+      const falta = (e) => e.dias >= -c.venc && !c.enviados[e.chave];
+      for (let n = 1; !l.some(falta); n++) {
+        const dias = fim.dias + n * passo;
+        l.push({ a: fim.a, dias, nome: `${fim.nome}, repetição ${n}`, chave: `dia${dias}`, repeticao: true });
+      }
+      return l;
     },
-    /* primeiro aviso de hoje em diante que ainda não foi enviado */
-    proximoAviso(c) {
-      return c.pago ? null : KX.avisosLigados().find((a) => a.dias >= -c.venc && !c.enviados[a.id]) || null;
-    },
-    avisosDeHoje: () => KX.clientes.flatMap((c) => {
-      const a = KX.proximoAviso(c);
-      return a && a.dias === -c.venc ? [{ c, a }] : [];
+    /* etapa em que o cliente está: último envio cujo dia já chegou ou que foi feito antes da hora */
+    avisoAtual: (c) => KX.envios(c).filter((e) => e.dias <= -c.venc || c.enviados[e.chave]).pop()?.a || null,
+    /* primeiro envio de hoje em diante que ainda não foi feito */
+    proximoEnvio: (c) => KX.envios(c).find((e) => e.dias >= -c.venc && !c.enviados[e.chave]) || null,
+    enviosDeHoje: () => KX.clientes.flatMap((c) => {
+      const e = KX.proximoEnvio(c);
+      return e && e.dias === -c.venc ? [{ c, e }] : [];
     }),
     por: (a) => `por ${KX.canais[a.canal].nome.replace(/^(E-|T)/, (x) => x.toLowerCase())}`,
     quando(dias) {
@@ -75,10 +85,10 @@
       };
       return a.texto.replace(/\{(\w+)\}/g, (tudo, k) => (Object.hasOwn(troca, k) ? troca[k] : tudo));
     },
-    enviar(c, a) {
-      if (!a) return;
-      c.enviados[a.id] = true;
-      KX.recado(`Simulação: "${a.nome}" para ${c.nome}. Nada foi enviado de verdade.`);
+    enviar(c, e) {
+      if (!e) return;
+      c.enviados[e.chave] = true;
+      KX.recado(`Simulação: "${e.nome}" para ${c.nome}. Nada foi enviado de verdade.`);
     },
     /* o que a pessoa deve hoje, já com multa e juros: é o valor usado em todas as telas */
     devido: (c) => KX.encargos(c).total,

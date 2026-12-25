@@ -14,7 +14,7 @@ O site fica na pasta `site/`, a única publicada no GitHub Pages.
 
 - **Início:** total em aberto, vencido, a vencer e pago; avisos para enviar hoje; vencimentos dos próximos 7 dias; chamados com prazo mais perto; recebido por mês.
 - **Clientes:** tabela com busca, filtros e ordenação. Cada linha abre a ficha com multa, juros e histórico de avisos.
-- **Avisos:** as cinco etapas, o texto de cada mensagem, multa e juros.
+- **Avisos:** a sequência antes, no dia e depois do vencimento, com repetição até pagar; o texto de cada mensagem, multa e juros.
 - **SAC:** chamados abertos e resolvidos, em lista por prazo.
 
 O valor mostrado é sempre o devido hoje, já com multa e juros.

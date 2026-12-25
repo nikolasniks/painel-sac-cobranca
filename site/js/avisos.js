@@ -5,16 +5,24 @@
 
   const naEtapa = (a) => KX.emAberto().filter((c) => KX.avisoAtual(c) === a);
 
+  const GRUPOS = [["Antes do vencimento", (d) => d < 0], ["No dia", (d) => d === 0], ["Depois do vencimento", (d) => d > 0]];
+
   function regua() {
-    pinta($(".regua", el), KX.avisos.map((a) => `<li class="${a.ligado ? "" : "desligado"}">
-      <button type="button" class="passo" data-k="p-${a.id}" data-passo="${a.id}" aria-pressed="${a === atual}"><i></i>
-        <span class="passo-nome">${a.nome}<small class="passo-dia">${KX.quando(a.dias)}, ${KX.canais[a.canal].nome}</small></span>
-        <span class="passo-qtd">${a.ligado ? plural(naEtapa(a).length, "cliente", "clientes") : "Desligado"}</span></button></li>`).join(""));
+    const r = KX.regras.repete;
+    pinta($(".regua", el), GRUPOS.map(([nome, cabe]) => {
+      const l = KX.avisos.filter((a) => cabe(a.dias));
+      return `<h2 class="regua-grupo">${nome}</h2><ol>${l.map((a) => `<li class="${a.ligado ? "" : "desligado"}">
+        <button type="button" class="passo" data-k="p-${a.id}" data-passo="${a.id}" aria-pressed="${a === atual}"><i></i>
+          <span class="passo-nome">${a.nome}<small class="passo-dia">${KX.quando(a.dias)}, ${KX.canais[a.canal].nome}</small></span>
+          <span class="passo-qtd">${a.ligado ? plural(naEtapa(a).length, "cliente", "clientes") : "Desligado"}</span></button></li>`).join("")}</ol>`;
+    }).join("") + `<div class="repete"><span class="passo-nome">Repetir até pagar<small>${KX.avisosLigados().some((a) => a.dias > 0) ? "Depois do último aviso" : "Ligue um aviso depois do vencimento"}</small></span>
+      ${passador("repete", "dias entre as repetições", r ? `${r === 1 ? "Todo dia" : `A cada ${r} dias`}` : "Não repete", r > 0, r < 15)}</div>`);
   }
 
-  /* cada aviso fica sempre entre o anterior e o seguinte */
+  /* cada aviso fica entre o anterior e o seguinte, e não muda de lado: o do dia é sempre no dia */
   const limites = (a) => {
     const i = KX.avisos.indexOf(a);
+    if (!a.dias) return [0, 0];
     return [i ? KX.avisos[i - 1].dias + 1 : -30, i < KX.avisos.length - 1 ? KX.avisos[i + 1].dias - 1 : 120];
   };
 
@@ -44,11 +52,12 @@
   }
 
   function previa() {
-    const c = naEtapa(atual)[0] || KX.clientes[0];
+    /* o exemplo mostra a mensagem como ela sai no dia do envio */
+    const c = { ...(naEtapa(atual)[0] || KX.clientes[0]), venc: -atual.dias, pago: false };
     pinta($(".previa", el), `
       <h3 class="form-label">Como o cliente recebe</h3>
       <p class="balao">${esc(KX.mensagem(atual, c)) || "Escreva a mensagem para ver o exemplo."}</p>
-      <p class="nota">Exemplo com ${esc(c.nome)}, parcela de ${KX.diaMes(c.venc)}.</p>`);
+      <p class="nota">Exemplo com ${esc(c.nome)}, no dia em que o aviso sai.</p>`);
   }
 
   function encargos() {
@@ -69,7 +78,7 @@
       el.innerHTML = `
         <div class="abertura"><div><h1 id="t-avisos">Avisos</h1><p class="resumo">Neste exemplo, as mudanças valem até recarregar a página</p></div></div>
         <div class="grade-avisos">
-          <section class="painel g-regua"><ol class="regua"></ol></section>
+          <section class="painel g-regua"><div class="regua"></div></section>
           <section class="painel editor"><div class="cabeca editor-topo"></div>
             <div class="editor-corpo"><div class="formulario"></div><div class="previa"></div></div></section>
           <section class="painel encargos"><div class="cabeca"><h2>Multa e juros</h2></div><div class="encargos-corpo"></div></section>
@@ -85,7 +94,7 @@
           if (innerWidth < 900) $(".editor", el).scrollIntoView({ block: "start", behavior: KX.calmo() ? "auto" : "smooth" });
         } else if (d.ajuste) {
           if (d.ajuste === "dias") atual.dias += +d.passoValor;
-          else KX.regras[d.ajuste] += +d.passoValor * .5;
+          else KX.regras[d.ajuste] += +d.passoValor * (d.ajuste === "repete" ? 1 : .5);
           tudo();
         } else if (d.canal) { atual.canal = d.canal; regua(); editor(); previa(); }
         else if (d.variavel) {

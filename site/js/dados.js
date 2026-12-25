@@ -89,20 +89,20 @@ KX.assuntos = {
 };
 
 KX.etapas = [
-  { id: "novo", nome: "Novos", icone: "headset", acao: "Iniciar" },
-  { id: "andamento", nome: "Em andamento", icone: "tools", acao: "Resolver" },
-  { id: "resolvido", nome: "Resolvidos", icone: "check-lg", acao: "Reabrir" },
+  { id: "novo", nome: "Novos", um: "Novo", icone: "headset", acao: "Iniciar" },
+  { id: "andamento", nome: "Em andamento", um: "Em andamento", icone: "tools", acao: "Resolver" },
+  { id: "resolvido", nome: "Resolvidos", um: "Resolvido", icone: "check-lg", acao: "Reabrir" },
 ];
 
 KX.chamados = [
-  // texto, cliente, assunto, canal, etapa, aberto há (dias), prazo (dias)
-  ["Infiltração no teto do banheiro", 2, "garantia", "email", "novo", 0, 2],
+  // texto, cliente, assunto, canal, etapa, aberto há (dias), prazo (dias), fotos (desenhadas no computador, nenhuma é real)
+  ["Infiltração no teto do banheiro", 2, "garantia", "email", "novo", 0, 2, ["img/exemplos/infiltracao-1.jpg", "img/exemplos/infiltracao-2.jpg"]],
   ["Portão da garagem não fecha", 7, "manutencao", "telefone", "novo", 1, 0],
   ["Quando sai a escritura do imóvel?", 11, "empreendimento", "email", "novo", 1, 4],
-  ["Piso da sala com peça solta", 5, "garantia", "telefone", "andamento", 4, 1],
+  ["Piso da sala com peça solta", 5, "garantia", "telefone", "andamento", 4, 1, ["img/exemplos/piso-1.jpg"]],
   ["Interfone sem som", 16, "manutencao", "email", "andamento", 3, -1],
   ["Segunda via da planta", 9, "empreendimento", "email", "andamento", 2, 3],
-  ["Trinca na parede externa", 20, "garantia", "telefone", "resolvido", 9, 0],
+  ["Trinca na parede externa", 20, "garantia", "telefone", "resolvido", 9, 0, ["img/exemplos/trinca-1.jpg", "img/exemplos/trinca-2.jpg"]],
   ["Lâmpada do corredor queimada", 14, "manutencao", "telefone", "resolvido", 6, 0],
-].map(([texto, cliente, assunto, canal, etapa, aberto, prazo], i) =>
-  ({ id: "c" + i, texto, cliente, assunto, canal, etapa, aberto, prazo }));
+].map(([texto, cliente, assunto, canal, etapa, aberto, prazo, fotos = []], i) =>
+  ({ id: "c" + i, texto, cliente, assunto, canal, etapa, aberto, prazo, fotos: fotos.map((src, n) => ({ id: `c${i}-${n}`, src })) }));

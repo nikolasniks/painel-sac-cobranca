@@ -65,7 +65,6 @@
 .fila-sac li:nth-child(n+5) { display: none; }
 .fila-sac li:first-child { border-top: 0; }
 .fila-sac li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 6px 16px; min-height: 52px; border-top: 1px solid var(--linha); }
-.fila-sac p { overflow-wrap: anywhere; }
 /* ação do widget: ocupa o rodapé inteiro */
 .rodape { min-height: 46px; border: 0; background: var(--alto); font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 8px; }
 .rodape:hover { background: rgba(var(--sobre), .2); }

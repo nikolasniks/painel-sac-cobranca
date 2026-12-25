@@ -108,10 +108,14 @@
     document.addEventListener("click", (e) => {
       const f = e.target.closest("[data-ficha]");
       if (f && !e.target.closest("[data-enviar]")) KX.abreFicha(+f.dataset.ficha);
+      const ch = e.target.closest("[data-chamado]");
+      if (ch && !e.target.closest("[data-mover]")) KX.abreChamado(ch.dataset.chamado);
       if (e.target.closest(".pular")) { e.preventDefault(); $("#conteudo").focus(); }
     });
     KX.ligaFicha();
+    KX.ligaFotos();
     KX.ligaNovoChamado();
+    KX.ligaChamado();
     KX.ligaNovoCliente();
     addEventListener("hashchange", troca);
     new ResizeObserver(marcaAba).observe($(".abas"));

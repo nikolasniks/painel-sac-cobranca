@@ -102,13 +102,12 @@
   /* --- ficha do cliente: um card pequeno, com a cobrança de um lado e os avisos do outro --- */
   let aberto = null, parte = "cobranca", todos = false, redesenha = null, cresce = null;
   const PARTES = [["cobranca", "Cobrança"], ["avisos", "Avisos"]];
-  const linhas = (l) => `<dl class="contas">${l.filter((x) => x && x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>`;
 
   function cobranca(c, e, prox) {
     const proximo = prox ? `${prox.nome}, ${prox.dias === -c.venc ? "hoje" : KX.diaMes(c.venc + prox.dias)}` : KX.parado(c) ? "Bot pausado" : "Nenhum";
-    return linhas([[KX.tipos[c.tipo].nome, c.parcela], ["Vencimento", KX.diaMes(c.venc)], ["Valor original", reais(c.valor)],
+    return KX.linhas([[KX.tipos[c.tipo].nome, c.parcela], ["Vencimento", KX.diaMes(c.venc)], ["Valor original", reais(c.valor)],
         ["Multa", e.multa && reais(e.multa)], ["Juros", e.juros && reais(e.juros)], !c.pago && ["Próximo aviso", proximo]])
-      + (c.contato ? linhas([["WhatsApp", c.contato.fone], ["E-mail", c.contato.email], ["CPF ou CNPJ", c.doc]]) : "")
+      + (c.contato ? KX.linhas([["WhatsApp", c.contato.fone], ["E-mail", c.contato.email], ["CPF ou CNPJ", c.doc]]) : "")
       + (c.pago ? `<p class="resumo">Parcela paga. Os avisos foram encerrados.</p>` : "");
   }
 

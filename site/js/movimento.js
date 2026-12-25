@@ -51,7 +51,7 @@
      viaja: a chave de um item que vai de um lugar a outro por cima dos demais. */
   KX.comMovimento = (raiz, sel, muda, viaja) => {
     if (parado || KX.calmo() || !raiz.getClientRects().length) { muda(); return; }
-    const widget = raiz.closest(".painel") || raiz, camada = raiz.closest(".quadro, .editor, .tela");
+    const widget = raiz.closest(".painel") || raiz, camada = raiz.closest(".quadro, .editor, .fotos-area, .tela");
     const itens = () => [...raiz.querySelectorAll(sel)].filter((n) => chave(n) && n.getClientRects().length && !soParaLeitor(n));
     const b0 = raiz.getBoundingClientRect(), a0 = widget.getBoundingClientRect();
     const antes = new Map(itens().map((n) => {

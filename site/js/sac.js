@@ -15,9 +15,9 @@
 
   function cartao(x, e) {
     const c = KX.clientes[x.cliente], a = KX.assuntos[x.assunto];
-    return `<li class="chamado${e.id !== "resolvido" && x.prazo < 0 ? " atrasado" : ""}" data-id="${x.id}">
-      <p class="ch-sinais"><span>${ic(a.icone)}${a.nome}</span><span title="Chegou ${KX.por(x)}">${ic(KX.canais[x.canal].icone)}<span class="visually-hidden">Chegou ${KX.por(x)}</span></span></p>
-      <h3>${esc(x.texto)}</h3>
+    return `<li class="chamado${e.id !== "resolvido" && x.prazo < 0 ? " atrasado" : ""}" data-id="${x.id}" data-chamado="${x.id}">
+      <p class="ch-sinais"><span>${ic(a.icone)}${a.nome}</span>${x.fotos.length ? `<span class="ch-fotos" title="${plural(x.fotos.length, "foto", "fotos")}">${ic("image")}${x.fotos.length}<span class="visually-hidden"> ${x.fotos.length > 1 ? "fotos" : "foto"}</span></span>` : ""}<span title="Chegou ${KX.por(x)}">${ic(KX.canais[x.canal].icone)}<span class="visually-hidden">Chegou ${KX.por(x)}</span></span></p>
+      <h3><button type="button" class="ch-abre" data-k="ab-${x.id}">${esc(x.texto)}</button></h3>
       <p class="ch-quem">${esc(c.nome)}<small>${KX.onde(c)}</small></p>
       <div class="ch-pe">${KX.prazo(x)}<button type="button" class="btn btn-contorno" data-k="mv-${x.id}" data-mover="${x.id}" aria-label="${e.acao}: ${esc(x.texto)}">${e.acao}</button></div></li>`;
   }
@@ -37,16 +37,60 @@
   /* o cartão que mudou de etapa sobe e viaja até a coluna nova; os outros se ajeitam no lugar */
   const comMovimento = (muda, id) => KX.comMovimento($(".etapas", el), ".chamado, .vazio-txt", () => { muda(); quadro(); KX.contaAbas(); }, id);
 
+  const daVez = (x) => KX.etapas.find((e) => e.id === x.etapa);
+  function move(x) {
+    const prox = { novo: "andamento", andamento: "resolvido", resolvido: "andamento" }[x.etapa];
+    const muda = () => { x.etapa = prox; if (prox === "resolvido") x.saida = ++saidas; };
+    if (el && !el.hidden) comMovimento(muda, x.id);
+    else { muda(); KX.atualizaTela(); }
+    KX.recado(`"${x.texto}" foi para ${daVez(x).nome.toLowerCase()}.`);
+  }
+
+  /* --- detalhes do chamado: um card pequeno, com as fotos à vista --- */
+  let visto = null, depois = null, fotosVistas = null;
+  KX.abreChamado = (id) => {
+    const x = visto = KX.chamados.find((c) => c.id === id), c = KX.clientes[x.cliente], a = KX.assuntos[x.assunto];
+    $("#chamado-titulo").textContent = x.texto;
+    $("#chamado-quem").textContent = c.nome;
+    $("#chamado-topo").innerHTML = `<span>${ic(a.icone)}${a.nome}</span>${x.etapa === "resolvido" ? "" : KX.prazo(x)}`;
+    $("#chamado-dados").innerHTML = KX.linhas([["Onde", `${c.local}, ${c.unidade}`], ["Etapa", daVez(x).um], ["Aberto em", KX.diaMes(-x.aberto)], ["Chegou por", KX.canais[x.canal].nome]]);
+    $("#chamado-acao").textContent = daVez(x).acao;
+    fotosVistas.mostra(x.fotos);
+    bootstrap.Modal.getOrCreateInstance($("#chamado")).show();
+  };
+  KX.ligaChamado = () => {
+    const modal = $("#chamado"), fecha = () => bootstrap.Modal.getInstance(modal).hide();
+    fotosVistas = KX.campoFotos($("#chamado-fotos"), (lista, tirada, lugar) => {
+      KX.atualizaTela();
+      if (!tirada) return;
+      KX.recado("Foto tirada do chamado.", () => {
+        fotosVistas.devolve(lista, tirada, lugar);
+        KX.atualizaTela();
+        KX.recado("A foto voltou para o chamado.");
+      });
+    });
+    /* o card fecha primeiro, para dar para ver o cartão mudando de coluna */
+    $("#chamado-acao").addEventListener("click", () => { if (!depois) { depois = visto; fecha(); } });
+    modal.addEventListener("hidden.bs.modal", () => {
+      if (depois) move(depois);
+      depois = null;
+      if (document.activeElement === document.body) $(`.tela:not([hidden]) [data-chamado="${visto.id}"] .ch-abre`)?.focus({ preventScroll: true });
+    });
+  };
+
   /* --- novo chamado --- */
   /* primeira automação do SAC: sugere o assunto pelas palavras do texto */
   const sugere = (t) => Object.keys(KX.assuntos).find((k) => KX.assuntos[k].palavras.some((p) => KX.semAcento(t).includes(KX.semAcento(p))));
 
   KX.ligaNovoChamado = () => {
     const modal = $("#novo-chamado"), form = $("#form-chamado"), texto = $("#ch-texto");
+    /* se o chamado abriu enquanto a foto ainda carregava, ela aparece nele assim que ficar pronta */
+    const fotos = KX.campoFotos($("#ch-fotos"), (lista) => { if (KX.chamados.some((x) => x.fotos === lista)) KX.atualizaTela(); });
     let escolheu = false;
     const limpa = () => {
       $("#ch-cliente").innerHTML = KX.clientes.map((c) => `<option value="${c.id}">${esc(c.nome)}, ${esc(c.unidade)}</option>`).join("");
       form.reset(); escolheu = false; texto.classList.remove("is-invalid"); $("#ch-dica").textContent = "";
+      fotos.mostra([]);
       $("#ch-assuntos").innerHTML = KX.escolhas("assunto", Object.entries(KX.assuntos), "garantia");
       $("#ch-canais").innerHTML = KX.escolhas("canal", ["email", "telefone", "whatsapp"].map((k) => [k, KX.canais[k]]), "email");
     };
@@ -67,7 +111,7 @@
       if (!texto.value.trim()) { texto.classList.add("is-invalid"); texto.focus(); return; }
       const f = new FormData(form);
       const novo = { id: "c" + seq++, texto: texto.value.trim(), cliente: +$("#ch-cliente").value,
-        assunto: f.get("assunto"), canal: f.get("canal"), etapa: "novo", aberto: 0, prazo: KX.assuntos[f.get("assunto")].prazo };
+        assunto: f.get("assunto"), canal: f.get("canal"), etapa: "novo", aberto: 0, prazo: KX.assuntos[f.get("assunto")].prazo, fotos: fotos.lista };
       bootstrap.Modal.getOrCreateInstance(modal).hide();
       assunto = "todos";
       const guarda = () => KX.chamados.push(novo);
@@ -90,10 +134,7 @@
         const b = ev.target.closest("[data-assunto],[data-mover]");
         if (!b) return;
         if (b.dataset.assunto) { comMovimento(() => { assunto = b.dataset.assunto; }); return; }
-        const x = KX.chamados.find((c) => c.id === b.dataset.mover);
-        const prox = { novo: "andamento", andamento: "resolvido", resolvido: "andamento" }[x.etapa];
-        comMovimento(() => { x.etapa = prox; if (prox === "resolvido") x.saida = ++saidas; }, x.id);
-        KX.recado(`"${x.texto}" foi para ${KX.etapas.find((e) => e.id === prox).nome.toLowerCase()}.`);
+        move(KX.chamados.find((c) => c.id === b.dataset.mover));
       });
     },
     atualiza: quadro,

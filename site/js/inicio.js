@@ -52,7 +52,7 @@
   function sac() {
     const l = KX.chamados.filter((x) => x.etapa !== "resolvido").sort((a, b) => a.prazo - b.prazo);
     return `<div class="cabeca">${canto("headset")}<h2>Atendimento</h2><a class="link" href="#sac">${plural(l.length, "aberto", "abertos")}</a></div>
-      <ul class="fila-sac">${l.slice(0, 12).map((x) => `<li data-id="${x.id}"><p>${esc(x.texto)}<small>${esc(KX.clientes[x.cliente].nome)}</small></p>${KX.prazo(x)}</li>`).join("")
+      <ul class="fila-sac">${l.slice(0, 12).map((x) => `<li data-id="${x.id}" data-chamado="${x.id}"><button type="button" class="ch-abre" data-k="ab-${x.id}">${esc(x.texto)}<small>${esc(KX.clientes[x.cliente].nome)}</small></button>${KX.prazo(x)}</li>`).join("")
         || `<li class="vazio-txt">Nenhum chamado aberto.</li>`}</ul>
       <button type="button" class="rodape" data-k="novo" data-bs-toggle="modal" data-bs-target="#novo-chamado">${ic("plus-lg")}Novo chamado</button>`;
   }

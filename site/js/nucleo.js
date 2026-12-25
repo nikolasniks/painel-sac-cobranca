@@ -33,6 +33,9 @@
       alvo?.focus({ preventScroll: true });
     },
 
+    /* pares de nome e valor, um por linha; os vazios ficam de fora */
+    linhas: (l) => `<dl class="contas">${l.filter((x) => x && x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${KX.esc(v)}</dd></div>`).join("")}</dl>`,
+
     /* com uma função em "desfaz", o recado ganha o botão Desfazer */
     recado(texto, desfaz) {
       const el = KX.$("#recado"), b = KX.$("[data-desfaz]", el);

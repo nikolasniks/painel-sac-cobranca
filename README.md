@@ -16,7 +16,8 @@ O site fica na pasta `site/`, a única publicada no GitHub Pages.
 - **Início:** total em aberto, avisos para enviar hoje, cobranças do mês, tempo de atraso, evolução e chamados com prazo mais perto.
 - **Clientes:** tabela com busca, filtros, ordenação e cadastro. Cada linha abre um card com a cobrança (multa, juros) e os avisos do cliente.
 - **Avisos:** o fluxo que o bot vai seguir antes, no dia e depois do vencimento, com repetição até pagar. Dá para arrastar, tirar e personalizar para cada cliente.
-- **SAC:** chamados em cartões, que mudam de coluna quando são iniciados ou resolvidos.
+- **SAC:** chamados em cartões, que mudam de coluna quando são iniciados ou resolvidos. Cada chamado abre um card com os detalhes e aceita até 6 fotos (`site/js/fotos.js`). As fotos ficam só na memória da página.
+  As fotos de exemplo em `site/img/exemplos/` foram desenhadas no computador; nenhuma é real.
 - **Configurações:** bot, modo claro ou escuro, multa e juros, prazos do SAC e conexões.
 
 O valor mostrado é sempre o devido hoje, já com multa e juros.

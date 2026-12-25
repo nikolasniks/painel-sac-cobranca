@@ -1,0 +1,21 @@
+/* Documentos no card do cliente */
+.docs { display: grid; gap: 6px; margin-bottom: 8px; }
+.doc { display: flex; align-items: stretch; border-radius: 14px; background: var(--bloco); min-width: 0; }
+.doc-abre { flex: 1; min-width: 0; display: flex; align-items: center; gap: 11px; min-height: 52px; padding: 6px 4px 6px 12px; border: 0; border-radius: inherit; background: none; color: inherit; text-align: left; text-decoration: none; }
+.doc-abre .ic { width: 18px; height: 18px; flex: none; color: var(--traco); }
+.doc-abre > span { min-width: 0; line-height: 1.35; }
+.doc-nome { font-weight: 500; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.doc-abre small { display: block; font-size: .75rem; font-weight: 400; color: var(--suave); }
+.doc-abre:hover { background: rgba(var(--sobre), .08); color: inherit; }
+.doc-tira { flex: none; width: 44px; padding: 0; border: 0; border-radius: 14px; background: none; color: var(--suave); display: grid; place-items: center; }
+.doc-tira .ic { width: 15px; height: 15px; }
+.doc-tira:hover { background: var(--koex-laranja); color: var(--koex-escuro); }
+.doc :focus-visible { outline-offset: -3px; }
+.doc-mais { width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px dashed var(--linha-forte); border-radius: 14px; background: var(--dentro); color: var(--texto); font-weight: 500; }
+.doc-mais:hover { background: var(--alto); } .doc-mais .ic { width: 17px; height: 17px; }
+.doc-mais ~ .nota { margin: 8px 0 0; }
+/* enquanto o arquivo é arrastado por cima do card */
+.ficha.soltando .modal-content { outline: 2px dashed var(--koex-laranja); outline-offset: -6px; } .soltando .doc-mais { border-color: var(--koex-laranja); background: var(--vencido-fundo); }
+/* as três partes cabem lado a lado também no celular pequeno */
+.ficha .segmento button { flex: 1 1 auto; padding-inline: 8px; } .segmento .conta { margin-left: 5px; color: var(--suave); }
+@media (max-width: 359.98px) { .ficha .segmento .conta { display: none; } }

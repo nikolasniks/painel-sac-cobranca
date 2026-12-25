@@ -34,7 +34,7 @@
 .passo-nome { overflow-wrap: break-word; line-height: 1.35; } .passo-nome small { font-size: .75rem; }
 .passo-qtd { position: absolute; right: 26px; bottom: 8px; line-height: 1.35; font-size: .75rem; color: var(--suave); white-space: nowrap; display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
 .passo-qtd .ic { width: 13px; height: 13px; }
-.repete .passo-qtd { right: 12px; gap: 7px; }
+.no.repete .passo { row-gap: 5px; } .repete .passo-qtd { position: static; grid-column: 2; justify-self: stretch; gap: 7px; } .gente { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
 .feito .passo-qtd { color: var(--traco); }
 .proximo .passo-qtd { color: var(--vencido-texto); }
 .proximo .passo > .ic { color: var(--koex-laranja); }
@@ -79,7 +79,7 @@ button.fantasma { display: inline-flex; align-items: center; gap: 8px; min-heigh
 .bot > p { display: flex; align-items: center; gap: 10px; padding: 10px 12px; font-weight: 500; } .bot > p .ic { width: 18px; height: 18px; color: var(--koex-laranja); }
 .saida { display: block; width: 100%; padding: 8px 12px; border: 0; border-top: 1px solid var(--linha); background: none; text-align: left; font-size: .8125rem; line-height: 1.4; }
 .saida b { display: block; font-weight: 500; } .saida span { color: var(--texto-2); }
-button.saida:hover { background: var(--dentro); }
+:is(a, button).saida:hover { background: var(--dentro); } a.saida { color: inherit; text-decoration: none; }
 button.saida[aria-pressed="true"] { background: var(--bloco-aviso); }
 
 @container (min-width: 700px) { .faixas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; } }
@@ -92,8 +92,11 @@ button.saida[aria-pressed="true"] { background: var(--bloco-aviso); }
 .editor-corpo { display: block; padding: 14px 16px 16px; }
 .campo { margin-bottom: 16px; } .campo .segmento { display: flex; }
 .editor .passador { display: flex; justify-content: space-between; }
+.campo.lado { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; } .lado .form-label { margin: 0; } .lado .passador { width: 212px; }
+.formulario .nota + .campo { margin-top: 14px; }
 .opcoes { display: grid; gap: 4px; margin-bottom: 12px; }
 .opcoes .form-check { display: flex; align-items: center; gap: 10px; margin: 0; padding: 0; min-height: var(--toque); } .opcoes .form-check-input { float: none; margin: 0; width: 20px; height: 20px; flex: none; } .opcoes label { flex: 1; padding: 8px 0; min-height: var(--toque); display: flex; align-items: center; gap: 9px; } .opcoes label .ic { width: 17px; height: 17px; color: var(--traco); }
+.opcoes.em-linha { display: flex; flex-wrap: wrap; gap: 0 18px; } .em-linha legend { flex: 1 1 100%; } .em-linha .form-check { gap: 8px; } .em-linha label .ic { display: none; }
 .opcoes legend { float: none; margin-bottom: 2px; }
 .previa .balao { min-height: 64px; } .previa .btn { width: 100%; margin-top: 8px; }
 .ficha-fluxo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

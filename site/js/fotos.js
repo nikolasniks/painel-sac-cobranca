@@ -2,7 +2,7 @@
    Nada é enviado: elas ficam na memória desta página e somem ao recarregar. */
 "use strict";
 (() => {
-  const { $, ic, plural, pinta } = KX;
+  const { $, ic, pinta } = KX;
   const MAX = 6, LADO = 1600;
   let seq = 0, recebeEscolha = null;
 
@@ -91,7 +91,7 @@
   const visor = () => $("#visor"), imagem = () => $("#visor img");
   const legenda = () => {
     $(".visor-conta").textContent = `${qual + 1} de ${vendo.length}`;
-    imagem().alt = `Foto ${qual + 1} de ${plural(vendo.length, "foto", "fotos")} do chamado`;
+    imagem().alt = `Foto ${qual + 1} de ${vendo.length}`;
   };
 
   KX.verFotos = (lista, i, janela) => {

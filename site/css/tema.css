@@ -128,6 +128,7 @@
   --bs-btn-active-bg: rgba(var(--sobre), .15);
   --bs-btn-active-color: var(--texto);
   --bs-btn-active-border-color: rgba(var(--sobre), .5);
+  --bs-btn-disabled-color: var(--suave); --bs-btn-disabled-border-color: var(--linha); --bs-btn-disabled-opacity: 1;
 }
 .form-control, .form-select {
   min-height: var(--toque); font-size: inherit; padding-block: .375rem;

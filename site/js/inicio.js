@@ -10,10 +10,13 @@
   const pagos = () => KX.clientes.filter((c) => c.pago);
 
   function hoje() {
-    const l = KX.enviosDeHoje(), vistos = todos ? l : l.slice(0, POUCOS);
+    /* em dia de pausa, mostra o que sai no próximo dia de envio, sem o botão de enviar */
+    const pausa = KX.semEnvioHoje(), dia = KX.achaDia(0), quando = dia === 1 ? "amanhã" : KX.diaMes(dia);
+    const l = KX.enviosDoDia(dia), vistos = todos ? l : l.slice(0, POUCOS);
     return `
-      <div class="cabeca">${canto("bell")}<h2>Avisos de hoje</h2>
+      <div class="cabeca">${canto("bell")}<h2>Avisos de ${pausa ? quando : "hoje"}</h2>
         ${l.length > POUCOS ? `<button type="button" class="link" data-k="ver" data-ver aria-expanded="${todos}">${todos ? "Mostrar menos" : `Ver os ${l.length}`}</button>` : ""}</div>
+      ${pausa && !KX.bot.pausado ? `<p class="pausa-hoje" data-k="pausa">${pausa}: o bot não envia. ${l.length ? `${plural(l.length, "aviso sai", "avisos saem")} ${dia === 1 ? "amanhã" : `em ${quando}`}.` : ""}</p>` : ""}
       ${l.length ? `<table class="tabela t-hoje"><thead><tr data-k="cab"><th scope="col" class="t-cli">Cliente</th><th scope="col" class="t-sit">Situação</th><th scope="col" class="t-etapa">Aviso</th>
         <th scope="col" class="t-canal">Sai por</th><th scope="col" class="t-val">Valor atual</th><th scope="col" class="t-acao"><span class="visually-hidden">Ação</span></th></tr></thead>
         <tbody>${vistos.map(({ c, e }) => {
@@ -23,7 +26,7 @@
             <td class="t-sit"><span class="selo selo-${s.id}">${s.nome}</span></td>
             <td class="t-etapa">${esc(e.nome)}</td><td class="t-canal">${canal}</td>
             <td class="t-val">${reais(KX.devido(c))}</td>
-            <td class="t-acao"><button type="button" class="btn btn-contorno" data-k="env${c.id}" data-enviar="${c.id}" aria-label="Enviar aviso para ${esc(c.nome)}">Enviar</button></td></tr>`;
+            <td class="t-acao">${pausa ? "" : `<button type="button" class="btn btn-contorno" data-k="env${c.id}" data-enviar="${c.id}" aria-label="Enviar aviso para ${esc(c.nome)}">Enviar</button>`}</td></tr>`;
         }).join("")}</tbody></table>` : `<p class="vazio-txt" data-k="vazio">Nenhum aviso para enviar agora.</p>`}`;
   }
 
@@ -133,7 +136,7 @@
     i = Math.max(0, Math.min(atual.p.length - 1, i));
     if (i !== ponto) { ponto = i; marca(); }
   }
-  const redesenhaLista = (k, f) => { const w = $(`.g-${k}`, el); KX.comMovimento(w, "tr[data-ficha], tr[data-k], li[data-id], .vazio-txt[data-k], .link[data-k], .btn[data-k=todos]", () => pinta(w, f())); };
+  const redesenhaLista = (k, f) => { const w = $(`.g-${k}`, el); KX.comMovimento(w, "tr[data-ficha], tr[data-k], li[data-id], .vazio-txt[data-k], .pausa-hoje, .link[data-k], .btn[data-k=todos]", () => pinta(w, f())); };
   const redesenha = () => { pinta($(".g-grafico", el), grafico()); marca(); };
 
   KX.telaInicio = {

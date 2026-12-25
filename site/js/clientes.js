@@ -99,12 +99,12 @@
     atualiza: lista,
   };
 
-  /* --- ficha do cliente: um card pequeno, com a cobrança de um lado e os avisos do outro --- */
-  let aberto = null, parte = "cobranca", todos = false, redesenha = null, cresce = null;
-  const PARTES = [["cobranca", "Cobrança"], ["avisos", "Avisos"]];
+  /* --- ficha do cliente: um card pequeno, com a cobrança, os avisos e os documentos --- */
+  let aberto = null, parte = "cobranca", todos = false, avisoDocs = "", redesenha = null, cresce = null;
+  const PARTES = [["cobranca", "Cobrança"], ["avisos", "Avisos"], ["documentos", "Documentos"]];
 
   function cobranca(c, e, prox) {
-    const proximo = prox ? `${prox.nome}, ${prox.dias === -c.venc ? "hoje" : KX.diaMes(c.venc + prox.dias)}` : KX.parado(c) ? "Bot pausado" : "Nenhum";
+    const proximo = prox ? `${prox.nome}, ${prox.dias === -c.venc ? "hoje" : KX.diaMes(c.venc + prox.dias)}` : KX.parado(c) ? "Bot pausado" : KX.noLimite(c) ? "Nenhum, chegou ao limite" : "Nenhum";
     return KX.linhas([[KX.tipos[c.tipo].nome, c.parcela], ["Vencimento", KX.diaMes(c.venc)], ["Valor original", reais(c.valor)],
         ["Multa", e.multa && reais(e.multa)], ["Juros", e.juros && reais(e.juros)], !c.pago && ["Próximo aviso", proximo]])
       + (c.contato ? KX.linhas([["WhatsApp", c.contato.fone], ["E-mail", c.contato.email], ["CPF ou CNPJ", c.doc]]) : "")
@@ -129,17 +129,19 @@
 
   function ficha() {
     const c = aberto, s = KX.situacao(c), e = KX.encargos(c), prox = KX.proximoEnvio(c);
-    if (c.pago) parte = "cobranca";
+    if (c.pago && parte === "avisos") parte = "cobranca";
+    const partes = PARTES.filter(([id]) => !c.pago || id !== "avisos"), quantos = c.docs?.length;
     $("#ficha-nome").textContent = c.nome;
     $("#ficha-local").textContent = `${c.local}, ${c.unidade}`;
     pinta($("#ficha-corpo"), `
       <div class="ficha-rola">
         <div class="ficha-total"><strong>${reais(e.total)}</strong><span class="selo selo-${s.id}">${s.nome}</span></div>
-        ${c.pago ? "" : `<div class="segmento" role="group" aria-label="O que ver">${PARTES.map(([id, nome]) => `<button type="button" data-k="parte-${id}" data-parte="${id}" aria-pressed="${parte === id}">${nome}</button>`).join("")}</div>`}
-        <div class="ficha-parte">${parte === "avisos" ? avisos(c, prox) : cobranca(c, e, prox)}</div>
+        <div class="segmento" role="group" aria-label="O que ver">${partes.map(([id, nome]) =>
+          `<button type="button" data-k="parte-${id}" data-parte="${id}" aria-pressed="${parte === id}">${nome}${id === "documentos" && quantos ? `<span class="conta">${quantos}</span>` : ""}</button>`).join("")}</div>
+        <div class="ficha-parte">${parte === "avisos" ? avisos(c, prox) : parte === "documentos" ? KX.listaDocs(c, avisoDocs) : cobranca(c, e, prox)}</div>
       </div>
       ${c.pago ? "" : `<div class="acoes">
-        ${prox ? `<button type="button" class="btn btn-primary" data-k="f-env" data-acao="enviar">Enviar aviso</button>` : ""}
+        ${prox ? `<button type="button" class="btn ${KX.semEnvioHoje() ? `btn-contorno" disabled>Sem envio hoje` : `btn-primary" data-k="f-env" data-acao="enviar">Enviar aviso`}</button>` : ""}
         <button type="button" class="btn btn-contorno" data-k="f-pago" data-acao="pago">Marcar como pago</button></div>`}`);
   }
 
@@ -168,18 +170,40 @@
     aberto = KX.clientes[id];
     parte = "cobranca";
     todos = false;
+    avisoDocs = "";
     ficha();
     bootstrap.Modal.getOrCreateInstance($("#ficha")).show();
   };
   KX.fechaFicha = () => bootstrap.Modal.getInstance($("#ficha"))?.hide();
+  function tiraDoc(c, id) {
+    const i = c.docs.findIndex((d) => d.id === id);
+    if (i < 0) return;
+    const [doc] = c.docs.splice(i, 1), mostra = () => { avisoDocs = ""; if (aberto === c) trocaFicha(".ficha-parte"); };
+    mostra();
+    KX.recado(`"${doc.nome}" saiu dos documentos.`, () => {
+      c.docs.splice(i, 0, doc);
+      mostra();
+      KX.recado(`"${doc.nome}" voltou para os documentos.`);
+    });
+  }
   KX.ligaFicha = () => {
+    KX.ligaDocs((arquivos) => {
+      KX.semDesfazer();
+      avisoDocs = KX.anexa(aberto, arquivos);
+      parte = "documentos";
+      trocaFicha(".ficha-parte");
+    });
     $("#ficha-corpo").addEventListener("click", (ev) => {
-      const b = ev.target.closest("[data-acao],[data-parte],[data-todos]");
+      const b = ev.target.closest("[data-acao],[data-parte],[data-todos],[data-anexa],[data-ver-doc],[data-tira-doc]");
       if (!b || (b.dataset.acao && aberto.pago) || (redesenha && b.dataset.acao === "enviar")) return; // clique duplo não envia dois avisos
+      if ("anexa" in b.dataset) { $("#escolhe-docs").click(); return; }
+      if (b.dataset.verDoc) { KX.verDoc(aberto, b.dataset.verDoc); return; }
+      if (b.dataset.tiraDoc) { tiraDoc(aberto, b.dataset.tiraDoc); return; }
       if ("todos" in b.dataset) { todos = !todos; trocaFicha(".ficha-parte"); return; }
       if (b.dataset.parte) {
         if (parte === b.dataset.parte) return;
         parte = b.dataset.parte;
+        avisoDocs = "";
         for (const x of b.parentElement.children) x.setAttribute("aria-pressed", x === b);
         trocaFicha(".ficha-parte");
         return;

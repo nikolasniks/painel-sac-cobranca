@@ -10,23 +10,24 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Koex Painel">
-<script src="js/tema.js?v=42"></script>
+<script src="js/tema.js?v=43"></script>
 <title>Início | Painel Koex</title>
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icone-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="vendor/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="css/tema.css?v=42">
-<link rel="stylesheet" href="css/moldura.css?v=42">
-<link rel="stylesheet" href="css/telas.css?v=42">
-<link rel="stylesheet" href="css/inicio.css?v=42">
-<link rel="stylesheet" href="css/fluxo.css?v=42">
-<link rel="stylesheet" href="css/sac.css?v=42">
-<link rel="stylesheet" href="css/fotos.css?v=42">
-<link rel="stylesheet" href="css/ajustes.css?v=42">
-<link rel="stylesheet" href="css/entrada.css?v=42">
-<link rel="stylesheet" href="css/animacoes.css?v=42">
+<link rel="stylesheet" href="css/tema.css?v=43">
+<link rel="stylesheet" href="css/moldura.css?v=43">
+<link rel="stylesheet" href="css/telas.css?v=43">
+<link rel="stylesheet" href="css/inicio.css?v=43">
+<link rel="stylesheet" href="css/fluxo.css?v=43">
+<link rel="stylesheet" href="css/sac.css?v=43">
+<link rel="stylesheet" href="css/fotos.css?v=43">
+<link rel="stylesheet" href="css/documentos.css?v=43">
+<link rel="stylesheet" href="css/ajustes.css?v=43">
+<link rel="stylesheet" href="css/entrada.css?v=43">
+<link rel="stylesheet" href="css/animacoes.css?v=43">
 </head>
 <body data-tela="inicio">
 
@@ -68,6 +69,8 @@
   <symbol id="i-circle-half" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 0 8 1zm0 1A8 8 0 1 1 8 0a8 8 0 0 1 0 16"/></symbol>
   <symbol id="i-moon" viewBox="0 0 16 16"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278M4.858 1.311A7.27 7.27 0 0 0 1.025 7.71c0 4.02 3.279 7.276 7.319 7.276a7.32 7.32 0 0 0 5.205-2.162q-.506.063-1.029.063c-4.61 0-8.343-3.714-8.343-8.29 0-1.167.242-2.278.681-3.286"/></symbol>
   <symbol id="i-sun" viewBox="0 0 16 16"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6m0 1a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 16 16"><path d="M4.5 3a2.5 2.5 0 0 1 5 0v9a1.5 1.5 0 0 1-3 0V5a.5.5 0 0 1 1 0v7a.5.5 0 0 0 1 0V3a1.5 1.5 0 1 0-3 0v9a2.5 2.5 0 0 0 5 0V5a.5.5 0 0 1 1 0v7a3.5 3.5 0 1 1-7 0z"/></symbol>
+  <symbol id="i-file-earmark-text" viewBox="0 0 16 16"><path d="M5.5 7a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zM5 9.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0 2a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5"/><path d="M9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.5zm0 1v2A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z"/></symbol>
   <symbol id="i-image" viewBox="0 0 16 16"><path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/><path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z"/></symbol>
   <symbol id="i-camera" viewBox="0 0 16 16"><path d="M15 12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h1.172a3 3 0 0 0 2.12-.879l.83-.828A1 1 0 0 1 6.827 3h2.344a1 1 0 0 1 .707.293l.828.828A3 3 0 0 0 12.828 5H14a1 1 0 0 1 1 1zM2 4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-1.172a2 2 0 0 1-1.414-.586l-.828-.828A2 2 0 0 0 9.172 2H6.828a2 2 0 0 0-1.414.586l-.828.828A2 2 0 0 1 3.172 4z"/><path d="M8 11a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5m0 1a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M3 6.5a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0"/></symbol>
   <symbol id="i-plus-lg" viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8 2a.5.5 0 0 1 .5.5v5h5a.5.5 0 0 1 0 1h-5v5a.5.5 0 0 1-1 0v-5h-5a.5.5 0 0 1 0-1h5v-5A.5.5 0 0 1 8 2"/></symbol>
@@ -240,23 +243,25 @@
   <button type="button" class="visor-bt visor-fecha" data-fecha-foto autofocus aria-label="Fechar foto"><svg class="ic" aria-hidden="true"><use href="#i-x-lg"/></svg></button>
 </dialog>
 <input type="file" id="escolhe-fotos" accept="image/*" multiple hidden aria-label="Escolher fotos">
+<input type="file" id="escolhe-docs" multiple hidden aria-label="Escolher documentos">
 
 <div class="toast-container" aria-live="polite" aria-atomic="true">
   <div class="toast" id="recado" role="status" data-bs-delay="6000"><div class="toast-body"></div><button type="button" class="desfaz" data-desfaz hidden>Desfazer</button></div>
 </div>
 
 <script src="vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
-<script src="js/dados.js?v=42" defer></script>
-<script src="js/nucleo.js?v=42" defer></script>
-<script src="js/movimento.js?v=42" defer></script>
-<script src="js/fotos.js?v=42" defer></script>
-<script src="js/inicio.js?v=42" defer></script>
-<script src="js/clientes.js?v=42" defer></script>
-<script src="js/avisos.js?v=42" defer></script>
-<script src="js/sac.js?v=42" defer></script>
-<script src="js/ajustes.js?v=42" defer></script>
-<script src="js/cadastro.js?v=42" defer></script>
-<script src="js/entrada.js?v=42" defer></script>
-<script src="js/app.js?v=42" defer></script>
+<script src="js/dados.js?v=43" defer></script>
+<script src="js/nucleo.js?v=43" defer></script>
+<script src="js/movimento.js?v=43" defer></script>
+<script src="js/fotos.js?v=43" defer></script>
+<script src="js/documentos.js?v=43" defer></script>
+<script src="js/inicio.js?v=43" defer></script>
+<script src="js/clientes.js?v=43" defer></script>
+<script src="js/avisos.js?v=43" defer></script>
+<script src="js/sac.js?v=43" defer></script>
+<script src="js/ajustes.js?v=43" defer></script>
+<script src="js/cadastro.js?v=43" defer></script>
+<script src="js/entrada.js?v=43" defer></script>
+<script src="js/app.js?v=43" defer></script>
 </body>
 </html>

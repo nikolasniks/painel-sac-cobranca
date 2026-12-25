@@ -39,27 +39,32 @@ KX.tipos = {
 /* "dias" conta a partir do vencimento: negativo = antes, positivo = depois.
    Prazos, canais, multa e juros são sugestões de exemplo, ainda não decididas. */
 KX.avisos = [
-  ["pre", "Pré-aviso", -7, "whatsapp", "Olá, {nome}! Sua parcela de {valor} vence em {vencimento}. Já deixe separado para não esquecer."],
-  ["lembrete", "Lembrete", -3, "whatsapp", "{nome}, a parcela de {valor} vence em {vencimento}. Quer que a gente mande o boleto de novo?"],
-  ["evite", "Evite multa e juros", -1, "whatsapp", "{nome}, sua parcela de {valor} vence em {vencimento}. Pague até lá e evite multa e juros."],
-  ["hoje", "Vence hoje", 0, "whatsapp", "{nome}, sua parcela de {valor} vence hoje. Pague até o fim do dia para não entrar multa."],
-  ["aberto", "Valor em aberto", 1, "whatsapp", "{nome}, você tem {atualizado} em aberto, com vencimento em {vencimento}. Regularize hoje para o valor não aumentar."],
-  ["regularize", "Regularize", 3, "whatsapp", "{nome}, ainda não recebemos a parcela de {vencimento}. O valor hoje é {atualizado}. Regularize ou responda por aqui."],
-  ["acordo", "Renegociação", 7, "whatsapp", "{nome}, a parcela de {vencimento} continua em aberto. Renegocie com a gente: responda por aqui e montamos uma proposta."],
-  ["juros", "Multa e juros", 15, "email", "{nome}, com multa e juros a sua parcela já está em {atualizado}, e aumenta a cada dia. Regularize o quanto antes."],
-  ["cobranca", "Nova cobrança", 22, "whatsapp", "{nome}, seguimos sem o pagamento da parcela de {vencimento}, hoje em {atualizado}. Precisamos de uma resposta sua."],
-  ["negativacao", "Aviso de negativação", 30, "email", "{nome}, a parcela de {vencimento} está em {atualizado}. Sem pagamento ou acordo, ela segue para negativação. Fale com a gente."],
+  ["pre", "Pré-aviso", -7, "whatsapp", "Olá, {nome}! Sua parcela de {valor} vence em {vencimento}. Já deixe separado para não esquecer. Boleto ou Pix: {boleto}"],
+  ["lembrete", "Lembrete", -3, "whatsapp", "{nome}, a parcela de {valor} vence em {vencimento}. Para pagar agora, por boleto ou Pix: {boleto}"],
+  ["evite", "Evite multa e juros", -1, "whatsapp", "{nome}, sua parcela de {valor} vence em {vencimento}. Pague até lá e evite multa e juros. Boleto ou Pix: {boleto}"],
+  ["hoje", "Vence hoje", 0, "whatsapp", "{nome}, o vencimento da sua parcela de {valor} é {vencimento}. Pague hoje e evite multa e juros. Boleto ou Pix: {boleto}"],
+  ["aberto", "Valor em aberto", 1, "whatsapp", "{nome}, você tem {atualizado} em aberto, com vencimento em {vencimento}. Regularize hoje para o valor não aumentar. Boleto ou Pix: {boleto}"],
+  ["regularize", "Regularize", 3, "whatsapp", "{nome}, ainda não recebemos a parcela de {vencimento}. O valor hoje é {atualizado}. Regularize ou responda por aqui. Boleto ou Pix: {boleto}"],
+  ["acordo", "Renegociação", 7, "whatsapp", "{nome}, a parcela de {vencimento} continua em aberto. Renegocie com a gente: responda por aqui e montamos uma proposta. Se preferir pagar agora: {boleto}"],
+  ["juros", "Multa e juros", 15, "email", "{nome}, com multa e juros a sua parcela já está em {atualizado}, e aumenta a cada dia. Regularize o quanto antes. Boleto ou Pix: {boleto}"],
+  ["cobranca", "Nova cobrança", 22, "whatsapp", "{nome}, seguimos sem o pagamento da parcela de {vencimento}, hoje em {atualizado}. Precisamos de uma resposta sua. Boleto ou Pix: {boleto}"],
+  ["negativacao", "Aviso de negativação", 30, "email", "{nome}, a parcela de {vencimento} está em {atualizado}. Sem pagamento ou acordo, ela segue para negativação. Fale com a gente ou pague por aqui: {boleto}"],
 ].map(([id, nome, dias, canal, texto]) => ({ id, nome, dias, canal, texto, ligado: true }));
 KX.regras = { multa: 2, juros: 1 };
 
 /* O fluxo do bot. Quem não tem um próprio (cliente.fluxo) segue o padrão.
    "repete": depois do último aviso, cobra de novo a cada tantos dias até pagar (0 = não repete).
+   "vezes": quantas repetições no máximo. "textoRepete": a mensagem delas, que não fala em negativação.
    "repeteEm": por onde a repetição sai; cada uma vai por todos os meios da lista.
    "resposta": quando o cliente responde, "para" os avisos ou "segue" avisando; nos dois casos abre chamado. */
-KX.padrao = { avisos: KX.avisos, repete: 3, repeteEm: ["whatsapp", "email"], resposta: "para" };
+KX.padrao = {
+  avisos: KX.avisos, repete: 3, vezes: 10, repeteEm: ["whatsapp", "email"], resposta: "para",
+  textoRepete: "{nome}, a parcela de {vencimento} continua em aberto. O valor hoje é {atualizado}. Já pagou ou quer negociar? Responda por aqui. Boleto ou Pix: {boleto}",
+};
 KX.copiaFluxo = (f) => ({ ...f, repeteEm: [...f.repeteEm], avisos: f.avisos.map((a) => ({ ...a })) });
-/* dias da semana (0 = domingo) e horas em que o bot envia: por enquanto só aparecem nas Configurações */
-KX.bot = { pausado: false, dias: [1, 2, 3, 4, 5, 6, 0], das: 8, ate: 18 };
+/* dias da semana em que o bot envia (0 = domingo) e se ele para nos feriados: as datas de todos os avisos seguem isso.
+   As horas, por enquanto, só aparecem nas Configurações. */
+KX.bot = { pausado: false, dias: [1, 2, 3, 4, 5, 6], semFeriado: true, das: 8, ate: 18 };
 
 /* dois clientes de exemplo com fluxo próprio */
 for (const [id, ficam, repete] of [[3, ["hoje", "aberto", "acordo", "juros"], 7], [15, ["lembrete", "hoje", "aberto", "regularize", "acordo", "negativacao"], 2]]) {

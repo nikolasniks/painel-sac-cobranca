@@ -29,7 +29,7 @@
     };
     mede("inicio", pct, 100, `${pct}% recebido`);
     mede("clientes", vencidos, KX.clientes.length, `${vencidos} de ${KX.clientes.length} vencidos`);
-    mede("avisos", feitos, hoje.length, `${feitos} de ${hoje.length} enviados`);
+    mede("avisos", feitos, hoje.length, KX.semEnvioHoje() ? "Sem envio hoje" : `${feitos} de ${hoje.length} enviados`);
     mede("sac", atrasados, n, `${atrasados} de ${n} em atraso`);
     $("#conta-sac").innerHTML = n ? `${n}<span class="visually-hidden"> em aberto</span>` : "";
 

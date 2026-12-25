@@ -12,6 +12,7 @@
 .t-hoje .t-cli { grid-area: cli; } .t-hoje .t-val { grid-area: val; text-align: right; align-self: start; white-space: nowrap; }
 .t-hoje .t-sit { grid-area: sit; } .t-hoje .t-acao { grid-area: acao; }
 .t-hoje .t-etapa, .t-hoje .t-canal { display: none; }
+.pausa-hoje { margin: 0; padding: 10px 16px; border-bottom: 1px solid var(--linha); color: var(--texto-2); }
 .t-hoje .btn { min-height: calc(var(--toque) - 6px); }
 @media (pointer: coarse), (max-width: 767.98px) { .t-hoje .btn { min-height: 40px; } }
 

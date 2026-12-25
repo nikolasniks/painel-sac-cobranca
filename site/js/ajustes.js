@@ -14,7 +14,12 @@
     const nomes = DIAS.filter(([d]) => KX.bot.dias.includes(d)).map(([, , nome]) => nome), junto = nomes.join();
     const dias = nomes.length === 7 ? "todos os dias" : junto === "segunda,terça,quarta,quinta,sexta" ? "de segunda a sexta"
       : junto === "segunda,terça,quarta,quinta,sexta,sábado" ? "de segunda a sábado" : new Intl.ListFormat("pt-BR").format(nomes);
-    return `${dias[0].toUpperCase()}${dias.slice(1)}, das ${KX.bot.das}h às ${KX.bot.ate}h.`;
+    return `${dias[0].toUpperCase()}${dias.slice(1)}, das ${KX.bot.das}h às ${KX.bot.ate}h${KX.bot.semFeriado ? ", menos em feriados" : ""}.`;
+  }
+  function proximoFeriado() {
+    let n = 0;
+    while (!KX.feriado(n)) n++;
+    return n ? `O próximo é ${KX.diaMes(n)}, ${KX.feriado(n)}.` : `Hoje é ${KX.feriado(0)}.`;
   }
 
   function bot() {
@@ -25,9 +30,12 @@
       <div class="campo"><span class="form-label" id="cfg-dias">Dias de envio</span>
         <div class="dias" role="group" aria-labelledby="cfg-dias">${DIAS.map(([d, curto, nome]) =>
           `<button type="button" data-k="dia-${d}" data-dia="${d}" aria-pressed="${b.dias.includes(d)}" aria-label="${nome}">${curto}</button>`).join("")}</div></div>
+      <div class="encargo"><span><label for="cfg-feriados">Parar nos feriados</label></span>
+        <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="cfg-feriados" data-k="feriados" ${b.semFeriado ? "checked" : ""}></div></div>
       <div class="encargo"><span>Começa às</span>${passador("das", "hora de começar", `${b.das}h`, b.das > 6, b.das < b.ate - 1)}</div>
       <div class="encargo"><span>Termina às</span>${passador("ate", "hora de terminar", `${b.ate}h`, b.ate > b.das + 1, b.ate < 22)}</div>
-      <p class="nota">${b.pausado ? "O bot está pausado para todos: nenhum aviso sai." : `${quando()} O aviso que cair fora disso sai no próximo horário de envio.`}</p>`);
+      <p class="nota">${b.pausado ? "O bot está pausado para todos: nenhum aviso sai." : `${quando()}${b.semFeriado ? ` ${proximoFeriado()}` : ""}`}</p>
+      ${b.pausado || (b.dias.length === 7 && !b.semFeriado) ? "" : `<p class="nota">Se um aviso de antes do vencimento cair em dia sem envio, ele é adiantado. Os outros saem no próximo dia de envio.</p>`}`);
   }
 
   function prazos() {
@@ -86,8 +94,9 @@
         tudo(); KX.contaAbas();
       });
       el.addEventListener("input", (ev) => {
-        if (ev.target.id !== "cfg-bot") return;
-        KX.bot.pausado = !ev.target.checked;
+        if (ev.target.id === "cfg-bot") KX.bot.pausado = !ev.target.checked;
+        else if (ev.target.id === "cfg-feriados") KX.bot.semFeriado = ev.target.checked;
+        else return;
         bot(); KX.contaAbas();
       });
     },

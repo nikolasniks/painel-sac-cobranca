@@ -11,15 +11,20 @@
     ["depois", "Depois do vencimento", (d) => d > 0, 1, MAX],
   ];
   const TEXTOS = {
-    antes: "{nome}, sua parcela de {valor} vence em {vencimento}. Se precisar do boleto, responda por aqui.",
-    hoje: "{nome}, sua parcela de {valor} vence hoje.",
-    depois: "{nome}, a parcela de {vencimento} continua em aberto. O valor hoje é {atualizado}.",
+    antes: "{nome}, sua parcela de {valor} vence em {vencimento}. Boleto ou Pix: {boleto}",
+    hoje: "{nome}, o vencimento da sua parcela de {valor} é {vencimento}. Boleto ou Pix: {boleto}",
+    depois: "{nome}, a parcela de {vencimento} continua em aberto. O valor hoje é {atualizado}. Boleto ou Pix: {boleto}",
   };
+  const VARIAVEIS = [["nome", "nome"], ["valor", "valor"], ["vencimento", "vencimento"], ["atualizado", "valor com juros"], ["boleto", "boleto ou Pix"]];
+  const VEZES = 30; // o maior limite de repetições
   const CANAIS = ["whatsapp", "email", "sms"];
   const RESPOSTAS = { para: "Abre chamado e para os avisos", segue: "Abre chamado e segue avisando" };
 
   const fluxo = () => KX.fluxoDe(quem);
   const aviso = () => fluxo().avisos.find((a) => a.id === sel);
+  /* a mensagem que está no editor: a do aviso escolhido ou a das repetições */
+  const texto = () => (aviso() || { texto: fluxo().textoRepete }).texto;
+  const escreve = (t) => mexe((f) => { const a = aviso(); if (a) a.texto = t; else f.textoRepete = t; });
   const primeiro = (c) => c.nome.split(" ")[0];
   const comProprio = () => KX.clientes.filter((c) => c.fluxo);
 
@@ -45,7 +50,7 @@
       : quem.fluxo ? `Fluxo próprio: o que você mudar aqui vale só para ${esc(primeiro(quem))}.`
       : `Segue o padrão. Se você mudar algo aqui, ${esc(primeiro(quem))} ganha um fluxo próprio.`;
     const parte = !quem || quem.pago ? "" : KX.bot.pausado ? "O bot está pausado para todos." : quem.pausado ? `O bot está pausado para ${esc(primeiro(quem))}.`
-      : prox ? `Próximo aviso: ${prox.dias === -quem.venc ? "hoje" : KX.diaMes(quem.venc + prox.dias)}, ${esc(prox.nome)}.` : "Nenhum aviso previsto.";
+      : prox ? `Próximo aviso: ${prox.dias === -quem.venc ? "hoje" : KX.diaMes(quem.venc + prox.dias)}, ${esc(prox.nome)}.` : KX.noLimite(quem) ? `As repetições chegaram ao limite. Fale direto com ${esc(primeiro(quem))}.` : "Nenhum aviso previsto.";
     pinta($(".quem", el), `
       <div class="quem-campo"><label class="form-label" for="quem">Fluxo de</label>
         <select class="form-select" id="quem" data-k="quem"><option value="">Padrão, para todos</option>
@@ -58,18 +63,19 @@
   }
 
   /* --- blocos --- */
+  const gente = (n) => `${n}<span class="visually-hidden"> ${n === 1 ? "cliente" : "clientes"} nesta etapa</span>${ic("people")}`;
   /* como o aviso está para o cliente escolhido; no padrão, quantos clientes estão nele */
   function estado(a) {
     if (!a.ligado) return ["desligado", "Desligado"];
     if (!quem) {
       const n = KX.emAberto().filter((c) => !c.fluxo && KX.avisoAtual(c) === a).length;
-      return ["", n ? `${n}<span class="visually-hidden"> ${n === 1 ? "cliente" : "clientes"} nesta etapa</span>${ic("people")}` : ""];
+      return ["", n ? gente(n) : ""];
     }
     if (quem.pago) return ["", ""];
-    const dia = KX.diaMes(quem.venc + a.dias), e = { dias: a.dias, a, chave: a.id };
+    const e = KX.envios(quem).find((x) => x.chave === a.id), dia = KX.diaMes(quem.venc + e.dias);
     if (KX.saiu(quem, e)) return ["feito", `<span class="visually-hidden">Enviado </span>${quem.enviados[a.id] ? "hoje" : dia}${ic("check-lg")}`];
-    if (a.dias < -quem.venc) return ["", "Não saiu"];
-    return [KX.proximoEnvio(quem)?.chave === a.id ? "proximo" : "", a.dias === -quem.venc ? "Sai hoje" : dia];
+    if (e.dias < -quem.venc) return ["", "Não saiu"];
+    return [KX.proximoEnvio(quem)?.chave === a.id ? "proximo" : "", e.dias === -quem.venc ? "Sai hoje" : dia];
   }
 
   function bloco(a) {
@@ -95,16 +101,24 @@
         <p>${ic("robot")}O bot confere antes de cada aviso</p>
         <div class="saida"><b>Pagou</b><span>Encerra o fluxo</span></div>
         <button type="button" class="saida" data-k="p-resposta" data-passo="resposta" aria-pressed="${sel === "resposta"}"><b>Respondeu</b><span>${RESPOSTAS[f.resposta]}</span></button>
-        <div class="saida" data-saida><b>Nada ainda</b><span>Segue para o próximo aviso</span></div></div>`;
+        <div class="saida" data-saida><b>Nada ainda</b><span>Segue para o próximo aviso</span></div>
+        ${pausas() ? `<a class="saida" href="#configuracoes" data-k="pausas"><b>${pausas()}</b><span>Não envia: a data muda sozinha</span></a>` : ""}</div>`;
     if (id === "depois") {
-      const vale = l.some((a) => a.ligado);
+      const vale = l.some((a) => a.ligado), n = quem ? 0 : KX.emAberto().filter((c) => !c.fluxo && KX.avisoAtual(c)?.id === "repete").length;
       h += `<div class="no repete ${f.repete && vale ? "" : "desligado"}" data-no="repete"><button type="button" class="passo" data-k="p-repete" data-passo="repete" aria-pressed="${sel === "repete"}">
-        ${ic("arrow-repeat")}<span class="passo-nome">Repetir até pagar<small class="passo-dia">${vale ? textoRepete() : "Precisa de um aviso depois do vencimento"}</small></span>
-        ${f.repete && vale ? `<span class="passo-qtd"><span class="visually-hidden">por ${KX.meios({ canais: f.repeteEm })}</span>${f.repeteEm.map((k) => ic(KX.canais[k].icone)).join("")}</span>` : ""}</button></div>`;
+        ${ic("arrow-repeat")}<span class="passo-nome">Repetir até pagar<small class="passo-dia">${vale ? textoRepete() + (f.repete ? `, até ${vezes(f)}` : "") : "Precisa de um aviso depois do vencimento"}</small></span>
+        ${f.repete && vale ? `<span class="passo-qtd"><span class="visually-hidden">por ${KX.meios({ canais: f.repeteEm })}</span>${f.repeteEm.map((k) => ic(KX.canais[k].icone)).join("")}${n ? `<span class="gente">${gente(n)}</span>` : ""}</span>` : ""}</button></div>`;
     }
     return `<section class="faixa" data-faixa="${id}"><h3 data-k="h-${id}">${nome}</h3>${h}</section>`;
   }
 
+  const vezes = (f) => plural(f.vezes, "vez", "vezes");
+  /* "Domingos e feriados": os dias em que o bot não envia */
+  function pausas() {
+    const nomes = ["domingos", "segundas", "terças", "quartas", "quintas", "sextas", "sábados"].filter((_, d) => !KX.bot.dias.includes(d));
+    const t = new Intl.ListFormat("pt-BR").format([...nomes, ...(KX.bot.semFeriado ? ["feriados"] : [])]);
+    return t && t[0].toUpperCase() + t.slice(1);
+  }
   const textoRepete = () => { const r = fluxo().repete; return r ? (r === 1 ? "Todo dia" : `A cada ${r} dias`) : "Não repete"; };
 
   function quadro(anima) {
@@ -151,8 +165,9 @@
       }
       return `<path class="${feito ? "feito" : ""}" d="${traco(p)}" marker-end="url(#${feito ? "ponta-feita" : "ponta"})"/>`;
     }).join("");
-    const rep = $(".repete:not(.desligado)", q), ult = rep && [...q.querySelectorAll('[data-faixa="depois"] .no-aviso:not(.desligado)')].at(-1);
-    if (ult) { const a = mede(rep), b = mede(ult); h += `<path class="volta" d="${traco([[a.r, a.y], [a.r + 13, a.y], [a.r + 13, b.y], [b.r, b.y]])}" marker-end="url(#ponta)"/>`; }
+    /* a repetição tem a mensagem dela: a volta sai do bloco e entra nele mesmo */
+    const rep = $(".repete:not(.desligado)", q);
+    if (rep) { const a = mede(rep), y = [a.y + 16, a.y - 16]; h += `<path class="volta" d="${traco([[a.r, y[0]], [a.r + 14, y[0]], [a.r + 14, y[1]], [a.r, y[1]]])}" marker-end="url(#ponta)"/>`; }
     $(".fios", q).innerHTML = `<defs>${["ponta", "ponta-feita"].map((id) => `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z"/></marker>`).join("")}</defs>${h}`;
   }
 
@@ -163,7 +178,13 @@
     return [Math.max(min, i ? l[i - 1].dias + 1 : min), Math.min(max, i < l.length - 1 ? l[i + 1].dias - 1 : max)];
   }
 
-  const notaRepete = () => { const f = fluxo(); return f.repete ? `${textoRepete()}, o bot manda de novo a mensagem do último aviso por ${KX.meios({ canais: f.repeteEm }).replace("e-mail", '<span class="text-nowrap">e-mail</span>')}, até o pagamento ou a resposta do cliente.` : "Depois do último aviso, o bot não manda mais nada."; };
+  const notaRepete = () => { const f = fluxo(); return f.repete ? `O bot para antes se o cliente pagar${f.resposta === "para" ? " ou responder" : ""}.` : "Depois do último aviso, o bot não manda mais nada."; };
+
+  const campoTexto = (t) => `
+      <div class="campo"><label class="form-label" for="texto-aviso">Mensagem</label>
+        <textarea class="form-control" id="texto-aviso" data-k="texto" rows="5" maxlength="400">${esc(t)}</textarea>
+        <div class="variaveis"><span>Inserir</span>${VARIAVEIS.map(([v, nome]) =>
+          `<button type="button" data-k="v-${v}" data-variavel="${v}">${nome}</button>`).join("")}</div></div>`;
 
   let mostrado;
   function editor() {
@@ -176,14 +197,15 @@
       <button type="button" class="btn-close d-xxl-none" data-k="fecha" data-bs-dismiss="offcanvas" data-bs-target="#editor" aria-label="Fechar"></button>`);
     if (!a) {
       pinta($(".formulario", el), sel === "repete" ? `
-        <div class="campo"><span class="form-label">Depois do último aviso</span>${passador("repete", "dias entre as repetições", textoRepete(), f.repete > 0, f.repete < 15)}</div>
-        ${f.repete ? `<fieldset class="opcoes" data-k="onde"><legend class="form-label">Por onde repetir</legend>${CANAIS.map((k) =>
+        <div class="campo lado"><span class="form-label">Repete</span>${passador("repete", "dias entre as repetições", textoRepete(), f.repete > 0, f.repete < 15)}</div>
+        ${f.repete ? `<div class="campo lado"><span class="form-label">Limite</span>${passador("vezes", "limite de repetições", `Até ${vezes(f)}`, f.vezes > 1, f.vezes < VEZES)}</div>` : ""}
+        ${f.repete ? `<fieldset class="opcoes em-linha" data-k="onde"><legend class="form-label">Por onde repetir</legend>${CANAIS.map((k) =>
           `<div class="form-check"><input class="form-check-input" type="checkbox" name="repete-em" id="rep-${k}" data-k="rep-${k}" value="${k}" ${f.repeteEm.includes(k) ? "checked" : ""}><label for="rep-${k}">${ic(KX.canais[k].icone)}${KX.canais[k].nome}</label></div>`).join("")}</fieldset>` : ""}
-        <p class="nota" data-k="nota">${notaRepete()}</p>` : `
+        <p class="nota" data-k="nota">${notaRepete()}</p>${f.repete ? campoTexto(f.textoRepete) : ""}` : `
         <fieldset class="opcoes"><legend class="visually-hidden">O que o bot faz</legend>${Object.entries(RESPOSTAS).map(([k, t]) =>
           `<div class="form-check"><input class="form-check-input" type="radio" name="resposta" id="resp-${k}" data-k="r-${k}" value="${k}" ${f.resposta === k ? "checked" : ""}><label for="resp-${k}">${t}</label></div>`).join("")}</fieldset>
         <p class="nota">O chamado aparece no SAC para alguém da equipe continuar a conversa.</p>`);
-      $(".previa", el).innerHTML = "";
+      if (sel === "repete" && f.repete) previa(); else $(".previa", el).innerHTML = "";
       return;
     }
     const [min, max] = limites(a);
@@ -193,22 +215,21 @@
       <div class="campo"><span class="form-label">Quando sai</span>${passador("dias", "dias", KX.quando(a.dias), a.dias > min, a.dias < max)}</div>
       <div class="campo"><span class="form-label">Por onde</span>
         <div class="segmento" role="group" aria-label="Canal do aviso">${CANAIS.map((k) =>
-          `<button type="button" data-k="cn-${k}" data-canal="${k}" aria-pressed="${a.canal === k}">${KX.canais[k].nome}</button>`).join("")}</div></div>
-      <div class="campo"><label class="form-label" for="texto-aviso">Mensagem</label>
-        <textarea class="form-control" id="texto-aviso" data-k="texto" rows="5" maxlength="400">${esc(a.texto)}</textarea>
-        <div class="variaveis"><span>Inserir</span>${[["nome", "nome"], ["valor", "valor"], ["vencimento", "vencimento"], ["atualizado", "valor com juros"]].map(([v, t]) =>
-          `<button type="button" data-k="v-${v}" data-variavel="${v}">${t}</button>`).join("")}</div></div>`);
+          `<button type="button" data-k="cn-${k}" data-canal="${k}" aria-pressed="${a.canal === k}">${KX.canais[k].nome}</button>`).join("")}</div></div>${campoTexto(a.texto)}`);
     previa();
   }
 
   function previa() {
-    const a = aviso();
+    const a = aviso(), nele = (x) => { const e = KX.avisoAtual(x); return a ? e === a : e?.id === "repete"; };
     /* o exemplo mostra a mensagem como ela sai no dia do envio */
-    const c = { ...(quem || KX.emAberto().find((x) => !x.fluxo && KX.avisoAtual(x) === a) || KX.clientes[0]), pago: false };
+    const c = { ...(quem || KX.emAberto().find((x) => !x.fluxo && nele(x)) || KX.clientes[0]), pago: false };
+    if (!quem) c.fluxo = null; // no padrão, o exemplo segue o padrão
+    const e = KX.envios(c).findLast((x) => (a ? x.chave === a.id : x.repeticao));
+    const dia = e ? e.dias : a ? a.dias : (KX.avisosLigados(c).at(-1)?.dias || 0) + fluxo().repete;
     pinta($(".previa", el), `
       <h3 class="form-label">Como ${quem ? esc(primeiro(quem)) : "o cliente"} recebe</h3>
-      <p class="balao">${esc(KX.mensagem(a, c, a.dias)) || "Escreva a mensagem para ver o exemplo."}</p>
-      <button type="button" class="btn btn-contorno" data-k="remove" data-remove>${ic("trash3")}Tirar do fluxo</button>`);
+      <p class="balao">${esc(KX.mensagem({ texto: texto() }, c, dia)) || "Escreva a mensagem para ver o exemplo."}</p>
+      ${a ? `<button type="button" class="btn btn-contorno" data-k="remove" data-remove>${ic("trash3")}Tirar do fluxo</button>` : ""}`);
   }
 
   const encargos = () => pinta($(".encargos-corpo", el), KX.encargosHtml());
@@ -372,7 +393,7 @@
         } else if (d.ajuste) {
           const n = +d.passoValor;
           if (d.ajuste === "dias") mexe(() => { aviso().dias += n; });
-          else if (d.ajuste === "repete") mexe((f) => { f.repete += n; });
+          else if (d.ajuste === "repete" || d.ajuste === "vezes") mexe((f) => { f[d.ajuste] += n; });
           else KX.regras[d.ajuste] += n * .5;
           KX.comMovimento($(".formulario", el), ".campo, .opcoes, .nota", () => tudo());
         } else if (d.canal) { mexe(() => { aviso().canal = d.canal; }); tudo(); }
@@ -380,7 +401,7 @@
           const t = $("#texto-aviso", el), v = `{${d.variavel}}`;
           if (t.value.length - (t.selectionEnd - t.selectionStart) + v.length > t.maxLength) { KX.recado("A mensagem chegou ao limite de 400 letras."); return; }
           t.setRangeText(v, t.selectionStart, t.selectionEnd, "end");
-          mexe(() => { aviso().texto = t.value; });
+          escreve(t.value);
           t.focus(); cabeca(); previa();
         } else if ("remove" in d) tira(sel);
         else if ("padrao" in d) {
@@ -391,14 +412,14 @@
       });
       el.addEventListener("input", (ev) => {
         const t = ev.target;
-        if (t.id === "texto-aviso") { mexe(() => { aviso().texto = t.value; }); cabeca(); previa(); }
+        if (t.id === "texto-aviso") { escreve(t.value); cabeca(); previa(); }
         if (t.id === "nome-aviso") { mexe(() => { aviso().nome = t.value.trim(); }); cabeca(); quadro(); }
         if (t.id === "ligado") { mexe(() => { aviso().ligado = t.checked; }); cabeca(); quadro(); previa(); }
         if (t.name === "repete-em") {
           const em = CANAIS.filter((k) => $(`#rep-${k}`, el).checked);
           if (!em.length) { t.checked = true; KX.recado("Escolha pelo menos um meio. Para parar de repetir, baixe até \"Não repete\"."); return; }
           mexe((f) => { f.repeteEm = em; });
-          cabeca(); quadro(); $(".formulario .nota", el).innerHTML = notaRepete();
+          cabeca(); quadro();
         }
         if (t.name === "resposta") { mexe((f) => { f.resposta = t.value; }); cabeca(); quadro(); }
         if (t.id === "bot") { if (quem) quem.pausado = !t.checked; else KX.bot.pausado = !t.checked; tudo(); KX.contaAbas(); }
